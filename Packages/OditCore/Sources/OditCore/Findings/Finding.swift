@@ -1,0 +1,82 @@
+import Foundation
+
+public struct Finding: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let title: String
+    public let repositoryID: Repository.ID
+    public let category: FindingCategory
+    public let severity: Severity
+    public let impact: Int
+    public let exposure: Int
+    public let confidence: Int
+    public let effort: Int
+    public let proof: String
+    public let fix: String
+    public private(set) var status: FindingStatus
+    public private(set) var rejectionReason: String
+
+    public init(
+        id: String,
+        title: String,
+        repositoryID: Repository.ID,
+        category: FindingCategory,
+        severity: Severity,
+        impact: Int,
+        exposure: Int,
+        confidence: Int,
+        effort: Int,
+        proof: String,
+        fix: String,
+        status: FindingStatus = .toTriage,
+        rejectionReason: String = ""
+    ) {
+        self.id = id
+        self.title = title
+        self.repositoryID = repositoryID
+        self.category = category
+        self.severity = severity
+        self.impact = impact
+        self.exposure = exposure
+        self.confidence = confidence
+        self.effort = effort
+        self.proof = proof
+        self.fix = fix
+        self.status = status
+        self.rejectionReason = rejectionReason
+    }
+
+    /// Adding half the divisor before dividing rounds to the nearest integer instead of truncating.
+    public var score: Int {
+        let divisor = max(effort, 1)
+        return (impact * exposure * confidence + divisor / 2) / divisor
+    }
+
+    public static func triageOrder(_ lhs: Finding, _ rhs: Finding) -> Bool {
+        let lhsIsCritical = lhs.severity == .critical
+        let rhsIsCritical = rhs.severity == .critical
+        if lhsIsCritical != rhsIsCritical {
+            return lhsIsCritical
+        }
+        if lhs.score != rhs.score {
+            return lhs.score > rhs.score
+        }
+        return lhs.id < rhs.id
+    }
+
+    public func matches(search text: String) -> Bool {
+        let query = text.trimmingCharacters(in: .whitespaces)
+        return query.isEmpty || [id, title, repositoryID].contains { $0.localizedStandardContains(query) }
+    }
+
+    public mutating func apply(_ action: FindingAction, reason: String = "") throws(FindingActionError) {
+        guard status.availableActions.contains(action) else {
+            throw .notAvailable
+        }
+        let trimmedReason = reason.trimmingCharacters(in: .whitespacesAndNewlines)
+        if action == .reject && trimmedReason.isEmpty {
+            throw .missingReason
+        }
+        status = action.resultingStatus
+        rejectionReason = action == .reject ? trimmedReason : ""
+    }
+}

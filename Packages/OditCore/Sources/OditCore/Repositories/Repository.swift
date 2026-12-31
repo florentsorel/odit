@@ -1,0 +1,33 @@
+import Foundation
+
+public struct Repository: Identifiable, Equatable, Sendable {
+    public let id: String
+    public let organizationID: Organization.ID
+    public let name: String
+    public var isIncluded: Bool
+    public var mode: AuditMode
+    public var isPriority: Bool
+    public var lastAudit: Date?
+
+    public init(
+        organizationID: Organization.ID,
+        name: String,
+        isIncluded: Bool = true,
+        mode: AuditMode = .automatic,
+        isPriority: Bool = false,
+        lastAudit: Date? = nil
+    ) {
+        self.id = "\(organizationID)/\(name)"
+        self.organizationID = organizationID
+        self.name = name
+        self.isIncluded = isIncluded
+        self.mode = mode
+        self.isPriority = isPriority
+        self.lastAudit = lastAudit
+    }
+
+    public func matches(search text: String) -> Bool {
+        let query = text.trimmingCharacters(in: .whitespaces)
+        return query.isEmpty || name.localizedStandardContains(query)
+    }
+}

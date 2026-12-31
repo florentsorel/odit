@@ -1,0 +1,87 @@
+# Odit
+
+Odit is a native macOS app that audits GitHub repositories and production, read-only, with Claude Code. It lists findings (performance, cost, reliability, recurring errors), and the person decides what happens to each one: fix it on this Mac, hand it to a remote agent, create a ticket, or reject it.
+
+Status: a mockup. The screens run on fictional data (`AppModel+Sample.swift`). Nothing calls GitHub, Claude or AWS yet. Only the end of the onboarding, the sidebar selection and the inspector visibility are saved.
+
+## What exists
+
+- **Onboarding** in its own window at first launch: GitHub sign-in, choice of the coding agent, organizations, repositories with their mode (automatic or manual), pace.
+- **Main window**: a sidebar with the findings (to triage, in progress, closed) and the audited repositories. A repository page shows its editable options above its findings. An inspector shows the selected finding and its actions. A search field filters the findings.
+- **Menus**: every action on a finding or a repository is in the Finding and Repository menus, with a shortcut, and in the context menu of its row.
+- **Menu bar item** and **Settings** (pace, GitHub connection, agent). When GitHub is disconnected, the sidebar says so and links to Settings.
+
+## Decisions
+
+- **GitHub access**: an OAuth App with the device flow (a code to enter on github.com), token in the Keychain. No installation on the organization; an owner approves the app once if the organization restricts third-party apps. The token can also write (`repo` scope has no read-only form): read-only is enforced by the app. The GitHub CLI account and a pasted token are fallbacks.
+- **Agents**: the person picks one of the coding agents found on the Mac (Claude Code, Codex, Gemini CLI, and so on). The agent audits and writes fixes; pushes and pull requests go through `gh`. Each agent gets its own adapter, and an agent is offered for unattended audits only if its command line can be limited to read-only commands.
+
+## What comes next
+
+- The engine, in `Packages/OditCore`: rotation between repositories, findings store, git clones and worktrees, and the Claude Code runs (`claude -p` with a closed list of read-only commands and a JSON schema for the findings). The app, not Claude, writes the files.
+- No security category for now: dedicated scanners already cover it.
+
+## Build
+
+- Open `Odit.xcodeproj` in Xcode and run the `Odit` scheme.
+- From the command line: `xcodebuild -project Odit.xcodeproj -scheme Odit -configuration Debug -derivedDataPath build build`. The app lands in `build/Build/Products/Debug/Odit.app`.
+- To see the onboarding again: Settings › Run Setup Again. To start from a clean first launch: `defaults delete local.odit.Odit`, and quit the app from its menu rather than killing it, or macOS restores the windows of the previous run.
+- The rules live in the local Swift package `Packages/OditCore`, linked by the app. It has no UI import and no user-facing string. Its tests use Swift Testing: `swift test --package-path Packages/OditCore`.
+- `Odit/` is a file-system synchronized group. A file added to that folder is part of the app target. Do not edit `project.pbxproj` to add sources.
+- Inside `Odit/`, folders follow features (`Onboarding/`, `Findings/`, `Repositories/`), not file kinds.
+- Signing is ad hoc by default (`Odit.xcconfig`). To sign with a development certificate, copy `Local.xcconfig.example` to `Local.xcconfig`.
+- The app target uses MainActor default isolation and Approachable Concurrency, like Xcode's app template.
+
+## Architecture
+
+- **`OditCore` decides, the app shows.** What is audited, how findings are ordered and searched, which actions a finding accepts, when the onboarding may continue: all of it is in the package, as value types, with tests. A new rule goes there first, with its test.
+- **Presentation extensions** (`Severity+Presentation.swift` and the like) give the core types their title, symbol and color. They sit next to the feature that shows them.
+- **`AppModel`** is the only `@Observable` object. It holds the `Workspace`, the selection and what the mockup simulates. Views read it from the environment.
+- **One action, one place.** `FindingActionButton` and `RepositoryMenuItems` are used by the window, the menu bar and the context menus. Do not write a second button for an existing action.
+- **Menu bar commands name a target, not a value.** A command takes `FindingTarget.selection` or `RepositoryTarget.selection` and the model resolves it when the command runs. A menu item built with the identifier of the selected finding can run after the selection has changed, and act on the wrong finding.
+- **Keyboard shortcuts** are all declared in `Shortcuts.swift`.
+
+## Swift
+
+- Swift 6 language mode, macOS 26 or later. No `@unchecked Sendable` or `nonisolated(unsafe)` without a comment that explains why it is safe.
+- Observation (`@Observable`), not `ObservableObject`. Async/await, no completion handlers or `DispatchQueue`.
+- No force unwrap, `try!` or `as!` outside tests.
+- One main type per file. Prefer small value types to class hierarchies.
+- Tests use Swift Testing. A rotation or ordering rule gets a test before it gets a screen.
+- Log with `os.Logger`. No `print`.
+
+## Language
+
+Code, identifiers, comments, docs and the default UI strings are in English. French is provided in `Odit/Localizable.xcstrings`: every new string gets its French translation in the same change. Findings are data and stay in the language the audit wrote them in.
+
+## Readable code
+
+The code has to read without comments. That comes from names and from size, not from explanations.
+
+- **Short functions.** A function does one thing and its name says which. When a function needs a comment to separate its parts, or a view body no longer fits on a screen, split it.
+- **Small functions are what makes unit tests easy.** A rule lives in `OditCore` as a function small enough to be tested alone, with plain values in and out. If a rule is hard to test, it is too big or it sits in the wrong place: fix that before writing the test.
+- **No long view body.** Extract a subview into its own file as soon as a body mixes several concerns.
+
+## Comments
+
+Write a comment only in two cases, and write it in English:
+
+- **Complicated domain knowledge.** A business rule the code cannot express by itself, that the next reader would otherwise "fix". Example: an audit in progress wins over the pause.
+- **A hack or a workaround.** What it works around, why the obvious way does not work, and when it can be removed.
+
+Everything else is noise: no comment that restates a name, describes a type, explains a design choice or narrates how the code got there. Design choices go to this file, history goes to the commit message.
+
+## macOS app
+
+- It must feel like a Mac app: standard window chrome, system font, SF Symbols, standard controls before custom ones. No design system on top.
+- Standard controls keep the system accent color. Colors are semantic system colors, never a fixed value in code. A state is always a shape, a word and a color, never color alone.
+- Light and dark themes are both first-class. Support Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
+- Every action exists as a menu item and in the context menu of what it acts on.
+- Plurals go through the String Catalog (`one` and `other` in both languages), never through a hand-built string.
+- No em dashes in UI copy, comments or docs.
+
+## Working in this repo
+
+- Agent skills in `.agents/skills` give general Swift and macOS guidance. Where a skill and this file disagree, this file wins.
+- Ask before committing and before pushing.
+- Build before saying something works, and say what was not verified.

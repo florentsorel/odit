@@ -1,0 +1,19 @@
+import OditCore
+import SwiftUI
+
+enum Shortcuts {
+    static let auditNow = KeyboardShortcut("r")
+    static let auditNext = KeyboardShortcut("r", modifiers: [.command, .shift])
+    static let quit = KeyboardShortcut("q")
+
+    static func shortcut(for action: FindingAction) -> KeyboardShortcut {
+        switch action {
+        case .fixLocally: KeyboardShortcut(.return, modifiers: .command)
+        case .handToRemoteAgent: KeyboardShortcut("m", modifiers: [.command, .shift])
+        case .createTicket: KeyboardShortcut("t", modifiers: [.command, .shift])
+        case .reject: KeyboardShortcut(.delete, modifiers: .command)
+        case .markAsFixed: KeyboardShortcut("d", modifiers: [.command, .shift])
+        case .moveBackToTriage: KeyboardShortcut("u", modifiers: [.command, .shift])
+        }
+    }
+}

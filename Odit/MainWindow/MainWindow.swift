@@ -1,0 +1,21 @@
+import OditCore
+import SwiftUI
+
+struct MainWindow: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var model = model
+        NavigationSplitView {
+            Sidebar(selection: $model.sidebarSelection)
+        } detail: {
+            DetailColumn()
+        }
+        .sheet(item: $model.findingPendingRejection, content: RejectSheet.init)
+    }
+}
+
+#Preview {
+    MainWindow()
+        .environment(AppModel.sample())
+}

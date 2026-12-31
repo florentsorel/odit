@@ -15,6 +15,7 @@ Status: a mockup. The screens run on fictional data (`AppModel+Sample.swift`). N
 
 - **GitHub access**: an OAuth App with the device flow (a code to enter on github.com), token in the Keychain. No installation on the organization; an owner approves the app once if the organization restricts third-party apps. The token can also write (`repo` scope has no read-only form): read-only is enforced by the app. The GitHub CLI account and a pasted token are fallbacks.
 - **Agents**: the person picks one of the coding agents found on the Mac (Claude Code, Codex, Gemini CLI, and so on). The agent audits and writes fixes; pushes and pull requests go through `gh`. Each agent gets its own adapter, and an agent is offered for unattended audits only if its command line can be limited to read-only commands.
+- **Distribution**: there is no paid Apple Developer account and there will not be one. Releases are signed ad hoc and never notarized: do not add Developer ID signing or notarization. The release notes tell people how to allow the first launch.
 
 ## What comes next
 
@@ -28,7 +29,7 @@ Status: a mockup. The screens run on fictional data (`AppModel+Sample.swift`). N
 - To see the onboarding again: Settings › Run Setup Again. To start from a clean first launch: `defaults delete local.odit.Odit`, and quit the app from its menu rather than killing it, or macOS restores the windows of the previous run.
 - `scripts/build-dmg.sh <version>` builds the Release app for Apple silicon and Intel and writes `build/Odit-<version>.dmg`.
 - CI (`.github/workflows/ci.yml`) runs the tests and that script on every pull request, and keeps the disk image as an artifact for 7 days.
-- A release is a tag: pushing `v1.2.3` runs `.github/workflows/release.yml`, which publishes a GitHub release with `Odit-1.2.3.dmg`. The app is signed ad hoc and not notarized, so macOS blocks its first launch until the person allows it in System Settings.
+- A release is a tag: pushing `v1.2.3` runs `.github/workflows/release.yml`, which publishes a GitHub release with `Odit-1.2.3.dmg`. See Distribution above for what macOS does with it.
 - The rules live in the local Swift package `Packages/OditCore`, linked by the app. It has no UI import and no user-facing string. Its tests use Swift Testing: `swift test --package-path Packages/OditCore`.
 - `Odit/` is a file-system synchronized group. A file added to that folder is part of the app target. Do not edit `project.pbxproj` to add sources.
 - Inside `Odit/`, folders follow features (`Onboarding/`, `Findings/`, `Repositories/`), not file kinds.

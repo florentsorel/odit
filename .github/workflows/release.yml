@@ -1,0 +1,28 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: xcode-27
+    steps:
+      - uses: actions/checkout@v7
+      - name: Select Xcode
+        run: sudo xcode-select --switch /Applications/Xcode_27.3.app
+      - name: Test OditCore
+        run: swift test --package-path Packages/OditCore
+      - name: Build the disk image
+        run: scripts/build-dmg.sh "${GITHUB_REF_NAME#v}"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "build/Odit-${GITHUB_REF_NAME#v}.dmg" \
+            --verify-tag \
+            --generate-notes \
+            --notes-file .github/release-notes.md

@@ -99,6 +99,16 @@ enum SampleData {
             fix: "Créer un index sur (order_id, created_at).",
             status: .fixed
         ),
+        Finding(
+            id: "AUD-0012",
+            title: "Jeton d'API écrit dans les logs",
+            repositoryID: "acme-devops/auth-service",
+            category: .security,
+            severity: .high,
+            impact: 4, exposure: 3, confidence: 5, effort: 1,
+            proof: "Le middleware de log écrit l'en-tête Authorization en clair : 3 200 lignes concernées en 24 h.",
+            fix: "Masquer l'en-tête avant l'écriture et renouveler les jetons exposés."
+        ),
     ]
 
     private static func repository(

@@ -8,6 +8,7 @@ extension FindingCategory {
         case .cost: "Cost"
         case .reliability: "Reliability"
         case .errors: "Errors"
+        case .security: "Security"
         }
     }
 }

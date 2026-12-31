@@ -3,4 +3,5 @@ public enum FindingCategory: CaseIterable, Sendable {
     case cost
     case reliability
     case errors
+    case security
 }

@@ -5,15 +5,14 @@ struct GitHubDeviceCodeView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: Spacing.group) {
             Text("Enter this code on GitHub")
                 .font(.headline)
             Text(verbatim: model.deviceCode)
                 .font(.largeTitle)
                 .monospaced()
                 .textSelection(.enabled)
-                .padding(.vertical)
-            HStack {
+            HStack(spacing: Spacing.related) {
                 if model.gitHubSignIn == .waitingForApproval {
                     ProgressView()
                         .controlSize(.small)

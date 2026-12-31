@@ -5,7 +5,7 @@ struct FindingActions: View {
     let finding: Finding
 
     var body: some View {
-        VStack {
+        VStack(spacing: Spacing.related) {
             if finding.status != .toTriage {
                 Label {
                     Text(finding.status.title)

@@ -6,19 +6,18 @@ struct RepositoriesStep: View {
     @State private var searchText = ""
 
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: Spacing.group) {
             OnboardingStepHeader(
                 title: "Choose repositories",
                 subtitle: "Automatic: Odit audits the repository when its turn comes. Manual: only when you ask."
             )
-            HStack {
+            HStack(spacing: Spacing.related) {
                 TextField("Filter", text: $searchText, prompt: Text("Filter repositories"))
                     .textFieldStyle(.roundedBorder)
                 Button("Select All", action: selectAll)
                 Button("Deselect All", action: deselectAll)
             }
             RepositoryChoiceList(searchText: searchText)
-                .frame(height: Layout.onboardingListHeight)
             Text("\(model.workspace.auditedRepositories.count) repositories chosen")
                 .foregroundStyle(.secondary)
         }

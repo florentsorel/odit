@@ -5,7 +5,7 @@ struct RepositoryChoiceRow: View {
     @Binding var repository: Repository
 
     var body: some View {
-        HStack {
+        HStack(spacing: Spacing.related) {
             Toggle(isOn: $repository.isIncluded) {
                 Text(verbatim: repository.name)
             }

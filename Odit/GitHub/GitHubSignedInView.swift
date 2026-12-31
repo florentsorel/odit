@@ -6,12 +6,12 @@ struct GitHubSignedInView: View {
     let method: GitHubSignInMethod
 
     var body: some View {
-        HStack {
+        HStack(spacing: Spacing.related) {
             Image(systemName: "checkmark.circle.fill")
                 .font(.title)
                 .foregroundStyle(.green)
                 .accessibilityHidden(true)
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: Spacing.tight) {
                 Text("Signed in as \(model.accountName)")
                     .font(.headline)
                 Text(method.title)

@@ -6,13 +6,13 @@ struct FindingRow: View {
     let showsRepository: Bool
 
     var body: some View {
-        HStack {
+        HStack(spacing: Spacing.related) {
             Text(finding.score, format: .number)
                 .font(.title3)
                 .monospacedDigit()
                 .frame(width: Layout.scoreColumnWidth, alignment: .trailing)
                 .accessibilityLabel(Text("Score \(finding.score)"))
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: Spacing.tight) {
                 Text(verbatim: finding.title)
                 if showsRepository {
                     Text(verbatim: finding.repositoryID)

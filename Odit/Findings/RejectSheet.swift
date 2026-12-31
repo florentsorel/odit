@@ -13,7 +13,7 @@ struct RejectSheet: View {
                 TextField("Reason", text: $reason, axis: .vertical)
                     .lineLimit(3...)
             } header: {
-                VStack(alignment: .leading) {
+                VStack(alignment: .leading, spacing: Spacing.tight) {
                     Text("Reject This Finding?")
                         .font(.headline)
                     Text(verbatim: finding.title)

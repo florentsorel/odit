@@ -6,7 +6,7 @@ struct OrganizationChoiceRow: View {
     let repositoryCount: Int
 
     var body: some View {
-        HStack {
+        HStack(spacing: Spacing.related) {
             Toggle(isOn: $organization.isSelected) {
                 Text(verbatim: organization.id)
             }

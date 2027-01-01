@@ -3,6 +3,7 @@ import SwiftUI
 
 struct DiffLineView: View {
     let line: FileDiff.Line
+    let blockPosition: FileDiff.BlockPosition?
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: Spacing.related) {
@@ -15,7 +16,18 @@ struct DiffLineView: View {
         .font(.callout)
         .monospaced()
         .padding(.horizontal, Spacing.related)
-        .background(line.kind.color.opacity(0.18))
+        .background(line.kind.color.opacity(0.18), in: blockShape)
+    }
+
+    private var blockShape: UnevenRoundedRectangle {
+        let top = blockPosition.startsBlock ? Layout.codeCornerRadius : 0
+        let bottom = blockPosition.endsBlock ? Layout.codeCornerRadius : 0
+        return UnevenRoundedRectangle(
+            topLeadingRadius: top,
+            bottomLeadingRadius: bottom,
+            bottomTrailingRadius: bottom,
+            topTrailingRadius: top
+        )
     }
 
     private func number(_ value: Int?) -> some View {
@@ -23,6 +35,16 @@ struct DiffLineView: View {
             .foregroundStyle(.secondary)
             .frame(width: Layout.lineNumberWidth, alignment: .trailing)
             .accessibilityHidden(true)
+    }
+}
+
+extension FileDiff.BlockPosition? {
+    fileprivate var startsBlock: Bool {
+        self == .first || self == .only
+    }
+
+    fileprivate var endsBlock: Bool {
+        self == .last || self == .only
     }
 }
 

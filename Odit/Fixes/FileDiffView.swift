@@ -27,8 +27,8 @@ struct FileDiffView: View {
                     if index > 0 || !hunk.context.isEmpty {
                         HunkHeader(context: hunk.context)
                     }
-                    ForEach(Array(hunk.lines.enumerated()), id: \.offset) { _, line in
-                        DiffLineView(line: line)
+                    ForEach(Array(hunk.lines.enumerated()), id: \.offset) { position, line in
+                        DiffLineView(line: line, blockPosition: hunk.blockPosition(ofLineAt: position))
                     }
                 }
             }

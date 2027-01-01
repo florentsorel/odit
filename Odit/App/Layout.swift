@@ -1,5 +1,4 @@
 enum Layout {
-    static let mainWindowMinWidth = 1040.0
     static let mainWindowMinHeight = 560.0
     static let mainWindowDefaultWidth = 1280.0
     static let mainWindowDefaultHeight = 740.0
@@ -13,7 +12,9 @@ enum Layout {
     static let sidebarMinWidth = 200.0
     static let sidebarIdealWidth = 240.0
     static let sidebarMaxWidth = 320.0
-    static let contentMinWidth = 360.0
+    static let contentMinWidth = 440.0
+    static let contentIdealWidth = 1040.0
+    static let repositoryChooserMinWidth = 800.0
     static let inspectorMinWidth = 300.0
     static let inspectorIdealWidth = 360.0
     static let settingsWidth = 520.0

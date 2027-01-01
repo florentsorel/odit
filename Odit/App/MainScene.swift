@@ -8,7 +8,7 @@ struct MainScene: Scene {
         Window("Odit", id: WindowID.main) {
             MainWindow()
                 .environment(model)
-                .frame(minWidth: Layout.mainWindowMinWidth, minHeight: Layout.mainWindowMinHeight)
+                .frame(minHeight: Layout.mainWindowMinHeight)
         }
         .defaultSize(width: Layout.mainWindowDefaultWidth, height: Layout.mainWindowDefaultHeight)
         .defaultPosition(.center)

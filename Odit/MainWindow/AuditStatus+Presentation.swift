@@ -8,7 +8,7 @@ extension AuditStatus {
         case .auditing: "Auditing…"
         case .paused: "Audits paused"
         case .onlyOnRequest: "Audits only when you ask"
-        case .scheduled: "Next audit in 12 minutes"
+        case .scheduled: "Audits are not available yet"
         }
     }
 
@@ -18,7 +18,7 @@ extension AuditStatus {
         case .auditing: "arrow.triangle.2.circlepath"
         case .paused: "pause.circle"
         case .onlyOnRequest: "hand.raised"
-        case .scheduled: "clock"
+        case .scheduled: "hourglass"
         }
     }
 }

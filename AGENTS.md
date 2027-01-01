@@ -2,7 +2,7 @@
 
 Odit is a native macOS app that audits GitHub repositories and production, read-only, with Claude Code. It lists findings (performance, cost, reliability, recurring errors, security), and the person decides what happens to each one: fix it on this Mac, hand it to a remote agent, create a ticket, or reject it.
 
-Status: GitHub is real, the rest is a mockup. The sign-in, the organizations and the repositories come from GitHub. The agents are the ones found on the Mac. The findings are fictional (`SampleData.swift`), and no audit runs. The repository choices, the chosen agent, its model and effort, the end of the onboarding, the sidebar selection and the inspector visibility are saved.
+Status: everything up to the first audit is real. The sign-in, the organizations and the repositories come from GitHub. The agents are the ones found on the Mac. The findings are fictional (`SampleData.swift`), the actions on them only change their status, and no audit runs: Audit Now is disabled until the engine exists. Never show a made-up value as if it were real. The repository choices, the chosen agent, its model and effort, the pace, the pause, the queue, the end of the onboarding, the sidebar selection and the inspector visibility are saved.
 
 ## What exists
 
@@ -42,7 +42,7 @@ Status: GitHub is real, the rest is a mockup. The sign-in, the organizations and
 
 - **`OditCore` decides, the app shows.** What is audited, how findings are ordered and searched, which actions a finding accepts, when the onboarding may continue: all of it is in the package, as value types, with tests. A new rule goes there first, with its test.
 - **Presentation extensions** (`Severity+Presentation.swift` and the like) give the core types their title, symbol and color. They sit next to the feature that shows them.
-- **`AppModel`** is the only `@Observable` object. It holds the `Workspace`, the selection and what the mockup simulates. Views read it from the environment.
+- **`AppModel`** is the only `@Observable` object. It holds the `Workspace`, the selection and the settings. Views read it from the environment.
 - **One action, one place.** `FindingActionButton` and `RepositoryMenuItems` are used by the window, the menu bar and the context menus. Do not write a second button for an existing action.
 - **Menu bar commands name a target, not a value.** A command takes `FindingTarget.selection` or `RepositoryTarget.selection` and the model resolves it when the command runs. A menu item built with the identifier of the selected finding can run after the selection has changed, and act on the wrong finding.
 - **Keyboard shortcuts** are all declared in `Shortcuts.swift`.

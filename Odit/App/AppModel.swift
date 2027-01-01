@@ -12,18 +12,22 @@ final class AppModel {
         didSet { defaults.set(selectedAgentID, forKey: DefaultsKey.selectedAgentID) }
     }
     var agentTunings: [Agent.ID: AgentTuning] {
-        didSet { defaults.set(try? JSONEncoder().encode(agentTunings), forKey: DefaultsKey.agentTunings) }
+        didSet { defaults.save(agentTunings, forKey: DefaultsKey.agentTunings) }
     }
     var workspace: Workspace {
         didSet {
             if workspace.choices != oldValue.choices {
-                choicesStore.save(workspace.choices)
+                defaults.save(workspace.choices, forKey: DefaultsKey.repositoryChoices)
                 sidebarSelection = workspace.reachable(sidebarSelection)
             }
         }
     }
-    var schedule = Schedule()
-    var isPaused = false
+    var schedule: Schedule {
+        didSet { defaults.save(schedule, forKey: DefaultsKey.schedule) }
+    }
+    var isPaused: Bool {
+        didSet { defaults.set(isPaused, forKey: DefaultsKey.isPaused) }
+    }
     var findingPendingRejection: Finding?
     var selectedFindingID: Finding.ID?
     var sidebarSelection: SidebarItem? {
@@ -33,14 +37,12 @@ final class AppModel {
             defaults.set(sidebarSelection?.rawValue, forKey: DefaultsKey.sidebarSelection)
         }
     }
-    private(set) var isAuditing = false
     var gitHubSignIn: GitHubSignIn
     var gitHubError: GitHubError?
     var isLoadingRepositories = false
 
     @ObservationIgnored let gitHub: GitHubSession
     @ObservationIgnored var gitHubTask: Task<Void, Never>?
-    @ObservationIgnored private let choicesStore: RepositoryChoicesStore
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "local.odit.Odit", category: "findings")
 
@@ -54,12 +56,12 @@ final class AppModel {
     ) {
         self.agents = agents
         self.selectedAgentID = selectedAgentID
-        self.agentTunings = defaults.data(forKey: DefaultsKey.agentTunings)
-            .flatMap { try? JSONDecoder().decode([Agent.ID: AgentTuning].self, from: $0) } ?? [:]
+        self.agentTunings = defaults.value([Agent.ID: AgentTuning].self, forKey: DefaultsKey.agentTunings) ?? [:]
+        self.schedule = defaults.value(Schedule.self, forKey: DefaultsKey.schedule) ?? Schedule()
+        self.isPaused = defaults.bool(forKey: DefaultsKey.isPaused)
         self.workspace = workspace
         self.gitHub = gitHub
         self.gitHubSignIn = gitHubSignIn
-        self.choicesStore = RepositoryChoicesStore(defaults: defaults)
         self.defaults = defaults
         let savedSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
         self.sidebarSelection = workspace.reachable(savedSelection ?? .findings(.toTriage))
@@ -68,7 +70,7 @@ final class AppModel {
     var status: AuditStatus {
         .resolve(
             isSignedIn: gitHubSignIn.isSignedIn || gitHubSignIn == .connecting,
-            isAuditing: isAuditing,
+            isAuditing: false,
             isPaused: isPaused,
             frequency: schedule.frequency
         )
@@ -139,16 +141,6 @@ final class AppModel {
             try workspace.apply(action, reason: reason, toFinding: id)
         } catch {
             logger.error("Action \(String(describing: action)) refused on \(id): \(String(describing: error))")
-        }
-    }
-
-    /// Placeholder until the engine exists: the audit only shows its status for a moment.
-    func auditNow() {
-        guard !isAuditing else { return }
-        isAuditing = true
-        Task {
-            try? await Task.sleep(for: .seconds(3))
-            isAuditing = false
         }
     }
 }

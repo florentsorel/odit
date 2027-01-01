@@ -261,6 +261,16 @@
         }
       }
     },
+    "Audits are not available yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les audits ne sont pas encore disponibles"
+          }
+        }
+      }
+    },
     "Audits only when you ask": {
       "localizations": {
         "fr": {
@@ -921,16 +931,6 @@
         }
       }
     },
-    "Next audit in 12 minutes": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prochain audit dans 12 minutes"
-          }
-        }
-      }
-    },
     "No Finding Selected": {
       "localizations": {
         "fr": {
@@ -1087,6 +1087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir Odit à l’ouverture de session"
+          }
+        }
+      }
+    },
+    "Open System Settings…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Réglages Système…"
           }
         }
       }
@@ -1846,6 +1856,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Très élevé"
+          }
+        }
+      }
+    },
+    "macOS asks for your approval first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS demande d’abord votre accord."
+          }
+        }
+      }
+    },
+    "macOS refused the change.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS a refusé la modification."
           }
         }
       }

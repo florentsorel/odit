@@ -35,8 +35,16 @@ struct WorkspaceCatalogTests {
     }
 
     @Test func choicesSurviveARoundTrip() throws {
-        let choices = Fixtures.workspace().choices
-        let data = try JSONEncoder().encode(choices)
-        #expect(try JSONDecoder().decode(RepositoryChoices.self, from: data) == choices)
+        var workspace = Fixtures.workspace()
+        workspace.toggleQueue(for: "acme/payments")
+        let data = try JSONEncoder().encode(workspace.choices)
+        let restored = try Workspace(choices: JSONDecoder().decode(RepositoryChoices.self, from: data), findings: [])
+        #expect(restored == workspace)
+        #expect(restored.isQueued("acme/payments"))
+    }
+
+    @Test func choicesSavedBeforeTheQueueStillLoad() throws {
+        let saved = Data(#"{"organizations":[],"repositories":[]}"#.utf8)
+        #expect(try JSONDecoder().decode(RepositoryChoices.self, from: saved).queuedRepositoryIDs.isEmpty)
     }
 }

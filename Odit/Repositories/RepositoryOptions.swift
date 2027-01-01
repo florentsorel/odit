@@ -6,28 +6,29 @@ struct RepositoryOptions: View {
     let repository: Repository
 
     var body: some View {
-        @Bindable var model = model
-        Form {
-            AuditModePicker(mode: $model[modeOf: target])
-                .pickerStyle(.segmented)
-                .fixedSize()
-            Text(repository.mode.explanation)
-                .foregroundStyle(.secondary)
-            Toggle("Audit before the other repositories", isOn: $model[isPriority: target])
-                .disabled(repository.mode == .manual)
-                .frame(minHeight: Layout.formRowHeight)
-            AgentTuningFields(tuning: $model[tuningOf: target], settings: model.tuning)
-            LabeledContent("Last audit") {
-                LastAuditText(date: repository.lastAudit)
-            }
-            .frame(minHeight: Layout.formRowHeight)
-            LabeledContent("Next audit") {
-                RepositoryQueueControl(target: target)
-            }
+        ViewThatFits(in: .horizontal) {
+            bar(queueLabelStyle: .titleOnly)
+            bar(queueLabelStyle: .iconOnly)
         }
-        .formStyle(.columns)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Spacing.group)
+        .padding(.horizontal, Spacing.group)
+        .padding(.vertical, Spacing.related)
+    }
+
+    private func bar(queueLabelStyle: some LabelStyle) -> some View {
+        @Bindable var model = model
+        return HStack(spacing: Spacing.related) {
+            AuditModePicker(mode: $model[modeOf: target])
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .fixedSize()
+                .help(Text(repository.mode.explanation))
+            AgentTuningMenu(tuning: $model[tuningOf: target], settings: model.tuning)
+            RepositoryPriorityToggle(isPriority: $model[isPriority: target])
+                .disabled(repository.mode == .manual)
+            Spacer()
+            RepositoryQueueToggle(target: target)
+                .labelStyle(queueLabelStyle)
+        }
     }
 
     private var target: RepositoryTarget {

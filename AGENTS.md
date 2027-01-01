@@ -7,7 +7,7 @@ Status: everything up to the first audit is real. The sign-in, the organizations
 ## What exists
 
 - **Onboarding** in its own window at first launch: GitHub sign-in, choice of the coding agent, organizations, repositories with their mode (automatic or manual), pace.
-- **Main window**: a sidebar with the findings (to triage, in progress, closed) and the audited repositories. A repository page shows its editable options above its findings. An inspector shows the selected finding and its actions. A search field filters the findings.
+- **Main window**: a sidebar with the findings (to triage, in progress, closed) and the audited repositories. A repository page shows its options in a single bar above its findings: the findings are what the page is for, so the options never take more than one line. An inspector shows the selected finding and its actions. A search field filters the findings.
 - **Menus**: every action on a finding or a repository is in the Finding and Repository menus, with a shortcut, and in the context menu of its row.
 - **Menu bar item** and **Settings** (pace, GitHub connection, agent). When GitHub is disconnected, the sidebar says so and links to Settings.
 

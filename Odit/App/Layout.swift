@@ -1,5 +1,5 @@
 enum Layout {
-    static let mainWindowMinWidth = 860.0
+    static let mainWindowMinWidth = 1040.0
     static let mainWindowMinHeight = 560.0
     static let mainWindowDefaultWidth = 1180.0
     static let mainWindowDefaultHeight = 740.0
@@ -17,6 +17,5 @@ enum Layout {
     static let inspectorMaxWidth = 480.0
     static let settingsWidth = 480.0
     static let scoreColumnWidth = 34.0
-    static let formRowHeight = 28.0
     static let rowVerticalPadding = 4.0
 }

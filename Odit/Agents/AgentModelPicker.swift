@@ -11,12 +11,11 @@ struct AgentModelPicker: View {
     @Environment(AppModel.self) private var model
     @Binding var modelID: AgentModel.ID?
     let settings: AgentTuning?
-    @State private var isNamingModel = false
-    @State private var typedName = ""
+    @Binding var isNamingModel: Bool
 
     var body: some View {
         Picker("Model", selection: choice) {
-            InheritedChoiceLabel(isInSettings: settings == nil, value: settings?.model.map(name))
+            InheritedChoiceLabel(isInSettings: settings == nil, value: settings?.model.map(model.modelName))
                 .tag(Choice.inherited)
             Divider()
             ForEach(model.selectedAgentModels) { model in
@@ -32,13 +31,6 @@ struct AgentModelPicker: View {
                 .tag(Choice.other)
         }
         .fixedSize()
-        .alert("Model Name", isPresented: $isNamingModel) {
-            TextField("Model name", text: $typedName)
-            Button("Use Model", action: useTypedName)
-            Button("Cancel", role: .cancel) {}
-        } message: {
-            Text("Type the name as the agent expects it after --model.")
-        }
     }
 
     private var choice: Binding<Choice> {
@@ -53,19 +45,7 @@ struct AgentModelPicker: View {
         }
     }
 
-    private func name(of id: AgentModel.ID) -> String {
-        model.selectedAgentModels.first { $0.id == id }?.name ?? id
-    }
-
     private func isListed(_ id: AgentModel.ID) -> Bool {
         model.selectedAgentModels.contains { $0.id == id }
-    }
-
-    private func useTypedName() {
-        let name = typedName.trimmingCharacters(in: .whitespaces)
-        if !name.isEmpty {
-            modelID = name
-        }
-        typedName = ""
     }
 }

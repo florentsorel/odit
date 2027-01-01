@@ -1,6 +1,26 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@, audited %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, audité %2$@"
+          }
+        }
+      }
+    },
+    "%@, never audited": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, jamais audité"
+          }
+        }
+      }
+    },
     "%lld findings to triage": {
       "localizations": {
         "en": {
@@ -811,16 +831,6 @@
         }
       }
     },
-    "Last audit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernier audit"
-          }
-        }
-      }
-    },
     "Loading your repositories…": {
       "localizations": {
         "fr": {
@@ -891,6 +901,16 @@
         }
       }
     },
+    "Model and effort for this repository": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle et effort pour ce repo"
+          }
+        }
+      }
+    },
     "Model name": {
       "localizations": {
         "fr": {
@@ -907,26 +927,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remettre à trier"
-          }
-        }
-      }
-    },
-    "Never": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jamais"
-          }
-        }
-      }
-    },
-    "Next audit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prochain audit"
           }
         }
       }
@@ -957,16 +957,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pas installé sur ce Mac"
-          }
-        }
-      }
-    },
-    "Not queued": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas en attente"
           }
         }
       }
@@ -1157,6 +1147,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preuve"
+          }
+        }
+      }
+    },
+    "Put this repository first for the next audit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mettre ce repo en tête pour le prochain audit"
+          }
+        }
+      }
+    },
+    "Queued": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En attente"
           }
         }
       }

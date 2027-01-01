@@ -631,6 +631,36 @@
         }
       }
     },
+    "Delete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Delete This Finding?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer ce constat ?"
+          }
+        }
+      }
+    },
+    "Delete…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer…"
+          }
+        }
+      }
+    },
     "Deselect All": {
       "localizations": {
         "fr": {
@@ -2536,6 +2566,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS a refusé la modification."
+          }
+        }
+      }
+    },
+    "“%@” will be forgotten. A later audit can report it again. To never see it again, reject it instead.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » sera oublié. Un prochain audit pourra le signaler à nouveau. Pour ne plus jamais le voir, rejetez-le plutôt."
           }
         }
       }

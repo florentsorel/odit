@@ -11,11 +11,12 @@ struct FindingCommands: Commands {
                     FindingActionButton(action: action, target: .selection)
                         .keyboardShortcut(Shortcuts.shortcut(for: action))
                 }
-                if group != FindingAction.menuGroups.last {
-                    Divider()
-                }
+                Divider()
             }
             .environment(model)
+            DeleteFindingButton(target: .selection)
+                .keyboardShortcut(Shortcuts.deleteFinding)
+                .environment(model)
         }
     }
 }

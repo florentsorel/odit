@@ -26,6 +26,14 @@ struct WorkspaceAuditsTests {
         #expect(workspace.findings.count == expected)
     }
 
+    @Test mutating func aDeletedFindingIsForgotten() {
+        workspace.deleteFinding(id: "AUD-0041")
+        #expect(workspace.findings.isEmpty)
+        #expect(request().knownFindings.isEmpty)
+        record(["No timeout"])
+        #expect(workspace.findings.map(\.title) == ["No timeout"])
+    }
+
     @Test mutating func anAuditLeavesTheQueueAndIsRemembered() {
         workspace.toggleQueue(for: "acme/payments")
         record([])

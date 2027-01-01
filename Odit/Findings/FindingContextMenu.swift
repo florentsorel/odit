@@ -10,6 +10,8 @@ struct FindingContextMenu: View {
             ForEach(finding.status.availableActions, id: \.self) { action in
                 FindingActionButton(action: action, target: .finding(findingID))
             }
+            Divider()
+            DeleteFindingButton(target: .finding(findingID))
         }
     }
 }

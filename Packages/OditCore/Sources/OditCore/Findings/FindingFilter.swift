@@ -1,3 +1,4 @@
+/// The pages of the sidebar.
 public enum FindingFilter: String, CaseIterable, Identifiable, Sendable {
     case toTriage
     case inProgress

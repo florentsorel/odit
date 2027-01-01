@@ -1,3 +1,5 @@
+import Foundation
+
 public struct Workspace: Equatable, Sendable {
     public var organizations: [Organization]
     public var repositories: [Repository]
@@ -40,9 +42,13 @@ public struct Workspace: Equatable, Sendable {
             .sorted(by: Finding.triageOrder)
     }
 
-    public func findings(in repositoryID: Repository.ID, search: String = "") -> [Finding] {
+    public func findings(
+        in repositoryID: Repository.ID,
+        scope: FindingScope = .all,
+        search: String = ""
+    ) -> [Finding] {
         findings
-            .filter { $0.repositoryID == repositoryID && $0.matches(search: search) }
+            .filter { $0.repositoryID == repositoryID && scope.contains($0.status) && $0.matches(search: search) }
             .sorted(by: Finding.triageOrder)
     }
 
@@ -55,19 +61,20 @@ public struct Workspace: Equatable, Sendable {
     }
 
     /// Unlike a rejected finding, a deleted one is forgotten: a later audit can report it again.
-    public mutating func deleteFinding(id: Finding.ID) {
-        findings.removeAll { $0.id == id }
+    public mutating func deleteFindings(ids: Set<Finding.ID>) {
+        findings.removeAll { ids.contains($0.id) }
     }
 
     public mutating func apply(
         _ action: FindingAction,
         reason: String = "",
-        toFinding id: Finding.ID
+        toFinding id: Finding.ID,
+        at date: Date = .now
     ) throws(FindingActionError) {
         guard let index = findings.firstIndex(where: { $0.id == id }) else {
             throw .findingNotFound
         }
-        try findings[index].apply(action, reason: reason)
+        try findings[index].apply(action, reason: reason, at: date)
     }
 
     public mutating func setTuning(_ tuning: AgentTuning, of agentID: Agent.ID, forFinding id: Finding.ID) {

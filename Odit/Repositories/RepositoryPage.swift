@@ -10,7 +10,7 @@ struct RepositoryPage: View {
         content
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    RepositoryTabPicker(tab: $model.repositoryTab, findingCount: findings(search: "").count)
+                    RepositoryTabPicker(tab: $model.repositoryTab, findingCount: openFindingCount)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     RepositoryAuditMenu(target: .repository(repository.id))
@@ -27,7 +27,9 @@ struct RepositoryPage: View {
             VStack(spacing: 0) {
                 UnsupportedAgentNotice()
                 RepositoryAuditProgress(repositoryID: repository.id)
-                SearchableFindings(showsRepository: false, findings: findings(search:))
+                SearchableFindings(showsRepository: false, scopes: [.open, .fixed, .rejected, .all]) { search, scope in
+                    model.workspace.findings(in: repository.id, scope: scope, search: search)
+                }
             }
         case .audits: RepositoryAudits(repository: repository)
         }
@@ -37,11 +39,11 @@ struct RepositoryPage: View {
         repository.subtitle(queuePosition: model.workspace.queuePosition(of: repository.id))
     }
 
-    private func findings(search: String) -> [Finding] {
-        model.workspace.findings(in: repository.id, search: search)
+    private var openFindingCount: Int {
+        model.workspace.findings(in: repository.id, scope: .open).count
     }
 
     private func clearSelection() {
-        model.selectedFindingID = nil
+        model.selectedFindingIDs = []
     }
 }

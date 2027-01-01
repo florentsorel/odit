@@ -8,6 +8,10 @@ public enum FindingStatus: String, CaseIterable, Codable, Sendable {
     case fixed
     case rejected
 
+    public var isClosed: Bool {
+        self == .fixed || self == .rejected
+    }
+
     public var availableActions: [FindingAction] {
         switch self {
         case .toTriage: [.fixLocally, .handToRemoteAgent, .createTicket, .markAsFixed, .reject]

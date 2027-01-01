@@ -37,14 +37,14 @@ final class AppModel {
     }
     var settingsTab = SettingsTab.general
     var findingPendingRejection: Finding?
-    var findingPendingDeletion: Finding?
+    var findingsPendingDeletion: [Finding] = []
     var findingPendingDiscard: Finding?
     var findingPendingPullRequest: Finding?
-    var selectedFindingID: Finding.ID?
+    var selectedFindingIDs: Set<Finding.ID> = []
     var sidebarSelection: SidebarItem? {
         didSet {
             guard sidebarSelection != oldValue else { return }
-            selectedFindingID = nil
+            selectedFindingIDs = []
             repositoryTab = .findings
             defaults.set(sidebarSelection?.rawValue, forKey: DefaultsKey.sidebarSelection)
         }
@@ -105,10 +105,17 @@ final class AppModel {
         )
     }
 
+    /// An action other than a deletion is about one finding only.
     func findingID(for target: FindingTarget) -> Finding.ID? {
+        let ids = findingIDs(for: target)
+        return ids.count == 1 ? ids.first : nil
+    }
+
+    func findingIDs(for target: FindingTarget) -> Set<Finding.ID> {
         switch target {
-        case .selection: selectedFindingID
-        case .finding(let id): id
+        case .selection: selectedFindingIDs
+        case .finding(let id): [id]
+        case .findings(let ids): ids
         }
     }
 
@@ -177,17 +184,17 @@ final class AppModel {
     }
 
     func requestDeletion(of target: FindingTarget) {
-        findingPendingDeletion = findingID(for: target).flatMap { workspace.finding(id: $0) }
+        let ids = findingIDs(for: target)
+        findingsPendingDeletion = workspace.findings.filter { ids.contains($0.id) }
     }
 
-    func delete(_ id: Finding.ID) {
-        if selectedFindingID == id {
-            selectedFindingID = nil
-        }
-        if let finding = workspace.finding(id: id) {
+    func delete(_ findings: [Finding]) {
+        let ids = Set(findings.map(\.id))
+        selectedFindingIDs.subtract(ids)
+        for finding in findings {
             deleteFix(of: finding)
         }
-        workspace.deleteFinding(id: id)
+        workspace.deleteFindings(ids: ids)
     }
 
     private func saveHistory() {

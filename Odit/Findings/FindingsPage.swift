@@ -6,9 +6,13 @@ struct FindingsPage: View {
     let filter: FindingFilter
 
     var body: some View {
-        SearchableFindings(showsRepository: true) { search in
-            model.workspace.findings(matching: filter, search: search)
+        SearchableFindings(showsRepository: true, scopes: scopes) { search, scope in
+            model.workspace.findings(matching: filter, search: search).filter { scope.contains($0.status) }
         }
         .navigationTitle(Text(filter.title))
+    }
+
+    private var scopes: [FindingScope] {
+        filter == .closed ? [.closed, .fixed, .rejected] : [.open]
     }
 }

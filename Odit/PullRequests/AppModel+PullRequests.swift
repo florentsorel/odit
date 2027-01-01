@@ -51,6 +51,6 @@ extension AppModel {
         defer { busyFindingIDs.remove(id) }
         let isMerged = pullRequest.state == .merged
         let keepsFix = isMerged ? await fixer.cleanUp(finding, mergedIn: pullRequest, token: token) : true
-        workspace.follow(pullRequest.state, of: id, keepsFix: keepsFix)
+        workspace.follow(pullRequest.state, of: id, keepsFix: keepsFix, at: pullRequest.mergeDate ?? .now)
     }
 }

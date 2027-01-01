@@ -9,7 +9,7 @@ struct FindingInspectorModifier: ViewModifier {
     func body(content: Content) -> some View {
         content
             .inspector(isPresented: $isPresented) {
-                FindingInspector(finding: finding)
+                FindingInspector(findings: findings)
                     .inspectorColumnWidth(
                         min: Layout.inspectorMinWidth,
                         ideal: Layout.inspectorIdealWidth,
@@ -17,7 +17,7 @@ struct FindingInspectorModifier: ViewModifier {
                     )
                     .interactiveDismissDisabled()
                     .toolbar {
-                        if finding != nil {
+                        if !findings.isEmpty {
                             ToolbarSpacer(.flexible)
                             ToolbarItem {
                                 Button("Close Inspector", systemImage: "sidebar.trailing", action: close)
@@ -26,27 +26,27 @@ struct FindingInspectorModifier: ViewModifier {
                     }
             }
             .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { windowWidth = $0 }
-            .onChange(of: finding?.id, followSelection)
+            .onChange(of: findings.isEmpty, followSelection)
             .onChange(of: isPresented, reopenIfNeeded)
     }
 
-    private var finding: Finding? {
-        model.selectedFindingID.flatMap { model.workspace.finding(id: $0) }
+    private var findings: [Finding] {
+        model.workspace.findings.filter { model.selectedFindingIDs.contains($0.id) }
     }
 
     private func followSelection() {
-        isPresented = finding != nil
+        isPresented = !findings.isEmpty
     }
 
     /// SwiftUI reports the end of the closing animation as a change to `false`, even when a finding was selected
     /// meanwhile. The panel would then stay closed on a selected finding.
     private func reopenIfNeeded() {
-        if !isPresented, finding != nil {
+        if !isPresented, !findings.isEmpty {
             Task { isPresented = true }
         }
     }
 
     private func close() {
-        model.selectedFindingID = nil
+        model.selectedFindingIDs = []
     }
 }

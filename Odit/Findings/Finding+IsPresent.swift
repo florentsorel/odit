@@ -7,3 +7,11 @@ extension Finding? {
         set { if !newValue { self = nil } }
     }
 }
+
+extension [Finding] {
+    /// For an alert about several findings: closing the alert forgets them.
+    var isPresent: Bool {
+        get { !isEmpty }
+        set { if !newValue { self = [] } }
+    }
+}

@@ -18,6 +18,7 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
     public private(set) var rejectionReason: String
     public internal(set) var localFix: LocalFix?
     public internal(set) var mergedPullRequest: URL?
+    public internal(set) var closingDate: Date?
     private var tunings: [Agent.ID: AgentTuning] = [:]
 
     public init(
@@ -80,6 +81,17 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
         return lhs.id < rhs.id
     }
 
+    static func latestClosedFirst(_ lhs: Finding, _ rhs: Finding) -> Bool {
+        let lhsDate = lhs.closingDate ?? .distantPast
+        let rhsDate = rhs.closingDate ?? .distantPast
+        return lhsDate == rhsDate ? lhs.id > rhs.id : lhsDate > rhsDate
+    }
+
+    /// The number ends the address of a pull request.
+    public var pullRequestNumber: Int? {
+        (mergedPullRequest ?? localFix?.pullRequest).flatMap { Int($0.lastPathComponent) }
+    }
+
     public func matches(search text: String) -> Bool {
         let query = text.trimmingCharacters(in: .whitespaces)
         return query.isEmpty || [id, title, repositoryID].contains { $0.localizedStandardContains(query) }
@@ -92,7 +104,7 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
         return localFix.pullRequest == nil ? .fixReady : .pullRequestCreated
     }
 
-    public mutating func apply(_ action: FindingAction, reason: String = "") throws(FindingActionError) {
+    public mutating func apply(_ action: FindingAction, reason: String = "", at date: Date = .now) throws(FindingActionError) {
         guard status.availableActions.contains(action) else {
             throw .notAvailable
         }
@@ -101,6 +113,7 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
             throw .missingReason
         }
         status = action == .reopen ? statusOnceReopened : action.resultingStatus
+        closingDate = status.isClosed ? date : nil
         rejectionReason = action == .reject ? trimmedReason : ""
         if action == .discardFix {
             localFix = nil

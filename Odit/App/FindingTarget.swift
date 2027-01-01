@@ -5,4 +5,5 @@ import OditCore
 enum FindingTarget: Hashable {
     case selection
     case finding(Finding.ID)
+    case findings(Set<Finding.ID>)
 }

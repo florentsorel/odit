@@ -18,6 +18,7 @@ struct AgentTuningSettings: View {
             if !model.usesAuditTuningForFixes {
                 AgentTuningForm(tuning: $model.fixTuning, inherited: .agentDefault)
             }
+            CoAuthorToggle()
         }
     }
 }

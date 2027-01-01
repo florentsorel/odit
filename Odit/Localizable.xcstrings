@@ -761,6 +761,16 @@
         }
       }
     },
+    "Co-author of the commit: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Co-auteur du commit : %@"
+          }
+        }
+      }
+    },
     "Confidence": {
       "localizations": {
         "fr": {
@@ -1697,6 +1707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autres options d’audit"
+          }
+        }
+      }
+    },
+    "Name the agent as co-author in the commits": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nommer l’agent comme co-auteur dans les commits"
           }
         }
       }

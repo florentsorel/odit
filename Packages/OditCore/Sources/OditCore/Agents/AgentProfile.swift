@@ -11,6 +11,7 @@ public struct AgentProfile: Sendable {
 
     public let id: Agent.ID
     let command: String
+    let signature: AgentSignature
     let models: ModelSource
     let efforts: [AgentEffort]
     let effortArguments: @Sendable (AgentEffort) -> [String]

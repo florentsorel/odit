@@ -35,6 +35,9 @@ final class AppModel {
     var isPaused: Bool {
         didSet { defaults.set(isPaused, forKey: DefaultsKey.isPaused) }
     }
+    var namesAgentInCommits: Bool {
+        didSet { defaults.set(namesAgentInCommits, forKey: DefaultsKey.namesAgentInCommits) }
+    }
     var settingsTab = SettingsTab.general
     var findingPendingRejection: Finding?
     var findingsPendingDeletion: [Finding] = []
@@ -86,6 +89,7 @@ final class AppModel {
         self.fixTunings = defaults.value([Agent.ID: AgentTuning].self, forKey: DefaultsKey.fixTunings) ?? [:]
         self.schedule = defaults.value(Schedule.self, forKey: DefaultsKey.schedule) ?? Schedule()
         self.isPaused = defaults.bool(forKey: DefaultsKey.isPaused)
+        self.namesAgentInCommits = defaults.object(forKey: DefaultsKey.namesAgentInCommits) as? Bool ?? true
         self.workspace = workspace
         self.gitHub = gitHub
         self.gitHubSignIn = gitHubSignIn

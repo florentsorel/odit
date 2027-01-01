@@ -2,12 +2,16 @@ import Foundation
 
 extension Fixer {
     /// Can be called again after a failure: what was already committed or pushed is kept.
-    public func createPullRequest(_ draft: PullRequestDraft, for finding: Finding) async throws -> URL {
+    public func createPullRequest(
+        _ draft: PullRequestDraft,
+        for finding: Finding,
+        coAuthor: CoAuthor? = nil
+    ) async throws -> URL {
         guard let fix = finding.localFix else { throw AuditError.unexpected }
         let token = try await pullRequests.token()
         let author = try await pullRequests.author()
         do {
-            try await workshop.commit(finding, title: draft.commitTitle, author: author)
+            try await workshop.commit(finding, title: draft.commitTitle, author: author, coAuthor: coAuthor)
             try await workshop.push(finding, to: fix.branch, token: token)
         } catch AuditError.gitFailed(let details) {
             throw AuditError.pullRequestFailed(details: details)

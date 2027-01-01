@@ -26,7 +26,7 @@ Status: a mockup. The screens run on fictional data (`AppModel+Sample.swift`). N
 - Open `Odit.xcodeproj` in Xcode and run the `Odit` scheme.
 - From the command line: `xcodebuild -project Odit.xcodeproj -scheme Odit -configuration Debug -derivedDataPath build build`. The app lands in `build/Build/Products/Debug/Odit.app`.
 - To see the onboarding again: Settings › Run Setup Again. To start from a clean first launch: `defaults delete local.odit.Odit`, and quit the app from its menu rather than killing it, or macOS restores the windows of the previous run.
-- `scripts/build-dmg.sh <version>` builds the Release app for Apple silicon and Intel and writes `build/Odit-<version>.dmg`.
+- `scripts/build-dmg.sh [version]` builds the Release app for Apple silicon and Intel and writes `build/Odit-<version>.dmg`. Without a version it writes `build/Odit-dev.dmg`, which is what CI does: only a tag gives a version.
 - CI (`.github/workflows/ci.yml`) runs the tests and that script on every pull request, and keeps the disk image as an artifact for 7 days.
 - A release is a tag: pushing `v1.2.3` runs `.github/workflows/release.yml`, which publishes a GitHub release with `Odit-1.2.3.dmg`. See Distribution above for what macOS does with it.
 - The rules live in the local Swift package `Packages/OditCore`, linked by the app. It has no UI import and no user-facing string. Its tests use Swift Testing: `swift test --package-path Packages/OditCore`.

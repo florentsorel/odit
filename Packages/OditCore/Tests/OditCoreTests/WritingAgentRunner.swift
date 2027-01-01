@@ -8,7 +8,7 @@ struct WritingAgentRunner: CommandRunner {
     var answer = CommandResult(output: """
     {"type":"system","subtype":"init","model":"claude-opus"}
     {"type":"assistant","message":{"content":[{"type":"tool_use","name":"Edit","input":{"file_path":"main.txt"}}]}}
-    {"type":"result","is_error":false,"structured_output":{"summary":"Changed the text."}}
+    {"type":"result","is_error":false,"structured_output":{"title":"fix: change the text","summary":"Changed the text."}}
     """)
 
     func run(_ command: Command, onLine: (@Sendable (String) async -> Void)?) async throws -> CommandResult {

@@ -1,6 +1,7 @@
 import Foundation
 
 public struct Fixer: Sendable {
+    let pullRequests: PullRequestCommandLine
     private let finder: ExecutableFinder
     private let folders: FixFolders
     var workshop: FixWorkshop
@@ -15,6 +16,7 @@ public struct Fixer: Sendable {
         now: @escaping @Sendable () -> Date = { .now }
     ) {
         self.finder = finder
+        self.pullRequests = PullRequestCommandLine(finder: finder, runner: runner)
         self.folders = folders
         self.workshop = FixWorkshop(
             git: GitCommandLine(finder: finder, runner: runner, keepsLinks: true),
@@ -60,22 +62,23 @@ public struct Fixer: Sendable {
             schema: FixSchema.text,
             finder: finder
         )
-        let commit = try await workshop.prepare(finding, token: token)
-        await onEvent(.downloaded(commit: commit))
+        let start = try await workshop.prepare(finding, token: token)
+        await onEvent(.downloaded(commit: start.commit))
         let temporary = folders.temporary(of: finding)
         defer { try? FileManager.default.removeItem(at: temporary) }
         let answer = try await run.start(
             in: AgentFolders(home: home, code: folders.worktree(of: finding), temporary: temporary),
             git: workshop.git,
-            instructions: request.instructions,
+            instructions: { request.instructions(recentTitles: start.recentTitles, tools: $0) },
             onEvent: onEvent
         )
-        guard try await !workshop.changes(of: finding, since: commit).isEmpty else {
+        guard try await !workshop.changes(of: finding, since: start.commit).isEmpty else {
             throw AuditError.nothingChanged(details: answer.report.summary)
         }
         return LocalFix(
-            branch: finding.fixBranch,
-            baseCommit: commit,
+            branch: start.branch,
+            baseCommit: start.commit,
+            title: answer.report.title?.firstLine,
             summary: answer.report.summary,
             agentID: request.agentID,
             model: answer.model,

@@ -15,8 +15,7 @@ struct FindingRow: View {
                         .foregroundStyle(.secondary)
                 }
                 if finding.status != .toTriage {
-                    Text(finding.status.title)
-                        .foregroundStyle(.secondary)
+                    FindingStatusLabel(status: finding.status)
                 }
             }
             Spacer()

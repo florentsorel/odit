@@ -25,10 +25,16 @@ final class GitFixture {
         try await git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--quiet", "-m", "change")
     }
 
-    func git(_ arguments: String...) async throws {
+    func log(_ branch: String) async throws -> [String] {
+        try await git("log", "--format=%an <%ae> %s", branch).split(separator: "\n").map(String.init)
+    }
+
+    @discardableResult
+    func git(_ arguments: String...) async throws -> String {
         let command = Command(path: "/usr/bin/git", arguments: ["-C", origin.path()] + arguments)
         let result = try await runner.run(command)
         guard result.hasSucceeded else { throw AuditError.gitFailed(details: result.errors) }
+        return result.output
     }
 
     func text(of file: URL) -> String? {

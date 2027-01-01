@@ -24,6 +24,27 @@ struct WorkspaceFixesTests {
         #expect(workspace.finding(id: "AUD-0001")?.localFix == nil)
     }
 
+    @Test mutating func aReopenedFindingKeepsItsFix() throws {
+        try workspace.apply(.fixLocally, toFinding: "AUD-0001")
+        workspace.finishFix(of: "AUD-0001", with: fix)
+        try workspace.apply(.markAsFixed, toFinding: "AUD-0001")
+        try workspace.apply(.reopen, toFinding: "AUD-0001")
+        #expect(workspace.finding(id: "AUD-0001")?.status == .fixReady)
+        #expect(workspace.finding(id: "AUD-0001")?.localFix == fix)
+    }
+
+    @Test mutating func aPullRequestIsKeptWithItsFix() throws {
+        let url = try #require(URL(string: "https://github.com/acme/payments/pull/7"))
+        try workspace.apply(.fixLocally, toFinding: "AUD-0001")
+        workspace.finishFix(of: "AUD-0001", with: fix)
+        workspace.finishPullRequest(of: "AUD-0001", at: url)
+        #expect(workspace.finding(id: "AUD-0001")?.status == .pullRequestCreated)
+        #expect(workspace.finding(id: "AUD-0001")?.localFix?.pullRequest == url)
+        try workspace.apply(.markAsFixed, toFinding: "AUD-0001")
+        try workspace.apply(.reopen, toFinding: "AUD-0001")
+        #expect(workspace.finding(id: "AUD-0001")?.status == .pullRequestCreated)
+    }
+
     @Test mutating func aFixThatEndsTooLateIsIgnored() {
         workspace.finishFix(of: "AUD-0002", with: fix)
         #expect(workspace.finding(id: "AUD-0002")?.status == .toTriage)

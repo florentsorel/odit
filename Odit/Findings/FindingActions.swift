@@ -17,6 +17,8 @@ struct FindingActions: View {
                 }
             case .fixReady:
                 FixReadyView(finding: finding)
+            case .pullRequestCreated:
+                PullRequestView(finding: finding)
             default:
                 Label {
                     Text(finding.status.title)

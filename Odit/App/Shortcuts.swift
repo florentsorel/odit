@@ -16,7 +16,8 @@ enum Shortcuts {
         case .createTicket: KeyboardShortcut("t", modifiers: [.command, .shift])
         case .reject: KeyboardShortcut(.delete, modifiers: .command)
         case .markAsFixed: KeyboardShortcut("d", modifiers: [.command, .shift])
-        case .moveBackToTriage: KeyboardShortcut("u", modifiers: [.command, .shift])
+        case .reopen: KeyboardShortcut("u", modifiers: [.command, .shift])
+        case .createPullRequest: KeyboardShortcut("p", modifiers: [.command, .shift])
         case .discardFix: KeyboardShortcut("k", modifiers: [.command, .shift])
         }
     }

@@ -4,15 +4,16 @@ public enum FindingAction: CaseIterable, Sendable {
     case createTicket
     case reject
     case markAsFixed
-    case moveBackToTriage
+    case reopen
     case discardFix
+    case createPullRequest
 
     /// These actions have to start something outside the app. Until they do, offering them would announce work that
     /// nobody does.
     public var isSupported: Bool {
         switch self {
         case .handToRemoteAgent, .createTicket: false
-        case .fixLocally, .reject, .markAsFixed, .moveBackToTriage, .discardFix: true
+        case .fixLocally, .reject, .markAsFixed, .reopen, .discardFix, .createPullRequest: true
         }
     }
 
@@ -22,8 +23,9 @@ public enum FindingAction: CaseIterable, Sendable {
         case .handToRemoteAgent: .handedToRemoteAgent
         case .createTicket: .ticketCreated
         case .reject: .rejected
+        case .createPullRequest: .pullRequestCreated
         case .markAsFixed: .fixed
-        case .moveBackToTriage, .discardFix: .toTriage
+        case .reopen, .discardFix: .toTriage
         }
     }
 }

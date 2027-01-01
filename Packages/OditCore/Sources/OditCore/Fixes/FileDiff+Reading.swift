@@ -89,11 +89,11 @@ private struct DiffReader {
     }
 
     private static func value(of name: String, in line: Substring) -> String? {
-        line.hasPrefix(name) ? String(line.dropFirst(name.count)) : nil
+        line.hasPrefix(name) ? GitPath.read(line.dropFirst(name.count)) : nil
     }
 
     /// The start is `a/path b/path` with the same path twice, except for a rename, which gives both paths later.
     private static func path(inStart start: Substring) -> String {
-        String(start.suffix((start.count - 1) / 2).dropFirst(2))
+        String(GitPath.read(start.suffix((start.count - 1) / 2)).dropFirst(2))
     }
 }

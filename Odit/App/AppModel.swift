@@ -39,6 +39,7 @@ final class AppModel {
     var findingPendingRejection: Finding?
     var findingPendingDeletion: Finding?
     var findingPendingDiscard: Finding?
+    var findingPendingPullRequest: Finding?
     var selectedFindingID: Finding.ID?
     var sidebarSelection: SidebarItem? {
         didSet {
@@ -54,6 +55,8 @@ final class AppModel {
     var currentAudit: AuditRun?
     var finishedAudit: FinishedAudit?
     var currentFix: FixRun?
+    /// The files of their fix are being deleted or sent: no other action can start on them.
+    var busyFindingIDs: Set<Finding.ID> = []
     var repositoryTab = RepositoryTab.findings
     var runError: AuditError?
 
@@ -162,6 +165,7 @@ final class AppModel {
         switch action {
         case .reject: findingPendingRejection = workspace.finding(id: id)
         case .discardFix: findingPendingDiscard = workspace.finding(id: id)
+        case .createPullRequest: findingPendingPullRequest = workspace.finding(id: id)
         case .fixLocally: startFix(of: id)
         default: apply(action, toFinding: id)
         }

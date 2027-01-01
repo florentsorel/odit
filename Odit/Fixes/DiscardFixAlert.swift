@@ -14,7 +14,11 @@ struct DiscardFixAlert: ViewModifier {
             Button("Discard Fix", role: .destructive) { model.discardFix(of: finding) }
             Button("Cancel", role: .cancel) {}
         } message: { finding in
-            Text("The changes for “\(finding.title)” are deleted from this Mac, with what you added to them. The finding goes back to triage.")
+            if finding.localFix?.pullRequest == nil {
+                Text("The changes for “\(finding.title)” are deleted from this Mac, with what you added to them. The finding goes back to triage.")
+            } else {
+                Text("The changes for “\(finding.title)” are deleted from this Mac. The finding goes back to triage, and the pull request stays on GitHub.")
+            }
         }
     }
 }

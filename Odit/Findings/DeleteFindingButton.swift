@@ -6,7 +6,11 @@ struct DeleteFindingButton: View {
 
     var body: some View {
         Button("Delete…", systemImage: "trash", role: .destructive, action: requestDeletion)
-            .disabled(model.findingID(for: target) == nil)
+            .disabled(!isAvailable)
+    }
+
+    private var isAvailable: Bool {
+        model.findingID(for: target).map { !model.busyFindingIDs.contains($0) } ?? false
     }
 
     private func requestDeletion() {

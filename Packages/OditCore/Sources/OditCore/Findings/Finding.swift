@@ -84,6 +84,13 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
         return query.isEmpty || [id, title, repositoryID].contains { $0.localizedStandardContains(query) }
     }
 
+    /// A finding that still has its fix goes back to the review of this fix: from the triage, writing another one would
+    /// delete it without asking.
+    private var statusOnceReopened: FindingStatus {
+        guard let localFix else { return .toTriage }
+        return localFix.pullRequest == nil ? .fixReady : .pullRequestCreated
+    }
+
     public mutating func apply(_ action: FindingAction, reason: String = "") throws(FindingActionError) {
         guard status.availableActions.contains(action) else {
             throw .notAvailable
@@ -92,7 +99,7 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
         if action == .reject && trimmedReason.isEmpty {
             throw .missingReason
         }
-        status = action.resultingStatus
+        status = action == .reopen ? statusOnceReopened : action.resultingStatus
         rejectionReason = action == .reject ? trimmedReason : ""
         if action == .discardFix {
             localFix = nil

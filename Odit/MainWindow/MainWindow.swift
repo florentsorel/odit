@@ -13,6 +13,7 @@ struct MainWindow: View {
         }
         .findingInspector()
         .sheet(item: $model.findingPendingRejection, content: RejectSheet.init)
+        .sheet(item: $model.findingPendingPullRequest, content: PullRequestSheet.init)
         .deleteFindingAlert()
         .discardFixAlert(for: $model.findingPendingDiscard)
     }

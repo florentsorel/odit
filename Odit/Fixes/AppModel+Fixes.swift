@@ -44,8 +44,22 @@ extension AppModel {
     }
 
     func discardFix(of finding: Finding) {
-        deleteFix(of: finding)
-        apply(.discardFix, toFinding: finding.id)
+        guard busyFindingIDs.insert(finding.id).inserted else { return }
+        Task {
+            await fixer.discard(finding)
+            busyFindingIDs.remove(finding.id)
+            apply(.discardFix, toFinding: finding.id)
+        }
+    }
+
+    func createPullRequest(_ draft: PullRequestDraft, for finding: Finding) async throws(AuditError) {
+        guard busyFindingIDs.insert(finding.id).inserted else { return }
+        defer { busyFindingIDs.remove(finding.id) }
+        do {
+            workspace.finishPullRequest(of: finding.id, at: try await fixer.createPullRequest(draft, for: finding))
+        } catch {
+            throw AuditError(error)
+        }
     }
 
     func deleteFix(of finding: Finding) {

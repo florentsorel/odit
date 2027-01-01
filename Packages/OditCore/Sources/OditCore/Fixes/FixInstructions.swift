@@ -1,6 +1,6 @@
 extension FixRequest {
-    func instructions(tools: ToolInstructions?) -> String {
-        [Self.task, problem, tools?.section, Self.method, report, Self.limits]
+    func instructions(recentTitles: [String], tools: ToolInstructions?) -> String {
+        [Self.task, problem, tools?.section, Self.method, report(recentTitles: recentTitles), Self.limits]
             .compactMap(\.self)
             .joined(separator: "\n\n")
     }
@@ -51,12 +51,16 @@ extension FixRequest {
         """
     }
 
-    private var report: String {
+    private func report(recentTitles: [String]) -> String {
         """
         # Report
 
+        title: the title of the commit and of the pull request, in one line. Write it like the last ones of the \
+        repository, in the same language:
+        \(recentTitles.map { "- \($0)" }.joined(separator: "\n"))
+
         summary: what you changed and why, in a few sentences or a short list, in Markdown without headings, tables \
-        or links. End with what the person has to check, since nothing was run. Write it, and what you say while you work, in \(language).
+        or links. End with what the person has to check, since nothing was run. Write the summary, and what you say while you work, in \(language).
         """
     }
 }

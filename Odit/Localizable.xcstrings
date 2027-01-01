@@ -311,12 +311,12 @@
         }
       }
     },
-    "A fix is ready on this Mac. Nothing was sent to GitHub.": {
+    "A fix is ready on this Mac. It has no pull request yet.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un correctif est prêt sur ce Mac. Rien n’a été envoyé à GitHub."
+            "value": "Un correctif est prêt sur ce Mac. Il n’a pas encore de pull request."
           }
         }
       }
@@ -741,6 +741,26 @@
         }
       }
     },
+    "Create": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer"
+          }
+        }
+      }
+    },
+    "Create Pull Request…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer une pull request…"
+          }
+        }
+      }
+    },
     "Create Ticket": {
       "localizations": {
         "fr": {
@@ -751,12 +771,32 @@
         }
       }
     },
+    "Create a Pull Request": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer une pull request"
+          }
+        }
+      }
+    },
     "Create a fine-grained token with read-only access to the repositories to audit. Odit keeps it in your Keychain.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Créez un token « fine-grained » en lecture seule sur les repos à auditer. Odit le garde dans votre trousseau."
+          }
+        }
+      }
+    },
+    "Creating the pull request…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Création de la pull request…"
           }
         }
       }
@@ -807,6 +847,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer…"
+          }
+        }
+      }
+    },
+    "Description": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Description"
           }
         }
       }
@@ -1481,16 +1531,6 @@
         }
       }
     },
-    "Move Back to Triage": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remettre à trier"
-          }
-        }
-      }
-    },
     "Never audited": {
       "localizations": {
         "fr": {
@@ -1711,6 +1751,16 @@
         }
       }
     },
+    "Open Pull Request": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir la pull request"
+          }
+        }
+      }
+    },
     "Open System Settings…": {
       "localizations": {
         "fr": {
@@ -1867,6 +1917,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Public"
+          }
+        }
+      }
+    },
+    "Pull request created": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull request créée"
           }
         }
       }
@@ -2087,6 +2147,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Renommé, avant : %@"
+          }
+        }
+      }
+    },
+    "Reopen": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rouvrir"
           }
         }
       }
@@ -2531,12 +2601,32 @@
         }
       }
     },
+    "The changes are sent to %@ with the account of the GitHub CLI. Everyone who can see this repository can read them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les changements sont envoyés sur %@ avec le compte de la GitHub CLI. Toute personne qui voit ce dépôt peut les lire."
+          }
+        }
+      }
+    },
     "The changes for “%@” are deleted from this Mac, with what you added to them. The finding goes back to triage.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Les modifications pour « %@ » sont supprimées de ce Mac, avec ce que vous y avez ajouté. Le constat revient à trier."
+          }
+        }
+      }
+    },
+    "The changes for “%@” are deleted from this Mac. The finding goes back to triage, and the pull request stays on GitHub.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les changements pour « %@ » sont supprimés de ce Mac. Le constat retourne au tri, et la pull request reste sur GitHub."
           }
         }
       }
@@ -2591,6 +2681,26 @@
         }
       }
     },
+    "The pull request could not be created.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pull request n’a pas pu être créée."
+          }
+        }
+      }
+    },
+    "The pull request of this fix is on GitHub.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pull request de ce correctif est sur GitHub."
+          }
+        }
+      }
+    },
     "The request was refused on GitHub.": {
       "localizations": {
         "fr": {
@@ -2637,6 +2747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ticket créé"
+          }
+        }
+      }
+    },
+    "Title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titre"
           }
         }
       }

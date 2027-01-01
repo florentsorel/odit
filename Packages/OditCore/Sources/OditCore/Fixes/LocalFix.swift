@@ -12,6 +12,8 @@ public struct LocalFix: Codable, Equatable, Sendable {
     public let date: Date
     public internal(set) var pullRequest: URL?
     public internal(set) var pullRequestState: PullRequestState?
+    public internal(set) var reviewFix: ReviewFix?
+    var answeredThreadIDs: Set<ReviewThread.ID>?
 
     public init(
         branch: String,

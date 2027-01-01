@@ -37,6 +37,9 @@ extension AppModel {
             let pullRequest = try await gitHub.pullRequest(at: page)
             let token = try await gitHub.accessToken()
             await follow(pullRequest, at: page, of: id, token: token)
+            if pullRequest.state == .open {
+                await loadReviews(of: id)
+            }
         } catch {
             Logger(subsystem: "local.odit.Odit", category: "pull requests")
                 .error("The pull request of \(id) was not checked: \(String(describing: error))")

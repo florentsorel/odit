@@ -60,6 +60,9 @@ final class AppModel {
     var currentFix: FixRun?
     /// The files of their fix are being deleted or sent: no other action can start on them.
     var busyFindingIDs: Set<Finding.ID> = []
+    /// The remarks of the open pull requests, as GitHub gave them last.
+    var reviewThreads: [Finding.ID: [ReviewThread]] = [:]
+    var reviewErrors: [Finding.ID: AuditError] = [:]
     var repositoryTab = RepositoryTab.findings
     var runError: AuditError?
 

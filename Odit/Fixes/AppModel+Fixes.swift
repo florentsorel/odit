@@ -87,11 +87,11 @@ extension AppModel {
         }
     }
 
-    private func followFix(_ event: AuditEvent) {
+    func followFix(_ event: AuditEvent) {
         currentFix?.progress.add(event)
     }
 
-    private func request(for finding: Finding) -> FixRequest {
+    func request(for finding: Finding) -> FixRequest {
         FixRequest(
             finding: finding,
             agentID: selectedAgentID,

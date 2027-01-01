@@ -55,6 +55,10 @@ public actor GitHubSession {
         try await api.pullRequest(at: page, token: accessToken())
     }
 
+    public func reviewThreads(at page: URL) async throws -> [ReviewThread] {
+        try await api.reviewThreads(at: page, token: accessToken())
+    }
+
     public func accessToken() async throws -> String {
         guard let account else { throw GitHubError.signInExpired }
         return try await accessToken(for: account.credential)

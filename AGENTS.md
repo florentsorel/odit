@@ -36,6 +36,7 @@ Status: everything up to the first audit is real. The sign-in, the organizations
 - The rules live in the local Swift package `Packages/OditCore`, linked by the app. It has no UI import and no user-facing string. Its tests use Swift Testing: `swift test --package-path Packages/OditCore`.
 - `Odit/` is a file-system synchronized group. A file added to that folder is part of the app target. Do not edit `project.pbxproj` to add sources.
 - Inside `Odit/`, folders follow features (`Onboarding/`, `Findings/`, `Repositories/`), not file kinds.
+- The app icon is `Odit/AppIcon.icon` (Icon Composer), not an asset catalog icon. The menu bar glyph is the template image `MenuBarIcon`, drawn on its own 18 pt grid. `docs/logo.svg` (in color) and `docs/logo-mark.svg` (one color, follows the light or dark theme) are for the README and GitHub Pages. They are real files, not symbolic links: GitHub does not follow links when it shows an image. A change to the mark goes to all of them.
 - Signing is ad hoc by default (`Odit.xcconfig`). To sign with a development certificate, copy `Local.xcconfig.example` to `Local.xcconfig`.
 - The app target uses MainActor default isolation and Approachable Concurrency, like Xcode's app template.
 

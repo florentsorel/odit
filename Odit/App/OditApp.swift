@@ -10,7 +10,7 @@ struct OditApp: App {
         MainScene(model: model, isPresentedAtLaunch: hasCompletedOnboarding)
         OnboardingScene(model: model, isPresentedAtLaunch: !hasCompletedOnboarding)
 
-        MenuBarExtra("Odit", systemImage: "checklist") {
+        MenuBarExtra("Odit", image: .menuBarIcon) {
             MenuBarContent()
                 .environment(model)
         }

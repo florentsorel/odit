@@ -3,9 +3,9 @@ import SwiftUI
 struct WelcomeStep: View {
     var body: some View {
         VStack(spacing: Spacing.section) {
-            Image(systemName: "checklist")
-                .font(.system(size: Layout.welcomeSymbolSize))
-                .foregroundStyle(.tint)
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .frame(width: Layout.welcomeIconSize, height: Layout.welcomeIconSize)
                 .accessibilityHidden(true)
             VStack(spacing: Spacing.related) {
                 Text("Welcome to Odit")

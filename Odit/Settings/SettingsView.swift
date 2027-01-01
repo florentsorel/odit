@@ -2,15 +2,21 @@ import OditCore
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(AppModel.self) private var model
+
     var body: some View {
-        TabView {
-            Tab("General", systemImage: "gearshape") {
+        @Bindable var model = model
+        TabView(selection: $model.settingsTab) {
+            Tab("General", systemImage: "gearshape", value: SettingsTab.general) {
                 GeneralSettingsPane()
             }
-            Tab("GitHub", systemImage: "person.crop.circle.badge.checkmark") {
+            Tab("GitHub", systemImage: "person.crop.circle.badge.checkmark", value: SettingsTab.gitHub) {
                 GitHubSettingsPane()
             }
-            Tab("Agent", systemImage: "terminal") {
+            Tab("Repositories", systemImage: "folder", value: SettingsTab.repositories) {
+                RepositoriesSettingsPane()
+            }
+            Tab("Agent", systemImage: "terminal", value: SettingsTab.agent) {
                 AgentSettingsPane()
             }
         }

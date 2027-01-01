@@ -171,6 +171,16 @@
         }
       }
     },
+    "An organization is missing? GitHub hides it until it gives Odit access.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il manque une organisation ? GitHub la cache tant qu’elle n’a pas donné accès à Odit."
+          }
+        }
+      }
+    },
     "Approved in your browser": {
       "localizations": {
         "fr": {
@@ -357,6 +367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Choose Repositories…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir les repos…"
           }
         }
       }
@@ -741,6 +761,16 @@
         }
       }
     },
+    "Give Access on GitHub…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donner l’accès sur GitHub…"
+          }
+        }
+      }
+    },
     "Hand to a Remote Agent": {
       "localizations": {
         "fr": {
@@ -1061,6 +1091,16 @@
         }
       }
     },
+    "Odit offers the repositories of the organizations you choose. You can change this in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit propose les repos des organisations que vous choisissez. Vous pourrez changer dans les réglages."
+          }
+        }
+      }
+    },
     "Odit stays in the menu bar. Nothing runs while the Mac sleeps.": {
       "localizations": {
         "fr": {
@@ -1151,6 +1191,16 @@
         }
       }
     },
+    "Organizations": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organisations"
+          }
+        }
+      }
+    },
     "Other Actions": {
       "localizations": {
         "fr": {
@@ -1217,6 +1267,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisir plus souvent"
+          }
+        }
+      }
+    },
+    "Private": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé"
           }
         }
       }
@@ -1357,6 +1417,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer de la file"
+          }
+        }
+      }
+    },
+    "Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repos"
           }
         }
       }
@@ -1677,16 +1747,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "La demande a été refusée sur GitHub."
-          }
-        }
-      }
-    },
-    "These are the organizations your GitHub account can read. One with no repository may still have to approve Odit.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voici les organisations que votre compte GitHub peut lire. Si l’une n’a aucun repo, elle doit peut-être encore approuver Odit."
           }
         }
       }

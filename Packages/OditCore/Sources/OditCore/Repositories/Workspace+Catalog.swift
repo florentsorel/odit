@@ -16,7 +16,7 @@ extension Workspace {
         }
         repositories = catalog.repositories.map { entry in
             let repository = Repository(organizationID: entry.organizationID, name: entry.name, isIncluded: false)
-            return knownRepositories[repository.id] ?? repository
+            return (knownRepositories[repository.id] ?? repository).withPrivacy(entry.isPrivate)
         }
     }
 }

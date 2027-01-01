@@ -13,9 +13,7 @@ struct AuditStatusBar: View {
                     .foregroundStyle(model.status == .disconnected ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
             }
             if model.status == .disconnected {
-                SettingsLink {
-                    Text("Reconnect…")
-                }
+                OpenSettingsButton(title: "Reconnect…", tab: .gitHub)
             }
             Text("Sample findings")
                 .font(.callout)

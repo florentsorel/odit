@@ -10,6 +10,12 @@ struct RepositoryChoiceRow: View {
                 Text(verbatim: repository.name)
             }
             .toggleStyle(.checkbox)
+            if repository.isPrivate {
+                Image(systemName: "lock")
+                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("Private")
+                    .help("Private")
+            }
             Spacer()
             AuditModePicker(mode: $repository.mode)
                 .labelsHidden()

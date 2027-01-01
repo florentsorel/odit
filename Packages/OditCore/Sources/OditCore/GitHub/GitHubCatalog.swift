@@ -4,10 +4,12 @@ public struct GitHubCatalog: Equatable, Sendable {
     public struct Entry: Hashable, Sendable {
         public let organizationID: Organization.ID
         public let name: String
+        public let isPrivate: Bool
 
-        public init(organizationID: Organization.ID, name: String) {
+        public init(organizationID: Organization.ID, name: String, isPrivate: Bool) {
             self.organizationID = organizationID
             self.name = name
+            self.isPrivate = isPrivate
         }
     }
 

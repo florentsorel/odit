@@ -28,6 +28,7 @@ final class AppModel {
     var isPaused: Bool {
         didSet { defaults.set(isPaused, forKey: DefaultsKey.isPaused) }
     }
+    var settingsTab = SettingsTab.general
     var findingPendingRejection: Finding?
     var selectedFindingID: Finding.ID?
     var sidebarSelection: SidebarItem? {

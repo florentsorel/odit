@@ -23,7 +23,11 @@ struct Sidebar: View {
         }
         .navigationSplitViewColumnWidth(min: Layout.sidebarMinWidth, ideal: Layout.sidebarIdealWidth)
         .safeAreaInset(edge: .bottom) {
-            AuditStatusBar()
+            VStack(alignment: .leading, spacing: 0) {
+                OpenSettingsButton(title: "Choose Repositories…", tab: .repositories)
+                    .padding(.horizontal, Spacing.group)
+                AuditStatusBar()
+            }
         }
     }
 }

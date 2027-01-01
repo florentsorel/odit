@@ -6,8 +6,8 @@ struct WorkspaceCatalogTests {
     private let catalog = GitHubCatalog(
         organizationIDs: ["acme", "new-org"],
         repositories: [
-            GitHubCatalog.Entry(organizationID: "acme", name: "payments"),
-            GitHubCatalog.Entry(organizationID: "acme", name: "brand-new"),
+            GitHubCatalog.Entry(organizationID: "acme", name: "payments", isPrivate: true),
+            GitHubCatalog.Entry(organizationID: "acme", name: "brand-new", isPrivate: false),
         ]
     )
 
@@ -17,6 +17,14 @@ struct WorkspaceCatalogTests {
         workspace.update(from: catalog)
         #expect(workspace.repository(id: "acme/payments")?.mode == .manual)
         #expect(workspace.auditedRepositories.map(\.id) == ["acme/payments"])
+    }
+
+    @Test func privacyFollowsGitHubEvenForAKnownRepository() {
+        var workspace = Fixtures.workspace()
+        #expect(workspace.repository(id: "acme/payments")?.isPrivate == false)
+        workspace.update(from: catalog)
+        #expect(workspace.repository(id: "acme/payments")?.isPrivate == true)
+        #expect(workspace.repository(id: "acme/brand-new")?.isPrivate == false)
     }
 
     @Test func whatIsNewIsNotChosen() {

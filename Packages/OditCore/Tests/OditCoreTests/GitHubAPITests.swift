@@ -15,6 +15,7 @@ struct GitHubAPITests {
         let catalog = try await GitHubAPI(transport: transport).catalog(token: "secret")
         #expect(catalog.organizationIDs == ["acme", "empty", "octocat"])
         #expect(catalog.repositories.map(\.name) == ["dotfiles", "payments", "tracker"])
+        #expect(catalog.repositories.map(\.isPrivate) == [false, true, false])
         #expect(await transport.authorizations(at: "/user/repos") == ["Bearer secret", "Bearer secret"])
     }
 
@@ -31,6 +32,6 @@ struct GitHubAPITests {
     }
 
     private func repository(_ owner: String, _ name: String, archived: Bool = false) -> String {
-        #"{"name":"\#(name)","owner":{"login":"\#(owner)"},"archived":\#(archived),"disabled":false}"#
+        #"{"name":"\#(name)","owner":{"login":"\#(owner)"},"private":\#(name == "payments"),"archived":\#(archived),"disabled":false}"#
     }
 }

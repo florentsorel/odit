@@ -9,6 +9,11 @@ public struct Repository: Identifiable, Codable, Equatable, Sendable {
     public var isPriority: Bool
     public var lastAudit: Date?
     private var tunings: [Agent.ID: AgentTuning]?
+    private var privacy: Bool?
+
+    public var isPrivate: Bool {
+        privacy ?? false
+    }
 
     public init(
         organizationID: Organization.ID,
@@ -25,6 +30,12 @@ public struct Repository: Identifiable, Codable, Equatable, Sendable {
         self.mode = mode
         self.isPriority = isPriority
         self.lastAudit = lastAudit
+    }
+
+    func withPrivacy(_ isPrivate: Bool) -> Repository {
+        var repository = self
+        repository.privacy = isPrivate
+        return repository
     }
 
     public func matches(search text: String) -> Bool {

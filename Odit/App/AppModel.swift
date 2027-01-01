@@ -5,10 +5,14 @@ import os
 
 @Observable
 final class AppModel {
-    private(set) var agents: [Agent]
-    private(set) var isGitHubCommandLineInstalled = false
+    var agents: [Agent]
+    var agentModels: [Agent.ID: [AgentModel]] = [:]
+    var isGitHubCommandLineInstalled = false
     var selectedAgentID: Agent.ID {
         didSet { defaults.set(selectedAgentID, forKey: DefaultsKey.selectedAgentID) }
+    }
+    var agentTunings: [Agent.ID: AgentTuning] {
+        didSet { defaults.set(try? JSONEncoder().encode(agentTunings), forKey: DefaultsKey.agentTunings) }
     }
     var workspace: Workspace {
         didSet {
@@ -50,6 +54,8 @@ final class AppModel {
     ) {
         self.agents = agents
         self.selectedAgentID = selectedAgentID
+        self.agentTunings = defaults.data(forKey: DefaultsKey.agentTunings)
+            .flatMap { try? JSONDecoder().decode([Agent.ID: AgentTuning].self, from: $0) } ?? [:]
         self.workspace = workspace
         self.gitHub = gitHub
         self.gitHubSignIn = gitHubSignIn
@@ -57,13 +63,6 @@ final class AppModel {
         self.defaults = defaults
         let savedSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
         self.sidebarSelection = workspace.reachable(savedSelection ?? .findings(.toTriage))
-    }
-
-    func detectAgents() {
-        let finder = ExecutableFinder.mac
-        agents = Agent.detected(by: finder)
-        isGitHubCommandLineInstalled = finder.path(of: InstalledGitHubCommandLine.command) != nil
-        selectedAgentID = Agent.preferredID(in: agents, current: selectedAgentID) ?? selectedAgentID
     }
 
     var status: AuditStatus {
@@ -99,6 +98,11 @@ final class AppModel {
     subscript(isPriority target: RepositoryTarget) -> Bool {
         get { repository(for: target)?.isPriority ?? false }
         set { update(target) { $0.isPriority = newValue } }
+    }
+
+    subscript(tuningOf target: RepositoryTarget) -> AgentTuning {
+        get { repository(for: target)?.tuning(of: selectedAgentID) ?? AgentTuning() }
+        set { update(target) { $0.setTuning(newValue, of: selectedAgentID) } }
     }
 
     func isQueued(_ target: RepositoryTarget) -> Bool {

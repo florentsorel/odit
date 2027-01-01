@@ -361,6 +361,16 @@
         }
       }
     },
+    "Chosen by the Agent": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisi par l’agent"
+          }
+        }
+      }
+    },
     "Closed": {
       "localizations": {
         "fr": {
@@ -851,6 +861,36 @@
         }
       }
     },
+    "Model": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle"
+          }
+        }
+      }
+    },
+    "Model Name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom du modèle"
+          }
+        }
+      }
+    },
+    "Model name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom du modèle"
+          }
+        }
+      }
+    },
     "Move Back to Triage": {
       "localizations": {
         "fr": {
@@ -1071,6 +1111,16 @@
         }
       }
     },
+    "Other…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autre…"
+          }
+        }
+      }
+    },
     "Pause Audits": {
       "localizations": {
         "fr": {
@@ -1247,6 +1297,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relancer la configuration…"
+          }
+        }
+      }
+    },
+    "Same as Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comme dans les réglages"
+          }
+        }
+      }
+    },
+    "Same as Settings (%@)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comme dans les réglages (%@)"
           }
         }
       }
@@ -1471,12 +1541,12 @@
         }
       }
     },
-    "The next audits and fixes use this agent. Audits already done are kept.": {
+    "The next audits and fixes use this agent. A repository can have its own model and effort, on its page.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les prochains audits et correctifs utilisent cet agent. Les audits déjà faits sont conservés."
+            "value": "Les prochains audits et correctifs utilisent cet agent. Un repo peut avoir son propre modèle et son propre effort, sur sa page."
           }
         }
       }
@@ -1547,6 +1617,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Token"
+          }
+        }
+      }
+    },
+    "Type the name as the agent expects it after --model.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écrivez le nom tel que l’agent l’attend après --model."
+          }
+        }
+      }
+    },
+    "Use Model": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser ce modèle"
           }
         }
       }
@@ -1637,6 +1727,125 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre connexion a expiré. Reconnectez-vous."
+          }
+        }
+      }
+    },
+    "effort.high": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "High"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Élevé"
+          }
+        }
+      }
+    },
+    "effort.low": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Low"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Faible"
+          }
+        }
+      }
+    },
+    "effort.maximum": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Maximum"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximal"
+          }
+        }
+      }
+    },
+    "effort.medium": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Medium"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moyen"
+          }
+        }
+      }
+    },
+    "effort.minimal": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Minimal"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Minimal"
+          }
+        }
+      }
+    },
+    "effort.none": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "None"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun"
+          }
+        }
+      }
+    },
+    "effort.veryHigh": {
+      "extractionState": "extracted_with_value",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "Very High"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Très élevé"
           }
         }
       }

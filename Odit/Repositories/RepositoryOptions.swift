@@ -15,9 +15,12 @@ struct RepositoryOptions: View {
                 .foregroundStyle(.secondary)
             Toggle("Audit before the other repositories", isOn: $model[isPriority: target])
                 .disabled(repository.mode == .manual)
+                .frame(minHeight: Layout.formRowHeight)
+            AgentTuningFields(tuning: $model[tuningOf: target], settings: model.tuning)
             LabeledContent("Last audit") {
                 LastAuditText(date: repository.lastAudit)
             }
+            .frame(minHeight: Layout.formRowHeight)
             LabeledContent("Next audit") {
                 RepositoryQueueControl(target: target)
             }

@@ -8,6 +8,7 @@ public struct Repository: Identifiable, Codable, Equatable, Sendable {
     public var mode: AuditMode
     public var isPriority: Bool
     public var lastAudit: Date?
+    private var tunings: [Agent.ID: AgentTuning]?
 
     public init(
         organizationID: Organization.ID,
@@ -29,5 +30,15 @@ public struct Repository: Identifiable, Codable, Equatable, Sendable {
     public func matches(search text: String) -> Bool {
         let query = text.trimmingCharacters(in: .whitespaces)
         return query.isEmpty || name.localizedStandardContains(query)
+    }
+
+    public func tuning(of agentID: Agent.ID) -> AgentTuning {
+        tunings?[agentID] ?? AgentTuning()
+    }
+
+    public mutating func setTuning(_ tuning: AgentTuning, of agentID: Agent.ID) {
+        var newTunings = tunings ?? [:]
+        newTunings[agentID] = tuning.isEmpty ? nil : tuning
+        tunings = newTunings.isEmpty ? nil : newTunings
     }
 }

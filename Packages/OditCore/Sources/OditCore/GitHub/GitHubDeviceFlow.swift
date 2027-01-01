@@ -11,7 +11,7 @@ struct GitHubDeviceFlow: Sendable {
     func requestCode() async throws -> DeviceCode {
         let fields = ["client_id": GitHubOAuthApp.clientID, "scope": GitHubOAuthApp.scopes.joined(separator: " ")]
         let (data, _) = try await transport.send(.gitHubForm(URL(Self.codeURL, strategy: .url), fields: fields))
-        return try JSONDecoder.gitHub.decode(DeviceCodeResponse.self, from: data).code(receivedAt: now())
+        return try JSONDecoder.snakeCase.decode(DeviceCodeResponse.self, from: data).code(receivedAt: now())
     }
 
     func waitForApproval(of code: DeviceCode) async throws -> OAuthTokens {
@@ -52,6 +52,6 @@ struct GitHubDeviceFlow: Sendable {
     private func requestTokens(_ fields: [String: String]) async throws -> TokenResponse {
         let fields = fields.merging(["client_id": GitHubOAuthApp.clientID]) { current, _ in current }
         let (data, _) = try await transport.send(.gitHubForm(URL(Self.tokenURL, strategy: .url), fields: fields))
-        return try JSONDecoder.gitHub.decode(TokenResponse.self, from: data)
+        return try JSONDecoder.snakeCase.decode(TokenResponse.self, from: data)
     }
 }

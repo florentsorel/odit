@@ -12,8 +12,7 @@ struct RepositoryPage: View {
                 ToolbarItem(placement: .principal) {
                     RepositoryTabPicker(tab: $tab, findingCount: findings(search: "").count)
                 }
-                ToolbarSpacer(.fixed, placement: .principal)
-                ToolbarItem(placement: .principal) {
+                ToolbarItem(placement: .primaryAction) {
                     RepositoryQueueControl(target: .repository(repository.id))
                 }
             }

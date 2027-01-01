@@ -491,6 +491,16 @@
         }
       }
     },
+    "Change Agent…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changer d’agent…"
+          }
+        }
+      }
+    },
     "Choose repositories": {
       "localizations": {
         "fr": {
@@ -857,6 +867,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trouvé sur ce Mac"
+          }
+        }
+      }
+    },
+    "Found on this Mac. It cannot audit yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trouvé sur ce Mac. Il ne peut pas encore auditer."
           }
         }
       }

@@ -3,6 +3,12 @@ import OditCore
 
 extension Agent {
     var detail: LocalizedStringResource {
-        isInstalled ? "Found on this Mac" : "Not installed on this Mac"
+        if !isInstalled {
+            "Not installed on this Mac"
+        } else if AgentProfile.profile(of: id)?.canAudit == true {
+            "Found on this Mac"
+        } else {
+            "Found on this Mac. It cannot audit yet."
+        }
     }
 }

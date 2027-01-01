@@ -10,12 +10,12 @@ struct AgentModelPicker: View {
 
     @Environment(AppModel.self) private var model
     @Binding var modelID: AgentModel.ID?
-    let settings: AgentTuning?
+    let inherited: InheritedTuning
     @Binding var isNamingModel: Bool
 
     var body: some View {
         Picker("Model", selection: choice) {
-            InheritedChoiceLabel(isInSettings: settings == nil, value: settings?.model.map(model.modelName))
+            Text(inherited.title(value: inherited.tuning.model.map(model.modelName)))
                 .tag(Choice.inherited)
             Divider()
             ForEach(model.selectedAgentModels) { model in

@@ -14,6 +14,7 @@ public struct Finding: Identifiable, Equatable, Sendable {
     public let fix: String
     public private(set) var status: FindingStatus
     public private(set) var rejectionReason: String
+    private var tunings: [Agent.ID: AgentTuning] = [:]
 
     public init(
         id: String,
@@ -43,6 +44,14 @@ public struct Finding: Identifiable, Equatable, Sendable {
         self.fix = fix
         self.status = status
         self.rejectionReason = rejectionReason
+    }
+
+    public func tuning(of agentID: Agent.ID) -> AgentTuning {
+        tunings[agentID] ?? AgentTuning()
+    }
+
+    mutating func setTuning(_ tuning: AgentTuning, of agentID: Agent.ID) {
+        tunings[agentID] = tuning.isEmpty ? nil : tuning
     }
 
     /// Adding half the divisor before dividing rounds to the nearest integer instead of truncating.

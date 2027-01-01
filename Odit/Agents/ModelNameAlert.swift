@@ -5,7 +5,7 @@ struct ModelNameAlert: ViewModifier {
     @Environment(AppModel.self) private var model
     @Binding var isPresented: Bool
     @Binding var tuning: AgentTuning
-    let settings: AgentTuning?
+    let inherited: InheritedTuning
     @State private var typedName = ""
 
     func body(content: Content) -> some View {
@@ -22,7 +22,7 @@ struct ModelNameAlert: ViewModifier {
     private func useTypedName() {
         let name = typedName.trimmingCharacters(in: .whitespaces)
         if !name.isEmpty {
-            tuning = model.changing(tuning, toModel: name, settings: settings)
+            tuning = model.changing(tuning, toModel: name, inherited: inherited.tuning)
         }
         typedName = ""
     }
@@ -32,8 +32,8 @@ extension View {
     func modelNameAlert(
         isPresented: Binding<Bool>,
         tuning: Binding<AgentTuning>,
-        settings: AgentTuning? = nil
+        inherited: InheritedTuning
     ) -> some View {
-        modifier(ModelNameAlert(isPresented: isPresented, tuning: tuning, settings: settings))
+        modifier(ModelNameAlert(isPresented: isPresented, tuning: tuning, inherited: inherited))
     }
 }

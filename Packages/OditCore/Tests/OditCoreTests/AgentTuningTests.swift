@@ -41,9 +41,9 @@ struct AgentTuningTests {
             AgentModel(id: "opus", name: "Opus", efforts: [.low, .high]),
             AgentModel(id: "small", name: "Small", efforts: [.low]),
         ]
-        #expect(profile.tuning(of: AgentTuning(), settings: settings, models: models) == settings)
+        #expect(profile.tuning(AgentTuning(), inheriting: settings, models: models) == settings)
         #expect(
-            profile.tuning(of: AgentTuning(model: "small"), settings: settings, models: models)
+            profile.tuning(AgentTuning(model: "small"), inheriting: settings, models: models)
                 == AgentTuning(model: "small")
         )
     }
@@ -56,6 +56,14 @@ struct AgentTuningTests {
         #expect(saved.tuning(of: "Codex").isEmpty)
         repository.setTuning(AgentTuning(), of: "Claude Code")
         #expect(repository == Repository(organizationID: "acme", name: "payments"))
+    }
+
+    @Test func aFindingHasItsOwnTuning() {
+        var workspace = Fixtures.workspace(findings: [Fixtures.finding("AUD-0001"), Fixtures.finding("AUD-0002")])
+        workspace.setTuning(settings, of: "Claude Code", forFinding: "AUD-0001")
+        #expect(workspace.finding(id: "AUD-0001")?.tuning(of: "Claude Code") == settings)
+        #expect(workspace.finding(id: "AUD-0001")?.tuning(of: "Codex").isEmpty == true)
+        #expect(workspace.finding(id: "AUD-0002")?.tuning(of: "Claude Code").isEmpty == true)
     }
 
     @Test func choicesSavedBeforeTuningsStillLoad() throws {

@@ -1,22 +1,12 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%@, audited %@": {
+    "%@ in the queue": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%1$@, audité %2$@"
-          }
-        }
-      }
-    },
-    "%@, never audited": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@, jamais audité"
+            "value": "%@ dans la file"
           }
         }
       }
@@ -261,16 +251,6 @@
         }
       }
     },
-    "Audit: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Audit : %@"
-          }
-        }
-      }
-    },
     "Audited in this order. Drag to change it.": {
       "localizations": {
         "fr": {
@@ -407,16 +387,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez votre agent"
-          }
-        }
-      }
-    },
-    "Click to remove it from the queue.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cliquez pour le retirer de la file."
           }
         }
       }
@@ -921,12 +891,22 @@
         }
       }
     },
-    "Model and effort for this repository": {
+    "Model for the Audits": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modèle et effort pour ce repo"
+            "value": "Modèle pour les audits"
+          }
+        }
+      }
+    },
+    "Model for the Fix": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle pour le correctif"
           }
         }
       }
@@ -937,16 +917,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nom du modèle"
-          }
-        }
-      }
-    },
-    "Model: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modèle : %@"
           }
         }
       }
@@ -977,16 +947,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun constat"
-          }
-        }
-      }
-    },
-    "No. %lld in Queue": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nº %lld dans la file"
           }
         }
       }
@@ -1201,12 +1161,22 @@
         }
       }
     },
-    "Priority": {
+    "Pick More Often": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Prioritaire"
+            "value": "Choisir plus souvent"
+          }
+        }
+      }
+    },
+    "Pick more often": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir plus souvent"
           }
         }
       }
@@ -1381,6 +1351,26 @@
         }
       }
     },
+    "Same as Repository": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comme pour le repo"
+          }
+        }
+      }
+    },
+    "Same as Repository (%@)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comme pour le repo (%@)"
+          }
+        }
+      }
+    },
     "Same as Settings": {
       "localizations": {
         "fr": {
@@ -1457,6 +1447,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Sélectionnez un constat pour voir sa preuve et décider de la suite."
+          }
+        }
+      }
+    },
+    "Select a finding to see its proof, decide what to do and choose the model for its fix.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sélectionnez un constat pour voir sa preuve, décider de la suite et choisir le modèle de son correctif."
           }
         }
       }
@@ -1761,6 +1761,16 @@
         }
       }
     },
+    "Used each time %@ audits this repository.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utilisé chaque fois que %@ audite ce repo."
+          }
+        }
+      }
+    },
     "Using a token": {
       "localizations": {
         "fr": {
@@ -1827,6 +1837,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre connexion a expiré. Reconnectez-vous."
+          }
+        }
+      }
+    },
+    "audited %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "audité %@"
           }
         }
       }
@@ -1966,6 +1986,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS a refusé la modification."
+          }
+        }
+      }
+    },
+    "never audited": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jamais audité"
           }
         }
       }

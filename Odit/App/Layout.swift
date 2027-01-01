@@ -1,7 +1,7 @@
 enum Layout {
     static let mainWindowMinWidth = 1040.0
     static let mainWindowMinHeight = 560.0
-    static let mainWindowDefaultWidth = 1180.0
+    static let mainWindowDefaultWidth = 1280.0
     static let mainWindowDefaultHeight = 740.0
     static let onboardingWidth = 700.0
     static let onboardingHeight = 620.0

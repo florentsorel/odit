@@ -15,9 +15,9 @@ public struct AgentProfile: Sendable {
         return model + (tuning.effort.map(effortArguments) ?? [])
     }
 
-    /// A repository can inherit an effort that its own model does not have, so the effort is checked last.
-    public func tuning(of repository: AgentTuning, settings: AgentTuning, models: [AgentModel]) -> AgentTuning {
-        let tuning = repository.completed(by: settings)
+    /// The inherited effort may not exist for the chosen model, so the effort is checked last.
+    public func tuning(_ chosen: AgentTuning, inheriting inherited: AgentTuning, models: [AgentModel]) -> AgentTuning {
+        let tuning = chosen.completed(by: inherited)
         return tuning.keepingEffort(among: efforts(forModel: tuning.model, in: models))
     }
 

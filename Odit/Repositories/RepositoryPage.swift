@@ -19,8 +19,8 @@ struct RepositoryPage: View {
             )
         }
         .searchable(text: $searchText, prompt: Text("Search findings"))
-        .findingInspector(for: model.selectedFindingID)
+        .findingInspector(for: model.selectedFindingID, in: repository.id)
         .navigationTitle(Text(verbatim: repository.name))
-        .navigationSubtitle(Text(repository.subtitle))
+        .navigationSubtitle(Text(verbatim: repository.subtitle(queuePosition: model.workspace.queuePosition(of: repository.id))))
     }
 }

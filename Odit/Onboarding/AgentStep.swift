@@ -13,9 +13,9 @@ struct AgentStep: View {
             )
             AgentPicker()
             HStack(spacing: Spacing.section) {
-                AgentTuningFields(tuning: $model.tuning, isNamingModel: $isNamingModel)
+                AgentTuningFields(tuning: $model.tuning, inherited: .agentDefault, isNamingModel: $isNamingModel)
             }
-            .modelNameAlert(isPresented: $isNamingModel, tuning: $model.tuning)
+            .modelNameAlert(isPresented: $isNamingModel, tuning: $model.tuning, inherited: .agentDefault)
             GitHubCommandLineLabel()
         }
     }

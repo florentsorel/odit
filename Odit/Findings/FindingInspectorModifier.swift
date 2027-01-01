@@ -3,12 +3,13 @@ import SwiftUI
 
 struct FindingInspectorModifier: ViewModifier {
     let findingID: Finding.ID?
+    let repositoryID: Repository.ID?
     @AppStorage(DefaultsKey.isInspectorPresented) private var isPresented = true
 
     func body(content: Content) -> some View {
         content
             .inspector(isPresented: $isPresented) {
-                FindingInspector(findingID: findingID)
+                FindingInspector(findingID: findingID, repositoryID: repositoryID)
                     .inspectorColumnWidth(
                         min: Layout.inspectorMinWidth,
                         ideal: Layout.inspectorIdealWidth,

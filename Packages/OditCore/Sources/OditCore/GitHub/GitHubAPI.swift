@@ -26,6 +26,19 @@ struct GitHubAPI: Sendable {
         return try JSONDecoder.snakeCase.decode(PullRequestResponse.self, from: data).pullRequest
     }
 
+    func reviewThreads(at page: URL, token: String) async throws -> [ReviewThread] {
+        guard let path = page.path().wholeMatch(of: /\/([^\/]+)\/([^\/]+)\/pull\/(\d+)/), let number = Int(path.3) else {
+            throw GitHubError.unexpected
+        }
+        var request = URLRequest.gitHubAPI(try URL("\(Self.host)/graphql", strategy: .url), token: token)
+        request.httpMethod = "POST"
+        request.httpBody = try JSONEncoder().encode(
+            ReviewQuery(variables: .init(owner: String(path.1), name: String(path.2), number: number))
+        )
+        let (data, _) = try await answer(to: request)
+        return try JSONDecoder().decode(ReviewResponse.self, from: data).threads
+    }
+
     private func allPages<Item: Decodable & Sendable>(of path: String, token: String) async throws -> [Item] {
         var items: [Item] = []
         var nextURL: URL? = try URL("\(Self.host)/\(path)?per_page=100", strategy: .url)
@@ -38,7 +51,11 @@ struct GitHubAPI: Sendable {
     }
 
     private func get(_ url: URL, token: String) async throws -> (Data, HTTPURLResponse) {
-        let (data, response) = try await transport.send(.gitHubAPI(url, token: token))
+        try await answer(to: .gitHubAPI(url, token: token))
+    }
+
+    private func answer(to request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        let (data, response) = try await transport.send(request)
         switch response.statusCode {
         case 200: return (data, response)
         case 401: throw GitHubError.unauthorized

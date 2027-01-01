@@ -28,6 +28,26 @@ struct FixWorkshop: Sendable {
         return Start(commit: commit, branch: branch, recentTitles: try await recentTitles(of: finding, at: commit))
     }
 
+    /// Goes back to work on a branch that has a pull request, with the commits that were added to it on GitHub.
+    func resume(_ finding: Finding, token: String) async throws -> Start {
+        guard let branch = finding.localFix?.branch else { throw AuditError.unexpected }
+        try await inRepository(
+            of: finding,
+            ["fetch", "--quiet", remote(finding.repositoryID), "refs/heads/\(branch)"],
+            token: token
+        )
+        let head = try await inRepository(of: finding, ["rev-parse", "FETCH_HEAD"]).firstLine
+        try await inWorktree(of: finding, ["merge", "--quiet", "--ff-only", head])
+        let commit = try await inWorktree(of: finding, ["rev-parse", "HEAD"]).firstLine
+        return Start(commit: commit, branch: branch, recentTitles: try await recentTitles(of: finding, at: commit))
+    }
+
+    /// Back to the last commit, without the files that were added since.
+    func restore(_ finding: Finding) async throws {
+        try await inWorktree(of: finding, ["reset", "--quiet", "--hard", "HEAD"])
+        try await inWorktree(of: finding, ["clean", "--quiet", "--force", "-d"])
+    }
+
     func commit(_ finding: Finding, title: String, author: CommitAuthor, coAuthor: CoAuthor? = nil) async throws {
         try await inWorktree(of: finding, ["add", "--all"])
         guard try await !inWorktree(of: finding, ["diff", "--cached", "--name-only", "HEAD"]).isEmpty else { return }
@@ -156,8 +176,8 @@ struct FixWorkshop: Sendable {
     }
 
     @discardableResult
-    private func inRepository(of finding: Finding, _ arguments: [String]) async throws -> String {
-        try await git.output(["-C", path(folders.repository(finding.repositoryID))] + arguments)
+    private func inRepository(of finding: Finding, _ arguments: [String], token: String? = nil) async throws -> String {
+        try await git.output(["-C", path(folders.repository(finding.repositoryID))] + arguments, token: token)
     }
 
     /// The agent can write in the worktree, so the link to the repository that git keeps there is not trusted: another

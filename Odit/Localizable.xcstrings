@@ -351,6 +351,46 @@
         }
       }
     },
+    "%lld review comments to answer": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld review comment to answer"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld review comments to answer"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld commentaire de review à traiter"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld commentaires de review à traiter"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "A fix is ready on this Mac. It has no pull request yet.": {
       "localizations": {
         "fr": {
@@ -427,6 +467,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Il manque une organisation ? GitHub la cache tant qu’elle n’a pas donné accès à Odit."
+          }
+        }
+      }
+    },
+    "Answer Review": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Répondre à la review"
           }
         }
       }
@@ -661,6 +711,16 @@
         }
       }
     },
+    "Bot": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Robot"
+          }
+        }
+      }
+    },
     "Cancel": {
       "localizations": {
         "fr": {
@@ -767,6 +827,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Co-auteur du commit : %@"
+          }
+        }
+      }
+    },
+    "Commit title": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titre du commit"
           }
         }
       }
@@ -1001,6 +1071,26 @@
         }
       }
     },
+    "Discard Changes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner les changements"
+          }
+        }
+      }
+    },
+    "Discard Changes…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner les changements…"
+          }
+        }
+      }
+    },
     "Discard Fix": {
       "localizations": {
         "fr": {
@@ -1017,6 +1107,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abandonner le correctif…"
+          }
+        }
+      }
+    },
+    "Discard These Changes?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abandonner ces changements ?"
           }
         }
       }
@@ -1257,6 +1357,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Correctif"
+          }
+        }
+      }
+    },
+    "Fix %lld Comments": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fix %lld Comment"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Fix %lld Comments"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Corriger %lld commentaire"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Corriger %lld commentaires"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Fix Comments": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corriger les commentaires"
+          }
+        }
+      }
+    },
+    "Fix this comment": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corriger ce commentaire"
           }
         }
       }
@@ -1751,6 +1911,16 @@
         }
       }
     },
+    "No Comments to Answer": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun commentaire à traiter"
+          }
+        }
+      }
+    },
     "No Findings": {
       "localizations": {
         "fr": {
@@ -1941,6 +2111,16 @@
         }
       }
     },
+    "On the whole pull request": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sur toute la pull request"
+          }
+        }
+      }
+    },
     "Only when I ask": {
       "localizations": {
         "fr": {
@@ -2017,6 +2197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir avec"
+          }
+        }
+      }
+    },
+    "Open on GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir sur GitHub"
           }
         }
       }
@@ -2111,6 +2301,16 @@
         }
       }
     },
+    "Person": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personne"
+          }
+        }
+      }
+    },
     "Pick More Often": {
       "localizations": {
         "fr": {
@@ -2181,12 +2381,32 @@
         }
       }
     },
+    "Push to Pull Request": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer sur la pull request"
+          }
+        }
+      }
+    },
     "Pushed %@": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Dernier push %@"
+          }
+        }
+      }
+    },
+    "Pushing…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoi…"
           }
         }
       }
@@ -2437,6 +2657,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Repo introuvable"
+          }
+        }
+      }
+    },
+    "Review Comments": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commentaires de review"
           }
         }
       }
@@ -2841,6 +3071,16 @@
         }
       }
     },
+    "The agent is answering the review…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent traite la review…"
+          }
+        }
+      }
+    },
     "The agent reads the code during audits and writes the fixes you ask for. Odit uses the account it is already signed in to.": {
       "localizations": {
         "fr": {
@@ -2881,6 +3121,26 @@
         }
       }
     },
+    "The changes could not be pushed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les changements n’ont pas pu être envoyés."
+          }
+        }
+      }
+    },
+    "The changes for the review are ready to be pushed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les changements pour la review sont prêts à être envoyés."
+          }
+        }
+      }
+    },
     "The changes for “%@” are deleted from this Mac, with what you added to them. The finding goes back to triage.": {
       "localizations": {
         "fr": {
@@ -2911,12 +3171,32 @@
         }
       }
     },
+    "The code changed since": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code a changé depuis"
+          }
+        }
+      }
+    },
     "The code has expired. Start again to get a new one.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Le code a expiré. Recommencez pour en obtenir un autre."
+          }
+        }
+      }
+    },
+    "The comments that are not resolved on GitHub are shown here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les commentaires non résolus sur GitHub apparaissent ici."
           }
         }
       }
@@ -2981,6 +3261,16 @@
         }
       }
     },
+    "The pull request stays as it is on GitHub. What was changed since the last push is deleted from this Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pull request reste telle quelle sur GitHub. Ce qui a changé depuis le dernier envoi est supprimé de ce Mac."
+          }
+        }
+      }
+    },
     "The pull request was closed without a merge. Discard the fix to write another one.": {
       "localizations": {
         "fr": {
@@ -2997,6 +3287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La demande a été refusée sur GitHub."
+          }
+        }
+      }
+    },
+    "These changes are not in the pull request yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ces changements ne sont pas encore dans la pull request."
           }
         }
       }
@@ -3027,6 +3327,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce fichier n’est pas du texte."
+          }
+        }
+      }
+    },
+    "This pull request is no longer open.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette pull request n’est plus ouverte."
           }
         }
       }

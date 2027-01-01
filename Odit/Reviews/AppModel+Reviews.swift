@@ -1,0 +1,74 @@
+import Foundation
+import OditCore
+import os
+
+extension AppModel {
+    func unansweredThreads(of finding: Finding) -> [ReviewThread] {
+        guard let fix = finding.localFix, fix.pullRequest != nil else { return [] }
+        return (reviewThreads[finding.id] ?? []).filter { !fix.isAnswered($0) }
+    }
+
+    func loadReviews(of id: Finding.ID) async {
+        guard let page = workspace.finding(id: id)?.localFix?.pullRequest else { return }
+        do {
+            let threads = try await gitHub.reviewThreads(at: page)
+            if reviewThreads[id] != threads {
+                reviewThreads[id] = threads
+            }
+        } catch {
+            Logger(subsystem: "local.odit.Odit", category: "reviews")
+                .error("The reviews of \(id) were not read: \(String(describing: error))")
+        }
+    }
+
+    func startReviewFix(of finding: Finding, for threads: [ReviewThread]) {
+        guard canStartFix, !threads.isEmpty, busyFindingIDs.insert(finding.id).inserted else { return }
+        reviewErrors[finding.id] = nil
+        currentFix = FixRun(finding: finding, start: .now)
+        let request = ReviewRequest(fix: request(for: finding), threads: threads)
+        fixTask = Task {
+            do {
+                workspace.finishReviewFix(of: finding.id, with: try await fix(request))
+            } catch {
+                if !Task.isCancelled { reviewErrors[finding.id] = AuditError(error) }
+            }
+            busyFindingIDs.remove(finding.id)
+            currentFix = nil
+        }
+    }
+
+    func pushReviewFix(of finding: Finding, title: String) {
+        guard busyFindingIDs.insert(finding.id).inserted else { return }
+        reviewErrors[finding.id] = nil
+        Task {
+            do {
+                try await fixer.pushChanges(of: finding, title: title, coAuthor: reviewCoAuthor(of: finding))
+                workspace.finishReviewPush(of: finding.id)
+            } catch {
+                reviewErrors[finding.id] = AuditError(error)
+            }
+            busyFindingIDs.remove(finding.id)
+        }
+    }
+
+    func discardReviewFix(of finding: Finding) {
+        guard busyFindingIDs.insert(finding.id).inserted else { return }
+        Task {
+            await fixer.discardUnsentChanges(of: finding)
+            workspace.discardReviewFix(of: finding.id)
+            busyFindingIDs.remove(finding.id)
+        }
+    }
+
+    /// Without an agent, the changes were made by the person.
+    func reviewCoAuthor(of finding: Finding) -> CoAuthor? {
+        guard namesAgentInCommits, let fix = finding.localFix?.reviewFix else { return nil }
+        return CoAuthor(agentID: fix.agentID, model: fix.model)
+    }
+
+    private func fix(_ request: ReviewRequest) async throws -> ReviewFix {
+        try await fixer.fix(request, token: gitHub.accessToken()) { [weak self] event in
+            await self?.followFix(event)
+        }
+    }
+}

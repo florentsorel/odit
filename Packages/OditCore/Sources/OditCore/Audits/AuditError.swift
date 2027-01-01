@@ -7,6 +7,7 @@ public enum AuditError: Error, Equatable, Sendable {
     case unreadableReport
     case nothingChanged(details: String)
     case pullRequestFailed(details: String)
+    case pushFailed(details: String)
     case notSaved
     case unexpected
 

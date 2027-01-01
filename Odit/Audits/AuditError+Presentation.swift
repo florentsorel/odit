@@ -12,6 +12,7 @@ extension AuditError {
         case .nothingChanged: "The agent changed nothing."
         case .unreadableReport: "The agent finished without a report Odit can read."
         case .pullRequestFailed: "The pull request could not be created."
+        case .pushFailed: "The changes could not be pushed."
         case .notSaved: "The findings could not be saved on this Mac."
         case .unexpected: "Something unexpected went wrong. Try again."
         }
@@ -20,7 +21,7 @@ extension AuditError {
     var details: String? {
         switch self {
         case .gitFailed(let details), .agentFailed(let details), .nothingChanged(let details),
-            .pullRequestFailed(let details):
+            .pullRequestFailed(let details), .pushFailed(let details):
             details.isEmpty ? nil : details
         default: nil
         }

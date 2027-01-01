@@ -14,6 +14,9 @@ struct PullRequestView: View {
             }
         }
         .fixedSize(horizontal: false, vertical: true)
+        if !finding.hasClosedPullRequest {
+            ReviewsNotice(finding: finding)
+        }
         HStack(spacing: Spacing.related) {
             if let url = finding.localFix?.pullRequest {
                 Link("Open Pull Request", destination: url)

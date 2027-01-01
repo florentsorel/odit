@@ -27,6 +27,8 @@ enum Layout {
     static let scoreColumnWidth = 44.0
     static let fixWindowWidth = 960.0
     static let fixWindowHeight = 720.0
+    static let reviewExcerptMinLineCount = 4
+    static let reviewExcerptMaxLineCount = 15
     static let pullRequestWidth = 600.0
     static let pullRequestBodyHeight = 200.0
     static let textEditorInset = 5.0

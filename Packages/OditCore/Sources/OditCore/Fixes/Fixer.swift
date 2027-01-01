@@ -55,20 +55,10 @@ public struct Fixer: Sendable {
         onEvent: @escaping @Sendable (AuditEvent) async -> Void
     ) async throws -> LocalFix {
         let finding = request.finding
-        let run = try AgentRun(
-            \.fix,
-            agentID: request.agentID,
-            tuning: request.tuning,
-            schema: FixSchema.text,
-            finder: finder
-        )
         let start = try await workshop.prepare(finding, token: token)
-        await onEvent(.downloaded(commit: start.commit))
-        let temporary = folders.temporary(of: finding)
-        defer { try? FileManager.default.removeItem(at: temporary) }
-        let answer = try await run.start(
-            in: AgentFolders(home: home, code: folders.worktree(of: finding), temporary: temporary),
-            git: workshop.git,
+        let answer = try await run(
+            request,
+            startingWith: start,
             instructions: { request.instructions(recentTitles: start.recentTitles, tools: $0) },
             onEvent: onEvent
         )
@@ -83,6 +73,30 @@ public struct Fixer: Sendable {
             agentID: request.agentID,
             model: answer.model,
             date: now()
+        )
+    }
+
+    func run(
+        _ request: FixRequest,
+        startingWith start: FixWorkshop.Start,
+        instructions: (ToolInstructions?) -> String,
+        onEvent: @escaping @Sendable (AuditEvent) async -> Void
+    ) async throws -> AgentAnswer<FixReport> {
+        let run = try AgentRun(
+            \.fix,
+            agentID: request.agentID,
+            tuning: request.tuning,
+            schema: FixSchema.text,
+            finder: finder
+        )
+        await onEvent(.downloaded(commit: start.commit))
+        let temporary = folders.temporary(of: request.finding)
+        defer { try? FileManager.default.removeItem(at: temporary) }
+        return try await run.start(
+            in: AgentFolders(home: home, code: folders.worktree(of: request.finding), temporary: temporary),
+            git: workshop.git,
+            instructions: instructions,
+            onEvent: onEvent
         )
     }
 }

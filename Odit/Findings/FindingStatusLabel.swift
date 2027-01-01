@@ -2,6 +2,7 @@ import OditCore
 import SwiftUI
 
 struct FindingStatusLabel: View {
+    @Environment(AppModel.self) private var model
     let finding: Finding
 
     var body: some View {
@@ -12,8 +13,22 @@ struct FindingStatusLabel: View {
                     .accessibilityHidden(true)
             }
             Text(verbatim: title)
-                .foregroundStyle(.secondary)
+            if commentCount > 0 {
+                Label {
+                    Text(commentCount, format: .number)
+                } icon: {
+                    Image(systemName: "text.bubble")
+                }
+                .labelStyle(.titleAndIcon)
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(commentCount) review comments to answer")
+            }
         }
+        .foregroundStyle(.secondary)
+    }
+
+    private var commentCount: Int {
+        model.unansweredThreads(of: finding).count
     }
 
     private var title: String {

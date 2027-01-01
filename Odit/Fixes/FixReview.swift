@@ -4,7 +4,6 @@ import SwiftUI
 
 struct FixReview: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.openURL) private var openURL
     let finding: Finding
     let fix: LocalFix
     @State private var files: [FileDiff]?
@@ -43,7 +42,7 @@ struct FixReview: View {
 
     @ViewBuilder private var pullRequestButton: some View {
         if let url = fix.pullRequest {
-            ToolbarTextButton(title: "Open Pull Request") { openURL(url) }
+            ToolbarTextButton(title: "Open Pull Request") { model.openPullRequest(at: url) }
         } else {
             ToolbarTextButton(title: "Create Pull Request…", action: requestPullRequest)
                 .buttonStyle(.borderedProminent)

@@ -17,7 +17,7 @@ public enum FindingStatus: String, CaseIterable, Codable, Sendable {
         case .toTriage: [.fixLocally, .handToRemoteAgent, .createTicket, .markAsFixed, .reject]
         case .fixingLocally: []
         case .fixReady: [.createPullRequest, .markAsFixed, .discardFix]
-        case .pullRequestCreated: [.markAsFixed, .discardFix]
+        case .pullRequestCreated: [.discardFix]
         case .handedToRemoteAgent, .ticketCreated: [.markAsFixed, .reopen]
         case .fixed, .rejected: [.reopen]
         }

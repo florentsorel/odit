@@ -19,11 +19,13 @@ struct WorkspacePullRequestsTests {
     @Test mutating func aMergedPullRequestClosesItsFinding() throws {
         #expect(workspace.findingsWithPullRequest.map(\.id) == [Self.id])
         #expect(finding?.pullRequestNumber == 7)
-        workspace.follow(.merged, of: Self.id, keepsFix: false, at: .distantPast)
+        workspace.follow(.merged, of: Self.id, at: .distantPast)
         #expect(finding?.status == .fixed)
         #expect(finding?.closingDate == .distantPast)
         #expect(finding?.pullRequestNumber == 7)
         #expect(finding?.mergedPullRequest == page)
+        workspace.finishCleanUp(of: Self.id, keepsFix: false)
+        #expect(finding?.pullRequestNumber == 7)
         #expect(finding?.localFix == nil)
         #expect(workspace.findingsWithPullRequest.isEmpty)
         try workspace.apply(.reopen, toFinding: Self.id)
@@ -31,8 +33,15 @@ struct WorkspacePullRequestsTests {
         #expect(finding?.mergedPullRequest == nil)
     }
 
+    @Test mutating func aMergedFixIsFollowedUntilItIsCleanedUp() {
+        workspace.follow(.merged, of: Self.id)
+        #expect(finding?.localFix?.pullRequest == page)
+        #expect(workspace.findingsWithPullRequest.map(\.id) == [Self.id])
+    }
+
     @Test mutating func whatWasNotMergedCanBeReviewedAgain() throws {
-        workspace.follow(.merged, of: Self.id, keepsFix: true)
+        workspace.follow(.merged, of: Self.id)
+        workspace.finishCleanUp(of: Self.id, keepsFix: true)
         #expect(finding?.status == .fixed)
         #expect(finding?.localFix != nil)
         #expect(workspace.findingsWithPullRequest.isEmpty)
@@ -40,26 +49,39 @@ struct WorkspacePullRequestsTests {
         #expect(finding?.status == .fixReady)
     }
 
+    @Test mutating func aReviewAnsweredButNotPushedSurvivesTheMerge() throws {
+        let answer = ReviewFix(threadIDs: ["T1"], title: nil, summary: "Done.", agentID: "a", model: nil)
+        workspace.finishReviewFix(of: Self.id, with: answer)
+        workspace.follow(.merged, of: Self.id)
+        workspace.finishCleanUp(of: Self.id, keepsFix: true)
+        try workspace.apply(.reopen, toFinding: Self.id)
+        #expect(finding?.status == .fixReady)
+        #expect(finding?.localFix?.reviewFix == answer)
+    }
+
     @Test mutating func aClosedPullRequestLeavesTheChoice() {
-        workspace.follow(.closed, of: Self.id, keepsFix: true)
+        workspace.follow(.closed, of: Self.id)
         #expect(finding?.status == .pullRequestCreated)
         #expect(finding?.localFix?.pullRequestState == .closed)
-        workspace.follow(.open, of: Self.id, keepsFix: true)
+        workspace.follow(.open, of: Self.id)
         #expect(finding?.localFix?.pullRequestState == .open)
         #expect(workspace.findingsWithPullRequest.count == 1)
     }
 
-    @Test mutating func aFindingMarkedAsFixedIsStillFollowed() throws {
-        try workspace.apply(.markAsFixed, toFinding: Self.id, at: .distantPast)
+    /// An older version let the person mark it as fixed while its pull request was open.
+    @Test mutating func aFindingMarkedAsFixedIsStillFollowed() {
+        workspace.findings[0].status = .fixed
+        workspace.findings[0].closingDate = .distantPast
         #expect(workspace.findingsWithPullRequest.map(\.id) == [Self.id])
-        workspace.follow(.merged, of: Self.id, keepsFix: false)
+        workspace.follow(.merged, of: Self.id)
+        workspace.finishCleanUp(of: Self.id, keepsFix: false)
         #expect(finding?.closingDate == .distantPast)
         #expect(finding?.status == .fixed)
         #expect(finding?.localFix == nil)
     }
 
     @Test mutating func aFindingWithoutPullRequestIsLeftAlone() {
-        workspace.follow(.merged, of: "AUD-0002", keepsFix: false)
+        workspace.follow(.merged, of: "AUD-0002")
         #expect(workspace.finding(id: "AUD-0002")?.status == .toTriage)
     }
 

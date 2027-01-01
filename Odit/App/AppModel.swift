@@ -69,6 +69,9 @@ final class AppModel {
     @ObservationIgnored let gitHub: GitHubSession
     @ObservationIgnored var gitHubTask: Task<Void, Never>?
     @ObservationIgnored var auditTask: Task<Void, Never>?
+    @ObservationIgnored var pullRequestPace = PullRequestPace()
+    @ObservationIgnored var reviewPace = ReviewPace()
+    @ObservationIgnored var pullRequestTask: Task<Void, Never>?
     @ObservationIgnored var isCheckingPullRequests = false
     @ObservationIgnored var fixTask: Task<Void, Never>?
     @ObservationIgnored let fixFolders: FixFolders

@@ -20,10 +20,16 @@ struct GitHubAPI: Sendable {
     }
 
     /// The page of a pull request and its address in the API differ by one letter: `/pull/7` and `/pulls/7`.
-    func pullRequest(at page: URL, token: String) async throws -> PullRequest {
+    func pullRequest(at page: URL, token: String, known: PullRequestAnswer? = nil) async throws -> PullRequestAnswer {
         guard let path = page.path().wholeMatch(of: /\/([^\/]+\/[^\/]+)\/pull\/(\d+)/) else { throw GitHubError.unexpected }
-        let (data, _) = try await get(URL("\(Self.host)/repos/\(path.1)/pulls/\(path.2)", strategy: .url), token: token)
-        return try JSONDecoder.snakeCase.decode(PullRequestResponse.self, from: data).pullRequest
+        var request = URLRequest.gitHubAPI(try URL("\(Self.host)/repos/\(path.1)/pulls/\(path.2)", strategy: .url), token: token)
+        request.setValue(known?.tag, forHTTPHeaderField: "If-None-Match")
+        let (data, response) = try await answer(to: request)
+        if response.statusCode == 304, let known { return known }
+        return PullRequestAnswer(
+            pullRequest: try JSONDecoder.snakeCase.decode(PullRequestResponse.self, from: data).pullRequest,
+            tag: response.value(forHTTPHeaderField: "ETag")
+        )
     }
 
     func reviewThreads(at page: URL, token: String) async throws -> [ReviewThread] {
@@ -57,9 +63,9 @@ struct GitHubAPI: Sendable {
     private func answer(to request: URLRequest) async throws -> (Data, HTTPURLResponse) {
         let (data, response) = try await transport.send(request)
         switch response.statusCode {
-        case 200: return (data, response)
+        case 200, 304: return (data, response)
         case 401: throw GitHubError.unauthorized
-        case 403, 429: throw response.hasNoRequestLeft ? GitHubError.rateLimited : GitHubError.unexpected
+        case 403, 429: throw response.isRateLimited ? GitHubError.rateLimited(until: response.rateLimitEnd(from: .now)) : GitHubError.unexpected
         default: throw GitHubError.unexpected
         }
     }

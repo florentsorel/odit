@@ -9,6 +9,10 @@ struct GitHubSessionTests {
         "/user/repos": [.json("[]"), .json("[]")],
     ]
 
+    private static let page = URL(string: "https://github.com/acme/payments/pull/7")!
+    private static let pullRequestPath = "/repos/acme/payments/pulls/7"
+    private static let openPullRequest = #"{"number":7,"state":"open","merged":false,"merged_at":null,"head":{"sha":"abc"}}"#
+
     private let clock = TestClock()
 
     @Test func signInKeepsTheAccount() async throws {
@@ -56,6 +60,36 @@ struct GitHubSessionTests {
         #expect(store.load()?.credential == .browser(OAuthTokens(
             accessToken: "new", refreshToken: "new-refresh", expiresAt: clock.start.addingTimeInterval(28800)
         )))
+    }
+
+    @Test func anUnchangedPullRequestIsNotSentAgain() async throws {
+        let transport = StubTransport([
+            Self.pullRequestPath: [
+                .json(Self.openPullRequest, headers: ["ETag": "first"]),
+                .json("", status: 304),
+                .json(Self.openPullRequest, headers: ["ETag": "second"]),
+            ],
+        ])
+        let session = session(StubAccountStore(account(expiresIn: 3600)), transport)
+        _ = try await session.restore()
+        for _ in 1...3 {
+            #expect(try await session.pullRequests(at: [Self.page])[Self.page]?.get().state == .open)
+        }
+        let tags = await transport.requests.map { $0.value(forHTTPHeaderField: "If-None-Match") }
+        #expect(tags == [nil, "first", "first"])
+    }
+
+    @Test func aPullRequestThatCannotBeReadDoesNotHideTheOthers() async throws {
+        let other = try #require(URL(string: "https://github.com/acme/tracker/pull/1"))
+        let transport = StubTransport([
+            Self.pullRequestPath: [.json(Self.openPullRequest)],
+            "/repos/acme/tracker/pulls/1": [.json("{}", status: 404)],
+        ])
+        let session = session(StubAccountStore(account(expiresIn: 3600)), transport)
+        _ = try await session.restore()
+        let answers = try await session.pullRequests(at: [Self.page, other])
+        #expect(try answers[Self.page]?.get().number == 7)
+        #expect(answers[other] == .failure(.unexpected))
     }
 
     @Test func signOutForgetsTheAccount() async throws {

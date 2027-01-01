@@ -40,9 +40,11 @@ struct WorkspaceFixesTests {
         workspace.finishPullRequest(of: "AUD-0001", at: url)
         #expect(workspace.finding(id: "AUD-0001")?.status == .pullRequestCreated)
         #expect(workspace.finding(id: "AUD-0001")?.localFix?.pullRequest == url)
-        try workspace.apply(.markAsFixed, toFinding: "AUD-0001")
+        workspace.follow(.merged, of: "AUD-0001")
         try workspace.apply(.reopen, toFinding: "AUD-0001")
         #expect(workspace.finding(id: "AUD-0001")?.status == .pullRequestCreated)
+        workspace.follow(.merged, of: "AUD-0001")
+        #expect(workspace.finding(id: "AUD-0001")?.status == .fixed)
     }
 
     @Test mutating func aFixThatEndsTooLateIsIgnored() {

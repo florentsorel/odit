@@ -7,7 +7,7 @@ struct MergedPullRequestView: View {
     var body: some View {
         Label("Fixed: the pull request was merged.", systemImage: "checkmark.circle")
             .fixedSize(horizontal: false, vertical: true)
-        if finding.localFix != nil {
+        if finding.hasWorkLeftAfterMerge {
             Text("What you changed since then is still on this Mac. Reopen the finding to review it.")
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)

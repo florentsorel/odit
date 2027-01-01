@@ -9,7 +9,23 @@ extension HTTPURLResponse {
             .flatMap { URL(string: String($0.1)) }
     }
 
-    var hasNoRequestLeft: Bool {
-        statusCode == 429 || value(forHTTPHeaderField: "X-RateLimit-Remaining") == "0"
+    /// GitHub also refuses too many requests in a short time. The account then has requests left, and the answer says
+    /// how long to wait.
+    var isRateLimited: Bool {
+        statusCode == 429 || hasNoRequestLeft || secondsToWait != nil
+    }
+
+    func rateLimitEnd(from date: Date) -> Date? {
+        if let secondsToWait { return date.addingTimeInterval(secondsToWait) }
+        guard hasNoRequestLeft else { return nil }
+        return value(forHTTPHeaderField: "X-RateLimit-Reset").flatMap(TimeInterval.init).map(Date.init(timeIntervalSince1970:))
+    }
+
+    private var hasNoRequestLeft: Bool {
+        value(forHTTPHeaderField: "X-RateLimit-Remaining") == "0"
+    }
+
+    private var secondsToWait: TimeInterval? {
+        value(forHTTPHeaderField: "Retry-After").flatMap(TimeInterval.init)
     }
 }

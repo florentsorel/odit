@@ -6,18 +6,21 @@ struct AgentPicker: View {
 
     var body: some View {
         @Bindable var model = model
-        GroupBox {
-            Picker("Agent", selection: $model.selectedAgentID) {
-                ForEach(model.agents) { agent in
-                    AgentChoiceLabel(agent: agent)
-                        .selectionDisabled(!agent.isInstalled)
-                        .tag(agent.id)
+        VStack(alignment: .leading, spacing: Spacing.group) {
+            GroupBox {
+                Picker("Agent", selection: $model.selectedAgentID) {
+                    ForEach(model.agents) { agent in
+                        AgentChoiceLabel(agent: agent)
+                            .selectionDisabled(!agent.isInstalled)
+                            .tag(agent.id)
+                    }
                 }
+                .pickerStyle(.radioGroup)
+                .labelsHidden()
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(Spacing.group)
             }
-            .pickerStyle(.radioGroup)
-            .labelsHidden()
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(Spacing.group)
+            AgentAuditWarning()
         }
     }
 }

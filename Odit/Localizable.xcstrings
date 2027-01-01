@@ -1,6 +1,16 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "%@ cannot audit yet. No audit can start until you choose Claude Code.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne peut pas encore auditer. Aucun audit ne peut démarrer tant que vous ne choisissez pas Claude Code."
+          }
+        }
+      }
+    },
     "%@ in queue": {
       "localizations": {
         "fr": {
@@ -1197,6 +1207,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Nom du modèle"
+          }
+        }
+      }
+    },
+    "More Audit Options": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres options d’audit"
           }
         }
       }

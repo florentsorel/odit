@@ -1,14 +1,16 @@
 import Foundation
 
 public struct InstalledGitHubCommandLine: GitHubCommandLine {
-    /// An app opened from the Finder does not get the PATH of the shell, so the usual install folders are listed.
-    private static let paths = ["/opt/homebrew/bin/gh", "/usr/local/bin/gh", "/opt/local/bin/gh", "~/.local/bin/gh"]
+    public static let command = "gh"
 
-    public init() {}
+    private let finder: ExecutableFinder
+
+    public init(finder: ExecutableFinder = .mac) {
+        self.finder = finder
+    }
 
     public func token() async throws -> String {
-        let paths = Self.paths.map { NSString(string: $0).expandingTildeInPath }
-        guard let path = paths.first(where: FileManager.default.isExecutableFile) else {
+        guard let path = finder.path(of: Self.command) else {
             throw GitHubError.commandLineNotFound
         }
         let output = try await Process.output(of: URL(filePath: path), arguments: ["auth", "token", "--hostname", "github.com"])

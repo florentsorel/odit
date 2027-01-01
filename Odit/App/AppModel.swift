@@ -5,8 +5,11 @@ import os
 
 @Observable
 final class AppModel {
-    let agents: [Agent]
-    var selectedAgentID: Agent.ID
+    private(set) var agents: [Agent]
+    private(set) var isGitHubCommandLineInstalled = false
+    var selectedAgentID: Agent.ID {
+        didSet { defaults.set(selectedAgentID, forKey: DefaultsKey.selectedAgentID) }
+    }
     var workspace: Workspace {
         didSet {
             if workspace.choices != oldValue.choices {
@@ -39,7 +42,7 @@ final class AppModel {
 
     init(
         agents: [Agent],
-        selectedAgentID: Agent.ID,
+        selectedAgentID: Agent.ID = "",
         workspace: Workspace,
         gitHub: GitHubSession,
         gitHubSignIn: GitHubSignIn = .signedOut,
@@ -56,8 +59,11 @@ final class AppModel {
         self.sidebarSelection = workspace.reachable(savedSelection ?? .findings(.toTriage))
     }
 
-    var installedAgents: [Agent] {
-        agents.filter(\.isInstalled)
+    func detectAgents() {
+        let finder = ExecutableFinder.mac
+        agents = Agent.detected(by: finder)
+        isGitHubCommandLineInstalled = finder.path(of: InstalledGitHubCommandLine.command) != nil
+        selectedAgentID = Agent.preferredID(in: agents, current: selectedAgentID) ?? selectedAgentID
     }
 
     var status: AuditStatus {

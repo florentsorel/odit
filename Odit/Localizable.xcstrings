@@ -1051,6 +1051,16 @@
         }
       }
     },
+    "Opening a pull request also needs the GitHub CLI, which is not installed on this Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir une pull request demande aussi la GitHub CLI, qui n’est pas installée sur ce Mac."
+          }
+        }
+      }
+    },
     "Opening a pull request also needs the GitHub CLI. Odit found it on this Mac.": {
       "localizations": {
         "fr": {
@@ -1431,12 +1441,12 @@
         }
       }
     },
-    "The agent reads the code during audits and writes the fixes you ask for. Odit uses the ones already signed in on this Mac.": {
+    "The agent reads the code during audits and writes the fixes you ask for. Odit uses the account it is already signed in to.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’agent lit le code pendant les audits et écrit les correctifs que vous demandez. Odit utilise ceux déjà connectés sur ce Mac."
+            "value": "L’agent lit le code pendant les audits et écrit les correctifs que vous demandez. Odit utilise le compte auquel il est déjà connecté."
           }
         }
       }

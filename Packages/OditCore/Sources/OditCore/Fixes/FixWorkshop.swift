@@ -57,6 +57,34 @@ struct FixWorkshop: Sendable {
         return FileDiff.read(diff)
     }
 
+    /// A doubt counts as unsent work: it would be lost with the worktree.
+    func holdsUnsentWork(_ finding: Finding, missingFrom pullRequest: PullRequest, token: String) async -> Bool {
+        guard FileManager.default.fileExists(atPath: path(folders.worktree(of: finding))) else { return false }
+        do {
+            guard try await inWorktree(of: finding, ["status", "--porcelain"]).isEmpty else { return true }
+            let commit = try await inWorktree(of: finding, ["rev-parse", "HEAD"]).firstLine
+            if commit != pullRequest.headCommit {
+                try await checkThat(commit, isIn: pullRequest, of: finding, token: token)
+            }
+            return false
+        } catch {
+            return true
+        }
+    }
+
+    /// Commits can be added to a pull request from GitHub, and its branch is often deleted once it is merged.
+    private func checkThat(
+        _ commit: String,
+        isIn pullRequest: PullRequest,
+        of finding: Finding,
+        token: String
+    ) async throws {
+        let repository = ["-C", path(folders.repository(finding.repositoryID))]
+        let head = "refs/pull/\(pullRequest.number)/head"
+        try await git.output(repository + ["fetch", "--quiet", remote(finding.repositoryID), head], token: token)
+        try await git.output(repository + ["merge-base", "--is-ancestor", commit, pullRequest.headCommit])
+    }
+
     func discard(_ finding: Finding) async {
         let worktree = folders.worktree(of: finding)
         _ = try? await inRepository(of: finding, ["worktree", "remove", "--force", path(worktree)])

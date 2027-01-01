@@ -25,6 +25,10 @@ final class GitFixture {
         try await git("-c", "user.name=Test", "-c", "user.email=test@example.com", "commit", "--quiet", "-m", "change")
     }
 
+    func head(of branch: String) async throws -> String {
+        try await git("rev-parse", branch).trimmingCharacters(in: .newlines)
+    }
+
     func log(_ branch: String) async throws -> [String] {
         try await git("log", "--format=%an <%ae> %s", branch).split(separator: "\n").map(String.init)
     }

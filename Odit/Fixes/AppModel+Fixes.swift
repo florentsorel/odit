@@ -70,7 +70,7 @@ extension AppModel {
         }
     }
 
-    private var fixer: Fixer {
+    var fixer: Fixer {
         let finder = ExecutableFinder.mac
         return Fixer(finder: finder, runner: MacCommandRunner(finder: finder), folders: fixFolders)
     }

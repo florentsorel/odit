@@ -6,8 +6,14 @@ struct PullRequestView: View {
     let finding: Finding
 
     var body: some View {
-        Label("The pull request of this fix is on GitHub.", systemImage: "arrow.triangle.pull")
-            .fixedSize(horizontal: false, vertical: true)
+        Group {
+            if finding.hasClosedPullRequest {
+                Label("The pull request was closed without a merge. Discard the fix to write another one.", systemImage: "xmark.circle")
+            } else {
+                Label("The pull request of this fix is on GitHub. Once it is merged, the finding closes by itself.", systemImage: "arrow.triangle.pull")
+            }
+        }
+        .fixedSize(horizontal: false, vertical: true)
         HStack(spacing: Spacing.related) {
             if let url = finding.localFix?.pullRequest {
                 Link("Open Pull Request", destination: url)
@@ -15,7 +21,7 @@ struct PullRequestView: View {
             }
             Button("Review Fix", action: review)
         }
-        FindingActionButton(action: .markAsFixed, target: .finding(finding.id))
+        FindingActionButton(action: finding.hasClosedPullRequest ? .discardFix : .markAsFixed, target: .finding(finding.id))
             .labelStyle(.titleOnly)
     }
 

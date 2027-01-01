@@ -20,6 +20,7 @@ extension AppModel {
         model.keepAgentsUpToDate()
         model.restoreGitHubSignIn()
         model.stopRunsWhenQuitting()
+        model.followPullRequests()
         return model
     }
 

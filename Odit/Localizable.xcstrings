@@ -1151,6 +1151,16 @@
         }
       }
     },
+    "Fixed: the pull request was merged.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigé : la pull request a été mergée."
+          }
+        }
+      }
+    },
     "Fixes": {
       "localizations": {
         "fr": {
@@ -1917,6 +1927,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Public"
+          }
+        }
+      }
+    },
+    "Pull request closed without a merge": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull request fermée sans merge"
           }
         }
       }
@@ -2691,12 +2711,22 @@
         }
       }
     },
-    "The pull request of this fix is on GitHub.": {
+    "The pull request of this fix is on GitHub. Once it is merged, the finding closes by itself.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "La pull request de ce correctif est sur GitHub."
+            "value": "La pull request de ce correctif est sur GitHub. Une fois mergée, le constat se clôt tout seul."
+          }
+        }
+      }
+    },
+    "The pull request was closed without a merge. Discard the fix to write another one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La pull request a été fermée sans merge. Abandonnez le correctif pour en écrire un autre."
           }
         }
       }
@@ -2927,6 +2957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce que l’agent a fait"
+          }
+        }
+      }
+    },
+    "What you changed since then is still on this Mac. Reopen the finding to review it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que vous avez changé depuis est encore sur ce Mac. Rouvrez le constat pour le relire."
           }
         }
       }

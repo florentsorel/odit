@@ -11,6 +11,7 @@ public struct LocalFix: Codable, Equatable, Sendable {
     public let model: String?
     public let date: Date
     public internal(set) var pullRequest: URL?
+    public internal(set) var pullRequestState: PullRequestState?
 
     public init(
         branch: String,

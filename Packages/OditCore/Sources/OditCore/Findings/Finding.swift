@@ -17,6 +17,7 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
     public internal(set) var status: FindingStatus
     public private(set) var rejectionReason: String
     public internal(set) var localFix: LocalFix?
+    public internal(set) var mergedPullRequest: URL?
     private var tunings: [Agent.ID: AgentTuning] = [:]
 
     public init(
@@ -103,6 +104,9 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
         rejectionReason = action == .reject ? trimmedReason : ""
         if action == .discardFix {
             localFix = nil
+        }
+        if action == .reopen {
+            mergedPullRequest = nil
         }
     }
 }

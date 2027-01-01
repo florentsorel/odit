@@ -11,6 +11,7 @@ extension Workspace {
     public mutating func finishPullRequest(of id: Finding.ID, at url: URL) {
         guard let index = findings.firstIndex(where: { $0.id == id && $0.localFix != nil }) else { return }
         findings[index].localFix?.pullRequest = url
+        findings[index].localFix?.pullRequestState = .open
         findings[index].status = .pullRequestCreated
     }
 

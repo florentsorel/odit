@@ -104,6 +104,54 @@ struct PullRequestTests {
         #expect(again.branch == "fix/aud-0012-no-timeout-2")
     }
 
+    @Test func aMergedFixIsDeleted() async throws {
+        let fixture = try await GitFixture()
+        let (fixer, fixed) = try await proposed(fixture)
+        let merged = PullRequest(number: 7, state: .merged, headCommit: try await fixture.head(of: branch))
+        #expect(await fixer.cleanUp(fixed, mergedIn: merged, token: "t") == false)
+        #expect(!hasWorktree(fixture))
+    }
+
+    @Test func aFixEditedAfterItsPullRequestIsKept() async throws {
+        let fixture = try await GitFixture()
+        let (fixer, fixed) = try await proposed(fixture)
+        try Data("later\n".utf8).write(to: fixture.folders.worktree(of: finding).appending(path: "later.txt"))
+        let merged = PullRequest(number: 7, state: .merged, headCommit: try await fixture.head(of: branch))
+        #expect(await fixer.cleanUp(fixed, mergedIn: merged, token: "t"))
+        #expect(hasWorktree(fixture))
+    }
+
+    @Test func aCommitThatWasNotPushedIsKept() async throws {
+        let fixture = try await GitFixture()
+        let (fixer, fixed) = try await proposed(fixture)
+        let merged = PullRequest(number: 7, state: .merged, headCommit: try await fixture.head(of: branch))
+        try Data("later\n".utf8).write(to: fixture.folders.worktree(of: finding).appending(path: "later.txt"))
+        try await fixer.workshop.commit(fixed, title: "later", author: CommitAuthor(id: 1, login: "a", name: nil))
+        try await fixture.git("update-ref", "refs/pull/7/head", branch)
+        #expect(await fixer.cleanUp(fixed, mergedIn: merged, token: "t"))
+        #expect(hasWorktree(fixture))
+    }
+
+    @Test func aCommitAddedOnGitHubDoesNotKeepTheFix() async throws {
+        let fixture = try await GitFixture()
+        let (fixer, fixed) = try await proposed(fixture)
+        try await fixture.git("checkout", "--quiet", branch)
+        try await fixture.commit("suggestion\n", to: "main.txt")
+        try await fixture.git("update-ref", "refs/pull/7/head", "HEAD")
+        let merged = PullRequest(number: 7, state: .merged, headCommit: try await fixture.head(of: branch))
+        try await fixture.git("checkout", "--quiet", "trunk")
+        try await fixture.git("branch", "--quiet", "-D", branch)
+        #expect(await fixer.cleanUp(fixed, mergedIn: merged, token: "t") == false)
+        #expect(!hasWorktree(fixture))
+    }
+
+    @Test func aFixThatIsGoneIsNotKept() async throws {
+        let fixture = try await GitFixture()
+        let (fixer, fixed) = try await proposed(fixture)
+        try FileManager.default.removeItem(at: fixture.folders.worktree(of: finding))
+        #expect(await fixer.cleanUp(fixed, mergedIn: PullRequest(number: 7, state: .merged, headCommit: "x"), token: "t") == false)
+    }
+
     @Test func theDraftComesFromTheFix() {
         let fix = LocalFix(
             branch: "b", baseCommit: "c", title: "fix: wait less", summary: "Done.", agentID: "a", model: nil, date: .now
@@ -125,6 +173,19 @@ struct PullRequestTests {
     @Test func anAccountWithoutANameUsesItsLogin() {
         #expect(CommitAuthor(id: 1, login: "octocat", name: nil).displayName == "octocat")
         #expect(CommitAuthor(id: 1, login: "octocat", name: "").displayName == "octocat")
+    }
+
+    private let branch = "fix/aud-0012-no-timeout"
+
+    private func proposed(_ fixture: GitFixture) async throws -> (Fixer, Finding) {
+        let fixer = fixer(fixture, gitHub(fixture))
+        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        _ = try await fixer.createPullRequest(draft, for: fixed)
+        return (fixer, fixed)
+    }
+
+    private func hasWorktree(_ fixture: GitFixture) -> Bool {
+        FileManager.default.fileExists(atPath: fixture.folders.worktree(of: finding).path())
     }
 
     private var request: FixRequest {

@@ -82,7 +82,7 @@ Everything else is noise: no comment that restates a name, describes a type, exp
 - It must feel like a Mac app: standard window chrome, system font, SF Symbols, standard controls before custom ones. No design system on top.
 - Standard controls keep the system accent color. Colors are semantic system colors, never a fixed value in code. A state is always a shape, a word and a color, never color alone.
 - Light and dark themes are both first-class. Support Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
-- Distances come from the `Spacing` scale (`Odit/App/Spacing.swift`). Every stack states its spacing and every padding names a step of that scale: no bare number and no default `.padding()`. Lists and forms keep the system metrics.
+- Distances come from the `Spacing` scale (`Odit/App/Spacing.swift`). Every stack states its spacing and every padding names a step of that scale: no bare number and no default `.padding()`. Lists and forms keep the system metrics, except the lists of the setup: they look like its cards, through `choiceListStyle()` and `choiceRowInsets()`.
 - An onboarding step starts at the top of its window, so the title stays at the same place from one step to the next. Only the welcome step is centered.
 - Every action exists as a menu item and in the context menu of what it acts on.
 - Plurals go through the String Catalog (`one` and `other` in both languages), never through a hand-built string.

@@ -18,6 +18,6 @@ struct RepositoryChoiceList: View {
                 }
             }
         }
-        .listStyle(.bordered)
+        .choiceListStyle()
     }
 }

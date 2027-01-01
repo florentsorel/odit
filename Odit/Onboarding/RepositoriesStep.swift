@@ -12,11 +12,11 @@ struct RepositoriesStep: View {
                 subtitle: "Automatic: Odit audits the repository when its turn comes. Manual: only when you ask."
             )
             HStack(spacing: Spacing.related) {
-                TextField("Filter", text: $searchText, prompt: Text("Filter repositories"))
-                    .textFieldStyle(.roundedBorder)
+                SearchField(text: $searchText, prompt: "Filter repositories")
                 Button("Select All", action: selectAll)
                 Button("Deselect All", action: deselectAll)
             }
+            .controlSize(.large)
             RepositoryChoiceList(searchText: searchText)
             Text("\(model.workspace.auditedRepositories.count) repositories chosen")
                 .foregroundStyle(.secondary)

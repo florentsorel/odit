@@ -39,6 +39,7 @@ struct ReviewThreadList: View {
                     tuning: $model[fixTuningOf: finding.id],
                     inherited: model.inheritedFixTuning(of: finding)
                 )
+                .toolbarMenuPadding()
             }
             ToolbarSpacer(.fixed)
             ToolbarItem {

@@ -28,10 +28,7 @@ struct ReviewsWindow: View {
 
     @ViewBuilder private func content(for finding: Finding) -> some View {
         if let run = model.currentFix, run.finding.id == finding.id {
-            ScrollView {
-                FixProgressView(run: run)
-                    .padding(Spacing.section)
-            }
+            ReviewProgressView(run: run)
         } else if let changes, !changes.isEmpty {
             ReviewChanges(finding: finding, changes: changes)
         } else if changes != nil {

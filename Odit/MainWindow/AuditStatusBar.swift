@@ -18,7 +18,10 @@ struct AuditStatusBar: View {
             if let run = model.currentAudit {
                 CurrentAuditView(run: run)
             }
-            if let error = model.auditError {
+            if let run = model.currentFix {
+                CurrentFixView(run: run)
+            }
+            if let error = model.runError {
                 AuditErrorView(error: error)
             }
         }

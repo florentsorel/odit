@@ -1,6 +1,7 @@
 public enum FindingStatus: String, CaseIterable, Codable, Sendable {
     case toTriage
     case fixingLocally
+    case fixReady
     case handedToRemoteAgent
     case ticketCreated
     case fixed
@@ -9,7 +10,9 @@ public enum FindingStatus: String, CaseIterable, Codable, Sendable {
     public var availableActions: [FindingAction] {
         switch self {
         case .toTriage: [.fixLocally, .handToRemoteAgent, .createTicket, .markAsFixed, .reject]
-        case .fixingLocally, .handedToRemoteAgent, .ticketCreated: [.markAsFixed, .moveBackToTriage]
+        case .fixingLocally: []
+        case .fixReady: [.markAsFixed, .discardFix]
+        case .handedToRemoteAgent, .ticketCreated: [.markAsFixed, .moveBackToTriage]
         case .fixed, .rejected: [.moveBackToTriage]
         }
     }

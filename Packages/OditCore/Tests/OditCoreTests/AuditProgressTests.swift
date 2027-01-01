@@ -35,6 +35,11 @@ struct AuditProgressTests {
         #expect(progress(.startedReport, .continued("\"findings\": []")).entries.isEmpty)
     }
 
+    @Test func editsInARowAreOneEntry() {
+        let edits = progress(.edited(path: "a"), .edited(path: "b"), .edited(path: "a"))
+        #expect(edits.entries.map(\.content) == [.edited(paths: ["a", "b"])])
+    }
+
     @Test func aFileReadTwiceCountsOnce() {
         #expect(progress(.read(path: "a"), .said("Again."), .read(path: "a")).readFileCount == 1)
     }

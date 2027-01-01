@@ -13,7 +13,8 @@ extension AgentProfile {
         }),
         efforts: [.low, .medium, .high, .veryHigh, .maximum],
         effortArguments: { ["--effort", $0.rawValue] },
-        audit: .claudeCode
+        audit: .claudeCode,
+        fix: .claudeCode
     )
 
     private static let codex = AgentProfile(
@@ -42,7 +43,8 @@ extension AgentProfile {
         models: .listed(arguments: ["models"], read: AgentModel.readAntigravityList),
         efforts: [.low, .medium, .high],
         effortArguments: { ["--effort", $0.rawValue] },
-        audit: .antigravity
+        audit: .antigravity,
+        fix: .antigravity
     )
 
     private static let cursor = AgentProfile(

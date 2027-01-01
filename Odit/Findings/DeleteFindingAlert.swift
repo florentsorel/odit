@@ -24,10 +24,3 @@ extension View {
         modifier(DeleteFindingAlert())
     }
 }
-
-extension Finding? {
-    fileprivate var isPresent: Bool {
-        get { self != nil }
-        set { if !newValue { self = nil } }
-    }
-}

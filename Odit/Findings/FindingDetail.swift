@@ -8,6 +8,7 @@ struct FindingDetail: View {
         ScrollView {
             VStack(alignment: .leading, spacing: Spacing.section) {
                 FindingHeader(finding: finding)
+                FindingActions(finding: finding)
                 FindingScores(finding: finding)
                 FindingTextSection(title: "Proof", text: finding.proof)
                 if !finding.locations.isEmpty {
@@ -17,7 +18,6 @@ struct FindingDetail: View {
                 if finding.status == .rejected {
                     FindingTextSection(title: "Reason for rejection", text: finding.rejectionReason)
                 }
-                FindingActions(finding: finding)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(Spacing.group)

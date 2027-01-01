@@ -29,6 +29,8 @@ struct ClaudeCodeActivity: Decodable {
                 return said.isEmpty ? nil : .said(said)
             case ("tool_use", "Read"):
                 return input?.filePath.map(AuditEvent.read)
+            case ("tool_use", "Edit"), ("tool_use", "Write"):
+                return input?.filePath.map(AuditEvent.edited)
             case ("tool_use", "Grep"), ("tool_use", "Glob"):
                 return input?.pattern.map(AuditEvent.searched)
             default:

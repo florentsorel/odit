@@ -2,7 +2,10 @@ import OditCore
 import Testing
 
 struct FindingActionTests {
-    @Test(arguments: FindingStatus.allCases)
+    /// A finding that an agent is fixing is left when the agent ends or is stopped.
+    private static let restingStatuses = FindingStatus.allCases.filter { $0 != .fixingLocally }
+
+    @Test(arguments: restingStatuses)
     func everyStatusCanBeLeft(status: FindingStatus) {
         #expect(!status.availableActions.isEmpty)
     }
@@ -23,7 +26,7 @@ struct FindingActionTests {
         #expect(FindingStatus.toTriage.availableActions.first == .fixLocally)
     }
 
-    @Test(arguments: FindingStatus.allCases)
+    @Test(arguments: restingStatuses)
     func everyStatusHasAnActionTheAppCanDo(status: FindingStatus) {
         #expect(status.availableActions.contains { $0.isSupported })
     }

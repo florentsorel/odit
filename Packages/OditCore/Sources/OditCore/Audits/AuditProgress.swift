@@ -15,6 +15,7 @@ public struct AuditProgress: Equatable, Sendable {
             case said(String)
             case read(paths: [String])
             case searched(patterns: [String])
+            case edited(paths: [String])
         }
 
         public let id: Int
@@ -45,6 +46,8 @@ public struct AuditProgress: Equatable, Sendable {
             appendRead(path)
         case .searched(let pattern):
             appendSearch(pattern)
+        case .edited(let path):
+            appendEdit(path)
         case .startedReport:
             step = .report
         }
@@ -64,6 +67,14 @@ public struct AuditProgress: Equatable, Sendable {
             replaceLast(with: .read(paths: paths.contains(path) ? paths : paths + [path]))
         } else {
             append(.read(paths: [path]))
+        }
+    }
+
+    private mutating func appendEdit(_ path: String) {
+        if case .edited(let paths) = entries.last?.content {
+            replaceLast(with: .edited(paths: paths.contains(path) ? paths : paths + [path]))
+        } else {
+            append(.edited(paths: [path]))
         }
     }
 

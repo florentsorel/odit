@@ -57,7 +57,7 @@ extension AppModel {
         auditTask?.cancel()
     }
 
-    func stopAuditWhenQuitting() {
+    func stopRunsWhenQuitting() {
         NotificationCenter.default.addObserver(
             forName: NSApplication.willTerminateNotification,
             object: nil,
@@ -65,6 +65,7 @@ extension AppModel {
         ) { _ in
             MainActor.assumeIsolated {
                 self.stopAudit()
+                self.stopFix()
                 try? FileManager.default.removeItem(at: Self.auditFolder)
             }
         }
@@ -81,7 +82,7 @@ extension AppModel {
 
     private func start(_ repository: Repository, model: AgentModel.ID? = nil) {
         let run = AuditRun(repository: repository, start: .now)
-        auditError = nil
+        runError = nil
         finishedAudit = nil
         currentAudit = run
         repositoryTab = .findings
@@ -91,7 +92,7 @@ extension AppModel {
                 let findingCount = try await audit(request)
                 finishedAudit = FinishedAudit(run: currentAudit ?? run, end: .now, findingCount: findingCount)
             } catch {
-                if !Task.isCancelled { auditError = AuditError(error) }
+                if !Task.isCancelled { runError = AuditError(error) }
             }
             currentAudit = nil
         }
@@ -120,7 +121,7 @@ extension AppModel {
         )
     }
 
-    private static var reportLanguage: String {
+    static var reportLanguage: String {
         let code = Bundle.main.preferredLocalizations.first ?? "en"
         return Locale(identifier: "en").localizedString(forLanguageCode: code) ?? "English"
     }

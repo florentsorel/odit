@@ -1,11 +1,11 @@
 import Foundation
 
 extension AuditEvent {
-    func relative(to clone: URL) -> AuditEvent {
-        if case .read(let path) = self, let relativePath = clone.relativePath(of: path) {
-            .read(path: relativePath)
-        } else {
-            self
+    func relative(to code: URL) -> AuditEvent {
+        switch self {
+        case .read(let path): .read(path: code.relativePath(of: path) ?? path)
+        case .edited(let path): .edited(path: code.relativePath(of: path) ?? path)
+        default: self
         }
     }
 }

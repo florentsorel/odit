@@ -25,6 +25,6 @@ struct AuditErrorView: View {
     }
 
     private func dismiss() {
-        model.auditError = nil
+        model.runError = nil
     }
 }

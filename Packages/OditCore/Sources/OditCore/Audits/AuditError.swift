@@ -1,10 +1,11 @@
 public enum AuditError: Error, Equatable, Sendable {
     case gitHub(GitHubError)
-    case cloneFailed(details: String)
+    case gitFailed(details: String)
     case agentNotFound
     case agentNotSupported
     case agentFailed(details: String)
     case unreadableReport
+    case nothingChanged(details: String)
     case notSaved
     case unexpected
 

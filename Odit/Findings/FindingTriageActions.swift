@@ -17,7 +17,7 @@ struct FindingTriageActions: View {
             .fixedSize()
             FindingActionButton(action: .reject, target: target)
         }
-        Text("Odit cannot start a fix, a ticket or a remote agent yet.")
+        Text("Odit cannot create a ticket or use a remote agent yet.")
             .font(.callout)
             .foregroundStyle(.secondary)
     }

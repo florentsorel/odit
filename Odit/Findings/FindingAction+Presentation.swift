@@ -4,7 +4,7 @@ import SwiftUI
 extension FindingAction {
     static let menuGroups: [[FindingAction]] = [
         [.fixLocally, .handToRemoteAgent, .createTicket, .reject],
-        [.markAsFixed, .moveBackToTriage],
+        [.markAsFixed, .moveBackToTriage, .discardFix],
     ]
 
     func title(agentName: String) -> LocalizedStringResource {
@@ -15,6 +15,7 @@ extension FindingAction {
         case .reject: "Reject…"
         case .markAsFixed: "Mark as Fixed"
         case .moveBackToTriage: "Move Back to Triage"
+        case .discardFix: "Discard Fix…"
         }
     }
 
@@ -26,10 +27,11 @@ extension FindingAction {
         case .reject: "xmark.circle"
         case .markAsFixed: "checkmark.circle"
         case .moveBackToTriage: "tray"
+        case .discardFix: "arrow.uturn.backward"
         }
     }
 
     var role: ButtonRole? {
-        self == .reject ? .destructive : nil
+        self == .reject || self == .discardFix ? .destructive : nil
     }
 }

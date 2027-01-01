@@ -2,14 +2,22 @@ import OditCore
 import SwiftUI
 
 struct FindingActions: View {
+    @Environment(AppModel.self) private var model
     let finding: Finding
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.related) {
-            if finding.status == .toTriage {
+            switch finding.status {
+            case .toTriage:
                 FindingTriageActions(finding: finding)
                     .labelStyle(.titleOnly)
-            } else {
+            case .fixingLocally:
+                if let run = model.currentFix {
+                    FixProgressView(run: run)
+                }
+            case .fixReady:
+                FixReadyView(finding: finding)
+            default:
                 Label {
                     Text(finding.status.title)
                 } icon: {

@@ -6,6 +6,7 @@ extension FindingStatus {
         switch self {
         case .toTriage: "To triage"
         case .fixingLocally: "Being fixed on this Mac"
+        case .fixReady: "Fix to review"
         case .handedToRemoteAgent: "Handed to a Remote Agent"
         case .ticketCreated: "Ticket created"
         case .fixed: "Fixed"

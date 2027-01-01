@@ -3,6 +3,7 @@ import SwiftUI
 
 struct AuditLog: View {
     let entries: [AuditProgress.Entry]
+    var height = Layout.auditLogHeight
 
     var body: some View {
         ScrollView {
@@ -15,6 +16,6 @@ struct AuditLog: View {
         }
         .defaultScrollAnchor(.bottom)
         .defaultScrollAnchor(.top, for: .alignment)
-        .frame(height: Layout.auditLogHeight)
+        .frame(height: height)
     }
 }

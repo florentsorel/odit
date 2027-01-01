@@ -8,7 +8,7 @@ public enum FindingFilter: String, CaseIterable, Identifiable, Sendable {
     public func contains(_ status: FindingStatus) -> Bool {
         switch status {
         case .toTriage: self == .toTriage
-        case .fixingLocally, .handedToRemoteAgent, .ticketCreated: self == .inProgress
+        case .fixingLocally, .fixReady, .handedToRemoteAgent, .ticketCreated: self == .inProgress
         case .fixed, .rejected: self == .closed
         }
     }

@@ -14,8 +14,9 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
     public let fix: String
     public let commit: String?
     public let locations: [SourceLocation]
-    public private(set) var status: FindingStatus
+    public internal(set) var status: FindingStatus
     public private(set) var rejectionReason: String
+    public internal(set) var localFix: LocalFix?
     private var tunings: [Agent.ID: AgentTuning] = [:]
 
     public init(
@@ -93,5 +94,8 @@ public struct Finding: Identifiable, Codable, Equatable, Sendable {
         }
         status = action.resultingStatus
         rejectionReason = action == .reject ? trimmedReason : ""
+        if action == .discardFix {
+            localFix = nil
+        }
     }
 }

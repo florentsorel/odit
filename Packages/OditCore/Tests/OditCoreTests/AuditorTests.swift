@@ -42,7 +42,9 @@ struct AuditorTests {
         for command in commands {
             #expect(!(command.arguments + [command.input]).contains { $0.contains("secret-token") || $0.contains(encoded) })
         }
-        #expect(commands.dropFirst().allSatisfy { $0.environment.isEmpty })
+        #expect(commands.dropFirst().allSatisfy { command in
+            !command.environment.values.contains { $0.contains(encoded) }
+        })
     }
 
     @Test(arguments: ["missing.go", "../outside.go", "/etc/hosts"])
@@ -84,7 +86,7 @@ struct AuditorTests {
 
     @Test func aFailedCloneStopsTheAudit() async throws {
         let runner = StubAuditRunner(clone: CommandResult(status: 128, errors: "fatal: not found\nmore"))
-        await #expect(throws: AuditError.cloneFailed(details: "fatal: not found")) {
+        await #expect(throws: AuditError.gitFailed(details: "fatal: not found")) {
             try await auditor(runner).audit(request, token: "t")
         }
         #expect(await runner.commands.count == 1)

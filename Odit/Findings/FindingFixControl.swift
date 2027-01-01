@@ -19,6 +19,11 @@ struct FindingFixControl: View {
                 fixButton
             }
         }
+        if !model.canAgentFix {
+            Text("\(model.selectedAgentID) cannot write a fix yet. Choose another agent in Settings.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
+        }
     }
 
     private var fixButton: some View {

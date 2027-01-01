@@ -10,6 +10,7 @@ struct MainWindow: View {
             Sidebar(selection: $model.sidebarSelection)
         } detail: {
             DetailColumn()
+                .findingInspector()
         }
         .sheet(item: $model.findingPendingRejection, content: RejectSheet.init)
     }

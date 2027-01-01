@@ -11,10 +11,9 @@ struct FindingFixControl: View {
                 fixButton
                 tuningMenu
             }
-            VStack(spacing: Spacing.related) {
-                HStack {
+            VStack(alignment: .leading, spacing: Spacing.related) {
+                HStack(spacing: Spacing.related) {
                     Text("Model for the Fix")
-                    Spacer()
                     tuningMenu
                 }
                 fixButton

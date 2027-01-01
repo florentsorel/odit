@@ -1151,6 +1151,16 @@
         }
       }
     },
+    "Other Actions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres actions"
+          }
+        }
+      }
+    },
     "Other…": {
       "localizations": {
         "fr": {

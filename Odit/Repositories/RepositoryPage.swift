@@ -7,22 +7,33 @@ struct RepositoryPage: View {
     @State private var tab = RepositoryTab.findings
 
     var body: some View {
-        VStack(spacing: 0) {
-            RepositoryBar(repository: repository, tab: $tab)
-            Divider()
-            switch tab {
-            case .findings: RepositoryFindings(repositoryID: repository.id)
-            case .audits: RepositoryAudits(repository: repository)
+        content
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    RepositoryTabPicker(tab: $tab, findingCount: findings(search: "").count)
+                }
+                ToolbarItem {
+                    RepositoryQueueControl(target: .repository(repository.id))
+                }
             }
+            .onChange(of: tab, clearSelection)
+            .navigationTitle(Text(verbatim: repository.name))
+            .navigationSubtitle(Text(verbatim: subtitle))
+    }
+
+    @ViewBuilder private var content: some View {
+        switch tab {
+        case .findings: SearchableFindings(showsRepository: false, findings: findings(search:))
+        case .audits: RepositoryAudits(repository: repository)
         }
-        .onChange(of: tab, clearSelection)
-        .findingInspector()
-        .navigationTitle(Text(verbatim: repository.name))
-        .navigationSubtitle(Text(verbatim: subtitle))
     }
 
     private var subtitle: String {
         repository.subtitle(queuePosition: model.workspace.queuePosition(of: repository.id))
+    }
+
+    private func findings(search: String) -> [Finding] {
+        model.workspace.findings(in: repository.id, search: search)
     }
 
     private func clearSelection() {

@@ -22,6 +22,7 @@ struct CurrentActivityLabel: View {
         switch progress.entries.last?.content {
         case .said(let text): Text(MarkdownBlock.blocks(in: text).first?.text ?? AttributedString(text))
         case .read(let paths): Text("Reading \(paths.last ?? "")")
+        case .edited(let paths): Text("Editing \(paths.last ?? "")")
         case .searched(let patterns): Text("Searching \(patterns.last ?? "")")
         case .downloaded, nil: Text("Starting the agent…")
         }

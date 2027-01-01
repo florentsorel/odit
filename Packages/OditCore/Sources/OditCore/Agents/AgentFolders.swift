@@ -1,7 +1,7 @@
 import Foundation
 
-struct AuditFolders: Sendable {
+struct AgentFolders: Sendable {
     let home: URL
-    let clone: URL
+    let code: URL
     let temporary: URL
 }

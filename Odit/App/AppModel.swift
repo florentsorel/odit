@@ -38,6 +38,7 @@ final class AppModel {
     var settingsTab = SettingsTab.general
     var findingPendingRejection: Finding?
     var findingPendingDeletion: Finding?
+    var findingPendingDiscard: Finding?
     var selectedFindingID: Finding.ID?
     var sidebarSelection: SidebarItem? {
         didSet {
@@ -52,12 +53,15 @@ final class AppModel {
     var isLoadingRepositories = false
     var currentAudit: AuditRun?
     var finishedAudit: FinishedAudit?
+    var currentFix: FixRun?
     var repositoryTab = RepositoryTab.findings
-    var auditError: AuditError?
+    var runError: AuditError?
 
     @ObservationIgnored let gitHub: GitHubSession
     @ObservationIgnored var gitHubTask: Task<Void, Never>?
     @ObservationIgnored var auditTask: Task<Void, Never>?
+    @ObservationIgnored var fixTask: Task<Void, Never>?
+    @ObservationIgnored let fixFolders: FixFolders
     @ObservationIgnored private let historyStore: (any AuditHistoryStore)?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "local.odit.Odit", category: "findings")
@@ -69,6 +73,7 @@ final class AppModel {
         gitHub: GitHubSession,
         gitHubSignIn: GitHubSignIn = .signedOut,
         historyStore: (any AuditHistoryStore)? = nil,
+        fixFolders: FixFolders,
         defaults: UserDefaults = .standard
     ) {
         self.agents = agents
@@ -81,6 +86,7 @@ final class AppModel {
         self.gitHub = gitHub
         self.gitHubSignIn = gitHubSignIn
         self.historyStore = historyStore
+        self.fixFolders = fixFolders
         self.defaults = defaults
         let savedSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
         self.sidebarSelection = workspace.reachable(savedSelection ?? .findings(.toTriage))
@@ -153,10 +159,11 @@ final class AppModel {
 
     func perform(_ action: FindingAction, on target: FindingTarget) {
         guard let id = findingID(for: target) else { return }
-        if action == .reject {
-            findingPendingRejection = workspace.finding(id: id)
-        } else {
-            apply(action, reason: "", toFinding: id)
+        switch action {
+        case .reject: findingPendingRejection = workspace.finding(id: id)
+        case .discardFix: findingPendingDiscard = workspace.finding(id: id)
+        case .fixLocally: startFix(of: id)
+        default: apply(action, toFinding: id)
         }
     }
 
@@ -172,6 +179,9 @@ final class AppModel {
         if selectedFindingID == id {
             selectedFindingID = nil
         }
+        if let finding = workspace.finding(id: id) {
+            deleteFix(of: finding)
+        }
         workspace.deleteFinding(id: id)
     }
 
@@ -180,11 +190,11 @@ final class AppModel {
             try historyStore?.save(workspace.history)
         } catch {
             logger.error("The findings were not saved: \(String(describing: error))")
-            auditError = .notSaved
+            runError = .notSaved
         }
     }
 
-    private func apply(_ action: FindingAction, reason: String, toFinding id: Finding.ID) {
+    func apply(_ action: FindingAction, reason: String = "", toFinding id: Finding.ID) {
         do {
             try workspace.apply(action, reason: reason, toFinding: id)
         } catch {

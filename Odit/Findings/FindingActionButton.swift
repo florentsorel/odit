@@ -22,6 +22,7 @@ struct FindingActionButton: View {
             return false
         }
         return action.isSupported && finding.status.availableActions.contains(action)
+            && (action != .fixLocally || model.canStartFix)
     }
 
     private func perform() {

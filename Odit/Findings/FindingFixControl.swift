@@ -12,12 +12,14 @@ struct FindingFixControl: View {
                 tuningMenu
             }
             VStack(alignment: .leading, spacing: Spacing.related) {
-                HStack(spacing: Spacing.related) {
-                    Text("Model for the Fix")
-                    tuningMenu
-                }
                 fixButton
+                tuningMenu
             }
+        }
+        if !model.canAgentFix {
+            Text("\(model.selectedAgentID) cannot write a fix yet. Choose another agent in Settings.")
+                .font(.callout)
+                .foregroundStyle(.secondary)
         }
     }
 

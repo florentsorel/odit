@@ -1,0 +1,85 @@
+import Foundation
+
+/// Keeps one copy of each repository, and gives each fix its own branch and its own folder.
+struct FixWorkshop: Sendable {
+    let git: GitCommandLine
+    let folders: FixFolders
+    var remote: @Sendable (Repository.ID) -> String = GitHubRemote.url
+
+    func prepare(_ finding: Finding, token: String) async throws -> String {
+        try await updateRepository(finding.repositoryID, token: token)
+        let commit = try await inRepository(of: finding, ["rev-parse", "refs/remotes/origin/HEAD"]).firstLine
+        await discard(finding)
+        let worktree = folders.worktree(of: finding)
+        try createFolder(worktree.deletingLastPathComponent())
+        try await inRepository(
+            of: finding,
+            ["worktree", "add", "--quiet", "--no-track", "-b", finding.fixBranch, path(worktree), commit]
+        )
+        return commit
+    }
+
+    func changes(of finding: Finding, since commit: String) async throws -> [FileDiff] {
+        try await inWorktree(of: finding, ["add", "--all"])
+        let diff = try await inWorktree(
+            of: finding,
+            ["diff", "--cached", "--no-color", "--no-ext-diff", "--no-textconv", "--find-renames", commit]
+        )
+        return FileDiff.read(diff)
+    }
+
+    func discard(_ finding: Finding) async {
+        let worktree = folders.worktree(of: finding)
+        _ = try? await inRepository(of: finding, ["worktree", "remove", "--force", path(worktree)])
+        try? FileManager.default.removeItem(at: worktree)
+        _ = try? await inRepository(of: finding, ["worktree", "prune"])
+        _ = try? await inRepository(of: finding, ["branch", "--quiet", "-D", finding.fixBranch])
+    }
+
+    private func updateRepository(_ id: Repository.ID, token: String) async throws {
+        let repository = folders.repository(id)
+        if FileManager.default.fileExists(atPath: path(repository)) {
+            try await git.output(["-C", path(repository), "fetch", "--quiet", "--prune", "origin"], token: token)
+            try await git.output(["-C", path(repository), "remote", "set-head", "origin", "--auto"], token: token)
+        } else {
+            try await clone(id, into: repository, token: token)
+        }
+    }
+
+    /// The copy gets its name once it is complete, so that an interrupted download is never taken for a repository.
+    private func clone(_ id: Repository.ID, into repository: URL, token: String) async throws {
+        let partial = repository.appendingPathExtension("partial")
+        try? FileManager.default.removeItem(at: partial)
+        try createFolder(repository.deletingLastPathComponent())
+        try await git.output(["clone", "--quiet", "--no-checkout", remote(id), path(partial)], token: token)
+        try FileManager.default.moveItem(at: partial, to: repository)
+    }
+
+    private func createFolder(_ folder: URL) throws {
+        try FileManager.default.createDirectory(
+            at: folder,
+            withIntermediateDirectories: true,
+            attributes: [.posixPermissions: 0o700]
+        )
+    }
+
+    @discardableResult
+    private func inRepository(of finding: Finding, _ arguments: [String]) async throws -> String {
+        try await git.output(["-C", path(folders.repository(finding.repositoryID))] + arguments)
+    }
+
+    /// The agent can write in the worktree, so the link to the repository that git keeps there is not trusted: another
+    /// one could bring settings that start a program.
+    @discardableResult
+    private func inWorktree(of finding: Finding, _ arguments: [String]) async throws -> String {
+        let gitFolder = folders.repository(finding.repositoryID).appending(path: ".git/worktrees/\(finding.id)")
+        let worktree = path(folders.worktree(of: finding))
+        return try await git.output(
+            ["-C", worktree, "--git-dir", path(gitFolder), "--work-tree", worktree] + arguments
+        )
+    }
+
+    private func path(_ url: URL) -> String {
+        url.path(percentEncoded: false)
+    }
+}

@@ -5,5 +5,6 @@ public enum AuditEvent: Equatable, Sendable {
     case continued(String)
     case read(path: String)
     case searched(pattern: String)
+    case edited(path: String)
     case startedReport
 }

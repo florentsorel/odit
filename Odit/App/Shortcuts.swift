@@ -17,6 +17,7 @@ enum Shortcuts {
         case .reject: KeyboardShortcut(.delete, modifiers: .command)
         case .markAsFixed: KeyboardShortcut("d", modifiers: [.command, .shift])
         case .moveBackToTriage: KeyboardShortcut("u", modifiers: [.command, .shift])
+        case .discardFix: KeyboardShortcut("k", modifiers: [.command, .shift])
         }
     }
 }

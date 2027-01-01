@@ -10,9 +10,14 @@ public struct AgentProfile: Sendable {
     let efforts: [AgentEffort]
     let effortArguments: @Sendable (AgentEffort) -> [String]
     var audit: AuditAdapter?
+    var fix: FixAdapter?
 
     public var canAudit: Bool {
         audit != nil
+    }
+
+    public var canFix: Bool {
+        fix != nil
     }
 
     public func arguments(for tuning: AgentTuning) -> [String] {

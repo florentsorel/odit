@@ -13,6 +13,7 @@ extension AppModel {
             ),
             gitHub: GitHubSession(store: KeychainGitHubAccountStore(service: "local.odit.Odit.preview")),
             gitHubSignIn: gitHubSignIn,
+            fixFolders: FixFolders(root: FileManager.default.temporaryDirectory.appending(path: "Odit Preview")),
             defaults: UserDefaults(suiteName: "local.odit.Odit.preview") ?? .standard
         )
     }

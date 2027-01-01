@@ -23,6 +23,7 @@ struct FindingRow: View {
             SeverityLabel(severity: finding.severity)
         }
         .padding(.vertical, Layout.rowVerticalPadding)
+        .fullWidthSeparator()
         .accessibilityElement(children: .combine)
     }
 }

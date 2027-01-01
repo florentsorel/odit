@@ -53,6 +53,7 @@ Status: GitHub is real, the rest is a mockup. The sign-in, the organizations and
 - No force unwrap, `try!` or `as!` outside tests.
 - One main type per file. Prefer small value types to class hierarchies.
 - Tests use Swift Testing. A rotation or ordering rule gets a test before it gets a screen.
+- Tests never reach the outside: no network, no Keychain, no `gh`, no real waiting. What touches the outside sits behind a protocol or a closure (`HTTPTransport`, `GitHubAccountStore`, `GitHubCommandLine`, `now`, `sleep`) and tests pass a stub.
 - Log with `os.Logger`. No `print`.
 
 ## Language

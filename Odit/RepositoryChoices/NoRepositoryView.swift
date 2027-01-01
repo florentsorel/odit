@@ -1,8 +1,10 @@
+import OditCore
 import SwiftUI
 
 struct NoRepositoryView: View {
     @Environment(AppModel.self) private var model
     let searchText: String
+    let visibility: VisibilityFilter
 
     var body: some View {
         if !searchText.isEmpty {
@@ -10,7 +12,13 @@ struct NoRepositoryView: View {
         } else if model.isLoadingRepositories {
             ProgressView("Loading your repositories…")
         } else {
-            ContentUnavailableView("No Repositories", systemImage: "folder")
+            ContentUnavailableView {
+                Label {
+                    Text(visibility.emptyTitle)
+                } icon: {
+                    Image(systemName: "folder")
+                }
+            }
         }
     }
 }

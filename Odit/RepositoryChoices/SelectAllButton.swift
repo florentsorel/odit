@@ -9,6 +9,7 @@ struct SelectAllButton: View {
         Button(action: toggleAll) {
             Text(areAllIncluded ? "Deselect All" : "Select All")
         }
+        .fixedSize()
         .disabled(repositories.isEmpty)
     }
 

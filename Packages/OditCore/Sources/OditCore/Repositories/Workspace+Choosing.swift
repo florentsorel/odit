@@ -10,9 +10,13 @@ extension Workspace {
         repositories.count { $0.organizationID == organizationID }
     }
 
-    public func repositories(in organizationID: Organization.ID, search: String = "") -> [Repository] {
+    public func repositories(
+        in organizationID: Organization.ID,
+        visibility: VisibilityFilter = .all,
+        search: String = ""
+    ) -> [Repository] {
         repositories
-            .filter { $0.organizationID == organizationID && $0.matches(search: search) }
+            .filter { $0.organizationID == organizationID && visibility.contains($0) && $0.matches(search: search) }
             .sorted(by: Repository.recentPushOrder)
     }
 

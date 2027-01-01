@@ -141,6 +141,16 @@
         }
       }
     },
+    "All": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous"
+          }
+        }
+      }
+    },
     "All Repositories": {
       "localizations": {
         "fr": {
@@ -971,6 +981,26 @@
         }
       }
     },
+    "No Private Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun repo privé"
+          }
+        }
+      }
+    },
+    "No Public Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun repo public"
+          }
+        }
+      }
+    },
     "No Repositories": {
       "localizations": {
         "fr": {
@@ -1257,6 +1287,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Preuve"
+          }
+        }
+      }
+    },
+    "Public": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public"
           }
         }
       }
@@ -1857,6 +1897,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec le compte de la GitHub CLI"
+          }
+        }
+      }
+    },
+    "Visibility": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visibilité"
           }
         }
       }

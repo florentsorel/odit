@@ -29,6 +29,23 @@ struct WorkspaceChoosingTests {
         #expect(workspace.repositories(in: "acme", search: "OLD").map(\.name) == ["also-old", "old"])
     }
 
+    @Test(arguments: [
+        (VisibilityFilter.all, ["internal", "internal-docs", "website"]),
+        (.public, ["internal-docs", "website"]),
+        (.private, ["internal"]),
+    ])
+    func repositoriesAreFilteredByVisibility(visibility: VisibilityFilter, expected: [String]) {
+        var workspace = Fixtures.workspace()
+        workspace.update(from: GitHubCatalog(organizationIDs: [], repositories: [
+            GitHubCatalog.Entry(organizationID: "acme", name: "internal", isPrivate: true),
+            GitHubCatalog.Entry(organizationID: "acme", name: "internal-docs", isPrivate: false),
+            GitHubCatalog.Entry(organizationID: "acme", name: "website", isPrivate: false),
+        ]))
+        #expect(workspace.repositories(in: "acme", visibility: visibility).map(\.name) == expected)
+        #expect(workspace.repositories(in: "acme", visibility: visibility, search: "internal").map(\.name)
+            == expected.filter { $0.hasPrefix("internal") })
+    }
+
     @Test func choosingInBulkOnlyTouchesTheGivenRepositories() {
         var workspace = Fixtures.workspace()
         workspace.setIncluded(true, for: ["acme/tracker"])

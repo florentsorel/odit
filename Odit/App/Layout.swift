@@ -3,7 +3,7 @@ enum Layout {
     static let mainWindowMinHeight = 560.0
     static let mainWindowDefaultWidth = 1280.0
     static let mainWindowDefaultHeight = 740.0
-    static let onboardingWidth = 700.0
+    static let onboardingWidth = 800.0
     static let onboardingHeight = 620.0
     static let welcomeTextWidth = 460.0
     static let welcomeIconSize = 96.0
@@ -17,7 +17,7 @@ enum Layout {
     static let inspectorMaxWidth = 480.0
     static let settingsWidth = 520.0
     static let organizationColumnIdealWidth = 250.0
-    static let organizationColumnWidths = 220.0...340.0
+    static let organizationColumnWidths = 220.0...300.0
     static let resizerGrabWidth = 9.0
     static let choiceColumnHeaderHeight = 40.0
     static let choiceRowMinHeight = 28.0

@@ -6,7 +6,7 @@ struct InheritedChoiceLabel: View {
 
     var body: some View {
         if isInSettings {
-            Text("Chosen by the Agent")
+            Text("Agent Default")
         } else if let value {
             Text("Same as Settings (\(value))")
         } else {

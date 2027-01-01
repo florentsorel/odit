@@ -25,6 +25,7 @@ struct RepositoryPage: View {
         switch model.repositoryTab {
         case .findings:
             VStack(spacing: 0) {
+                UnsupportedAgentNotice()
                 RepositoryAuditProgress(repositoryID: repository.id)
                 SearchableFindings(showsRepository: false, findings: findings(search:))
             }

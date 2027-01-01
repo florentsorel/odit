@@ -5,29 +5,30 @@ struct RepositoryAuditMenu: View {
     let target: RepositoryTarget
 
     var body: some View {
-        Menu {
-            AuditNowButton(target: target)
-            QueueButton(target: target)
-            Divider()
-            AuditWithModelMenu(target: target)
-        } label: {
-            Text(isAuditing ? "Stop Audit" : "Audit Now")
-        } primaryAction: {
-            performMainAction()
+        ControlGroup {
+            if model.isAuditing(target) {
+                StopAuditButton()
+            } else {
+                AuditNowButton(target: target)
+            }
+            separator
+            Menu("More Audit Options", systemImage: "chevron.down") {
+                AuditNowButton(target: target)
+                QueueButton(target: target)
+                Divider()
+                AuditWithModelMenu(target: target)
+            }
+            .labelStyle(.iconOnly)
+            .menuIndicator(.hidden)
         }
-        .menuIndicator(.visible)
         .fixedSize()
     }
 
-    private var isAuditing: Bool {
-        model.isAuditing(target)
-    }
-
-    private func performMainAction() {
-        if isAuditing {
-            model.stopAudit()
-        } else {
-            model.auditNow(target)
-        }
+    /// A `Divider` is drawn flat in a control group of the toolbar.
+    private var separator: some View {
+        Rectangle()
+            .fill(.separator)
+            .frame(width: 1, height: Layout.toolbarSeparatorHeight)
+            .accessibilityHidden(true)
     }
 }

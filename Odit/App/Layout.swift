@@ -19,6 +19,7 @@ enum Layout {
     static let settingsWidth = 520.0
     static let organizationColumnIdealWidth = 250.0
     static let organizationColumnWidths = 220.0...300.0
+    static let toolbarSeparatorHeight = 20.0
     static let resizerGrabWidth = 9.0
     static let choiceColumnHeaderHeight = 40.0
     static let choiceRowMinHeight = 28.0

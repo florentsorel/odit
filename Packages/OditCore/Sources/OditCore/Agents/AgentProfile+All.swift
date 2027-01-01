@@ -41,7 +41,8 @@ extension AgentProfile {
         command: "agy",
         models: .listed(arguments: ["models"], read: AgentModel.readAntigravityList),
         efforts: [.low, .medium, .high],
-        effortArguments: { ["--effort", $0.rawValue] }
+        effortArguments: { ["--effort", $0.rawValue] },
+        audit: .antigravity
     )
 
     private static let cursor = AgentProfile(

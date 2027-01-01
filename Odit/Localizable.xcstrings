@@ -1,12 +1,32 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%@ cannot audit yet. No audit can start until you choose Claude Code.": {
+    "%@ cannot audit yet.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "%@ ne peut pas encore auditer. Aucun audit ne peut démarrer tant que vous ne choisissez pas Claude Code."
+            "value": "%@ ne peut pas encore auditer."
+          }
+        }
+      }
+    },
+    "%@ cannot audit yet. Choose another agent in Settings to audit this repository.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne peut pas encore auditer. Choisissez un autre agent dans les réglages pour auditer ce repo."
+          }
+        }
+      }
+    },
+    "%@ cannot audit yet. No audit can start until you choose another agent.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne peut pas encore auditer. Aucun audit ne peut démarrer tant que vous ne choisissez pas un autre agent."
           }
         }
       }
@@ -1351,26 +1371,6 @@
         }
       }
     },
-    "Odit can audit with Claude Code only for now.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odit ne peut auditer qu’avec Claude Code pour le moment."
-          }
-        }
-      }
-    },
-    "Odit can audit with Claude Code only for now. Choose it in Settings to audit this repository.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odit ne peut auditer qu’avec Claude Code pour le moment. Choisissez-le dans les réglages pour auditer ce repo."
-          }
-        }
-      }
-    },
     "Odit can pick this repository when the queue is empty.": {
       "localizations": {
         "fr": {
@@ -2257,6 +2257,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La demande a été refusée sur GitHub."
+          }
+        }
+      }
+    },
+    "This agent cannot audit yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet agent ne peut pas encore auditer."
           }
         }
       }

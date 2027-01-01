@@ -1,6 +1,7 @@
 extension AuditRequest {
-    func instructions(commit: String) -> String {
-        [Self.task, context(commit: commit), Self.method, Self.report, language(of: self), Self.limits]
+    func instructions(commit: String, tools: ToolInstructions? = nil) -> String {
+        [Self.task, context(commit: commit), tools?.section, Self.method, Self.report, language(of: self), Self.limits]
+            .compactMap(\.self)
             .joined(separator: "\n\n")
     }
 

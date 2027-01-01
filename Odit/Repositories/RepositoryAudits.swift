@@ -25,7 +25,7 @@ struct RepositoryAudits: View {
         if model.canAgentAudit {
             "Used each time \(model.selectedAgentID) audits this repository. Each finding can have another model for its fix."
         } else {
-            "Odit can audit with Claude Code only for now. Choose it in Settings to audit this repository."
+            "\(model.selectedAgentID) cannot audit yet. Choose another agent in Settings to audit this repository."
         }
     }
 

@@ -38,6 +38,8 @@ public struct AuditProgress: Equatable, Sendable {
             append(.downloaded(commit: commit))
         case .said(let text):
             append(.said(text))
+        case .continued(let text):
+            appendText(text)
         case .read(let path):
             readPaths.insert(path)
             appendRead(path)
@@ -45,6 +47,15 @@ public struct AuditProgress: Equatable, Sendable {
             appendSearch(pattern)
         case .startedReport:
             step = .report
+        }
+    }
+
+    private mutating func appendText(_ text: String) {
+        guard step != .report else { return }
+        if case .said(let start) = entries.last?.content {
+            replaceLast(with: .said(start + text))
+        } else if !text.allSatisfy(\.isWhitespace) {
+            append(.said(text))
         }
     }
 

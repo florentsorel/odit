@@ -7,7 +7,7 @@ extension AuditError {
         case .gitHub(let error): error.message
         case .cloneFailed: "The repository could not be downloaded from GitHub."
         case .agentNotFound: "The agent was not found on this Mac."
-        case .agentNotSupported: "Odit can audit with Claude Code only for now."
+        case .agentNotSupported: "This agent cannot audit yet."
         case .agentFailed: "The agent stopped before the end of the audit."
         case .unreadableReport: "The agent finished without a report Odit can read."
         case .notSaved: "The findings could not be saved on this Mac."

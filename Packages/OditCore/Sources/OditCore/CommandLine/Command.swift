@@ -20,4 +20,14 @@ public struct Command: Equatable, Sendable {
         self.folder = folder
         self.input = input
     }
+
+    func adding(_ variables: [String: String]) -> Command {
+        Command(
+            path: path,
+            arguments: arguments,
+            environment: environment.merging(variables) { $1 },
+            folder: folder,
+            input: input
+        )
+    }
 }

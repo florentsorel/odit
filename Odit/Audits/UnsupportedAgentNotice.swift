@@ -6,7 +6,7 @@ struct UnsupportedAgentNotice: View {
     var body: some View {
         if !model.canAgentAudit {
             HStack(spacing: Spacing.related) {
-                Label("Odit can audit with Claude Code only for now.", systemImage: "info.circle")
+                Label("\(model.selectedAgentID) cannot audit yet.", systemImage: "info.circle")
                 Spacer()
                 OpenSettingsButton(title: "Change Agent…", tab: .agent)
             }

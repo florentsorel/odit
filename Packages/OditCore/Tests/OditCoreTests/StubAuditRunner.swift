@@ -21,6 +21,7 @@ actor StubAuditRunner: CommandRunner {
             return clone
         }
         if command.arguments.contains("rev-parse") { return CommandResult(output: "abc123\n") }
+        if command.arguments.contains("ls-files") { return CommandResult(output: files.joined(separator: "\n")) }
         for line in agent.output.split(separator: "\n") {
             await onLine?(String(line))
         }

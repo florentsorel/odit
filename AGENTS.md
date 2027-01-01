@@ -2,7 +2,7 @@
 
 Odit is a native macOS app that audits GitHub repositories and production, read-only, with Claude Code. It lists findings (performance, cost, reliability, recurring errors, security), and the person decides what happens to each one: fix it on this Mac, hand it to a remote agent, create a ticket, or reject it.
 
-Status: an audit of the code of one repository is real, from the clone to the saved findings, when the person starts it and with Claude Code only. Nothing starts by itself yet: the pace, the daily limit and the pause are saved but have no effect. Production is not read. A finding can be rejected, marked as fixed or moved back to triage; a fix, a ticket and a remote agent are shown but disabled (`FindingAction.isSupported`). `SampleData.swift` is for the previews only. Never show a made-up value as if it were real. Every choice, the findings and the past audits are saved.
+Status: an audit of the code of one repository is real, from the clone to the saved findings, when the person starts it and with Claude Code or Antigravity. Nothing starts by itself yet: the pace, the daily limit and the pause are saved but have no effect. Production is not read. A finding can be rejected, marked as fixed or moved back to triage; a fix, a ticket and a remote agent are shown but disabled (`FindingAction.isSupported`). `SampleData.swift` is for the previews only. Never show a made-up value as if it were real. Every choice, the findings and the past audits are saved.
 
 ## What exists
 
@@ -23,14 +23,15 @@ Status: an audit of the code of one repository is real, from the clone to the sa
 - **Following an audit**: the agent sends its events while it works (`AuditAdapter.events`), and `AuditProgress` turns them into three steps and a log. A step is shown only if an event proves it: no made-up percentage or phase. The card is on the Findings tab, where the audit is started; the Audits tab is for the options and the past audits. The log is not saved.
 - **Findings on disk**: `history.json` in Application Support, readable by the person only. It describes open security problems: never log its content or send it anywhere.
 - **Nothing is audited by default**: a repository is audited only once the person has chosen it, including one that appears on GitHub later.
-- **Agents**: the person picks one of the coding agents found on the Mac (Claude Code, Codex, Gemini CLI, and so on). The agent audits and writes fixes; pushes and pull requests go through `gh`. Each agent gets its own adapter, and an agent can audit only if its command line can be limited to reading the clone, which has to be tested and not only read in its documentation: no command, no write, no file outside, and nothing started by a file of the audited repository. Antigravity 1.6.7 was tested and does not pass: it runs the hooks of the repository even when every command is denied, and it can read outside of the folder.
+- **Agents**: the person picks one of the coding agents found on the Mac (Claude Code, Codex, Gemini CLI, and so on). The agent audits and writes fixes; pushes and pull requests go through `gh`. Each agent gets its own adapter, and an agent can audit only if its command line can be limited to reading the clone, which has to be tested and not only read in its documentation: no command, no write, no file outside, and nothing started by a file of the audited repository. When its own options are not enough, the macOS sandbox does it (`Sandbox`, used by the adapter): no personal file readable but the clone and the state of the agent, nothing writable but that state and a temporary folder, and no other program. Antigravity needs it: on its own, it runs the hooks of the repository even when every command is denied. What the sandbox leaves open: the network, the sign-in of the agent, and for Antigravity the `security` command that reads it.
 - **Distribution**: there is no paid Apple Developer account and there will not be one. Releases are signed ad hoc and never notarized: do not add Developer ID signing or notarization. The release notes tell people how to allow the first launch.
 
 ## What comes next
 
 - Automatic audits, at the chosen pace and within the daily limit, with a time limit for each one.
 - The fix of a finding in a worktree, then tickets and remote agents.
-- The other agents, each with its own `AuditAdapter`, and the reading of production.
+- The other agents, each with its own `AuditAdapter`: Codex from its documentation, and Cursor once its command line has a documentation of its own again. Gemini CLI no longer accepts personal accounts, and Google sends them to Antigravity.
+- The reading of production.
 
 ## Build
 

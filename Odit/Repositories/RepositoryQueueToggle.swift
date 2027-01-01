@@ -6,15 +6,15 @@ struct RepositoryQueueToggle: View {
 
     var body: some View {
         Toggle(isOn: isQueued) {
-            if model.isQueued(target) {
-                Label("Queued", systemImage: "checkmark")
+            if let position = model.queuePosition(of: target) {
+                Text("No. \(position) in Queue")
             } else {
-                Label("Audit Next", systemImage: "arrow.up.to.line")
+                Text("Add to Queue")
             }
         }
         .toggleStyle(.button)
         .fixedSize()
-        .help(model.isQueued(target) ? "Queued for the next audit" : "Put this repository first for the next audit")
+        .help(isQueued.wrappedValue ? "Click to remove it from the queue." : "Odit audits the queue first, in the order you fill it.")
     }
 
     private var isQueued: Binding<Bool> {

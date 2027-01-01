@@ -11,7 +11,7 @@ struct AgentTuningMenu: View {
         Menu {
             AgentTuningFields(tuning: $tuning, settings: settings, isNamingModel: $isNamingModel)
         } label: {
-            Text(verbatim: summary)
+            Text("Model: \(summary)")
         }
         .fixedSize()
         .help("Model and effort for this repository")

@@ -2,7 +2,7 @@ public struct Workspace: Equatable, Sendable {
     public var organizations: [Organization]
     public var repositories: [Repository]
     public private(set) var findings: [Finding]
-    private(set) var queuedRepositoryIDs: Set<Repository.ID> = []
+    var queuedRepositoryIDs: [Repository.ID] = []
 
     public init(organizations: [Organization], repositories: [Repository], findings: [Finding]) {
         self.organizations = organizations
@@ -84,19 +84,6 @@ public struct Workspace: Equatable, Sendable {
     public mutating func setIncluded(_ isIncluded: Bool, for ids: Set<Repository.ID>) {
         for index in repositories.indices where ids.contains(repositories[index].id) {
             repositories[index].isIncluded = isIncluded
-        }
-    }
-
-    /// The queue is not cleaned when the choices change, so a queued repository counts only while it is audited.
-    public func isQueued(_ repositoryID: Repository.ID) -> Bool {
-        queuedRepositoryIDs.contains(repositoryID) && auditedRepositories.contains { $0.id == repositoryID }
-    }
-
-    public mutating func toggleQueue(for repositoryID: Repository.ID) {
-        if isQueued(repositoryID) {
-            queuedRepositoryIDs.remove(repositoryID)
-        } else if auditedRepositories.contains(where: { $0.id == repositoryID }) {
-            queuedRepositoryIDs.insert(repositoryID)
         }
     }
 }

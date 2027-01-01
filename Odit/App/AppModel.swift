@@ -108,7 +108,11 @@ final class AppModel {
     }
 
     func isQueued(_ target: RepositoryTarget) -> Bool {
-        repository(for: target).map { workspace.isQueued($0.id) } ?? false
+        queuePosition(of: target) != nil
+    }
+
+    func queuePosition(of target: RepositoryTarget) -> Int? {
+        repository(for: target).flatMap { workspace.queuePosition(of: $0.id) }
     }
 
     func toggleQueue(for target: RepositoryTarget) {

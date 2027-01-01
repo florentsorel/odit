@@ -6,6 +6,7 @@ struct SidebarItemTests {
         SidebarItem.findings(.toTriage),
         .findings(.inProgress),
         .findings(.closed),
+        .queue,
         .repository("acme/payments"),
         .repository("acme/name:with:colons"),
     ])

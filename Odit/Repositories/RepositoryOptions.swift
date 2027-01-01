@@ -7,28 +7,32 @@ struct RepositoryOptions: View {
 
     var body: some View {
         ViewThatFits(in: .horizontal) {
-            bar(queueLabelStyle: .titleOnly)
-            bar(queueLabelStyle: .iconOnly)
+            HStack(spacing: Spacing.related) {
+                choices
+                Spacer()
+                RepositoryQueueToggle(target: target)
+            }
+            VStack(alignment: .leading, spacing: Spacing.related) {
+                HStack(spacing: Spacing.related) {
+                    choices
+                }
+                RepositoryQueueToggle(target: target)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, Spacing.group)
         .padding(.vertical, Spacing.related)
     }
 
-    private func bar(queueLabelStyle: some LabelStyle) -> some View {
+    @ViewBuilder private var choices: some View {
         @Bindable var model = model
-        return HStack(spacing: Spacing.related) {
-            AuditModePicker(mode: $model[modeOf: target])
-                .pickerStyle(.menu)
-                .labelsHidden()
-                .fixedSize()
-                .help(Text(repository.mode.explanation))
-            AgentTuningMenu(tuning: $model[tuningOf: target], settings: model.tuning)
-            RepositoryPriorityToggle(isPriority: $model[isPriority: target])
-                .disabled(repository.mode == .manual)
-            Spacer()
-            RepositoryQueueToggle(target: target)
-                .labelStyle(queueLabelStyle)
-        }
+        AuditModeMenu(mode: $model[modeOf: target])
+        AgentTuningMenu(tuning: $model[tuningOf: target], settings: model.tuning)
+        Toggle("Priority", isOn: $model[isPriority: target])
+            .toggleStyle(.checkbox)
+            .fixedSize()
+            .disabled(repository.mode == .manual)
+            .help("When the queue is empty, Odit is three times more likely to pick this repository.")
     }
 
     private var target: RepositoryTarget {

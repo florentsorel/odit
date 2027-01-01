@@ -151,6 +151,16 @@
         }
       }
     },
+    "Add to Queue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter à la file"
+          }
+        }
+      }
+    },
     "Agent": {
       "localizations": {
         "fr": {
@@ -231,32 +241,12 @@
         }
       }
     },
-    "Audit Next": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auditer au prochain passage"
-          }
-        }
-      }
-    },
     "Audit Now": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Auditer maintenant"
-          }
-        }
-      }
-    },
-    "Audit before the other repositories": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Auditer avant les autres repos"
           }
         }
       }
@@ -271,12 +261,42 @@
         }
       }
     },
+    "Audit: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audit : %@"
+          }
+        }
+      }
+    },
+    "Audited in this order. Drag to change it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audités dans cet ordre. Faites glisser pour le changer."
+          }
+        }
+      }
+    },
     "Auditing…": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Audit en cours…"
+          }
+        }
+      }
+    },
+    "Audits": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audits"
           }
         }
       }
@@ -321,12 +341,12 @@
         }
       }
     },
-    "Automatic: Odit audits the repository when its turn comes. Manual: only when you ask.": {
+    "Automatic: Odit picks the repository by itself, at random. Manual: only when you ask.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatique : Odit audite le repo quand vient son tour. Manuel : seulement à votre demande."
+            "value": "Automatique : Odit choisit le repo tout seul, au hasard. Manuel : seulement quand vous le demandez."
           }
         }
       }
@@ -361,16 +381,6 @@
         }
       }
     },
-    "Cancel the Queued Audit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Annuler l’audit en attente"
-          }
-        }
-      }
-    },
     "Choose organizations": {
       "localizations": {
         "fr": {
@@ -397,6 +407,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez votre agent"
+          }
+        }
+      }
+    },
+    "Click to remove it from the queue.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cliquez pour le retirer de la file."
           }
         }
       }
@@ -921,6 +941,16 @@
         }
       }
     },
+    "Model: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modèle : %@"
+          }
+        }
+      }
+    },
     "Move Back to Triage": {
       "localizations": {
         "fr": {
@@ -947,6 +977,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun constat"
+          }
+        }
+      }
+    },
+    "No. %lld in Queue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nº %lld dans la file"
           }
         }
       }
@@ -991,22 +1031,22 @@
         }
       }
     },
-    "Odit audits this repository only when you ask.": {
+    "Odit audits the queue first, in the order you fill it.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odit audite ce repo seulement à votre demande."
+            "value": "Odit audite d’abord la file, dans l’ordre où vous la remplissez."
           }
         }
       }
     },
-    "Odit audits this repository when its turn comes.": {
+    "Odit audits this repository only when you add it to the queue.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odit audite ce repo quand vient son tour."
+            "value": "Odit audite ce repo seulement quand vous l’ajoutez à la file."
           }
         }
       }
@@ -1017,6 +1057,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odit audite vos repos et votre production, et liste ce qui peut être amélioré. Vous décidez de la suite."
+          }
+        }
+      }
+    },
+    "Odit can pick this repository when the queue is empty.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit peut choisir ce repo quand la file est vide."
           }
         }
       }
@@ -1037,6 +1087,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odit reste dans la barre des menus. Rien ne tourne quand le Mac est en veille."
+          }
+        }
+      }
+    },
+    "Odit then picks an automatic repository at random. To choose what comes next, add repositories from their page.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit choisit alors un repo automatique au hasard. Pour décider de la suite, ajoutez des repos depuis leur page."
           }
         }
       }
@@ -1141,6 +1201,16 @@
         }
       }
     },
+    "Priority": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prioritaire"
+          }
+        }
+      }
+    },
     "Proof": {
       "localizations": {
         "fr": {
@@ -1151,32 +1221,12 @@
         }
       }
     },
-    "Put this repository first for the next audit": {
+    "Queue": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mettre ce repo en tête pour le prochain audit"
-          }
-        }
-      }
-    },
-    "Queued": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En attente"
-          }
-        }
-      }
-    },
-    "Queued for the next audit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En attente du prochain passage"
+            "value": "File d’attente"
           }
         }
       }
@@ -1287,6 +1337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Recharger depuis GitHub"
+          }
+        }
+      }
+    },
+    "Remove from Queue": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer de la file"
           }
         }
       }
@@ -1531,6 +1591,16 @@
         }
       }
     },
+    "The Queue Is Empty": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La file est vide"
+          }
+        }
+      }
+    },
     "The agent reads the code during audits and writes the fixes you ask for. Odit uses the account it is already signed in to.": {
       "localizations": {
         "fr": {
@@ -1727,6 +1797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bienvenue dans Odit"
+          }
+        }
+      }
+    },
+    "When the queue is empty, Odit is three times more likely to pick this repository.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quand la file est vide, Odit a trois fois plus de chances de choisir ce repo."
           }
         }
       }

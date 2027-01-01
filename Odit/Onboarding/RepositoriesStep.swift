@@ -9,7 +9,7 @@ struct RepositoriesStep: View {
         VStack(alignment: .leading, spacing: Spacing.group) {
             OnboardingStepHeader(
                 title: "Choose repositories",
-                subtitle: "Automatic: Odit audits the repository when its turn comes. Manual: only when you ask."
+                subtitle: "Automatic: Odit picks the repository by itself, at random. Manual: only when you ask."
             )
             HStack(spacing: Spacing.related) {
                 SearchField(text: $searchText, prompt: "Filter repositories")

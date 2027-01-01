@@ -391,12 +391,12 @@
         }
       }
     },
-    "Close Finding": {
+    "Close Inspector": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Fermer le constat"
+            "value": "Fermer le panneau"
           }
         }
       }

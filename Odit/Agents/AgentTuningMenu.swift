@@ -15,6 +15,7 @@ struct AgentTuningMenu: View {
         }
         .fixedSize()
         .accessibilityLabel("Model for the Fix")
+        .accessibilityValue(Text(verbatim: summary))
         .modelNameAlert(isPresented: $isNamingModel, tuning: $tuning, inherited: inherited)
     }
 

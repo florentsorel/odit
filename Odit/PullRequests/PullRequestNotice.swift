@@ -14,6 +14,9 @@ struct PullRequestNotice: View {
             } else {
                 Text("Opening a pull request also needs the GitHub CLI, which is not installed on this Mac.")
             }
+            if let coAuthor = model.coAuthor(of: finding) {
+                Text("Co-author of the commit: \(coAuthor.name)")
+            }
             if isCreating {
                 HStack(spacing: Spacing.related) {
                     ProgressView()

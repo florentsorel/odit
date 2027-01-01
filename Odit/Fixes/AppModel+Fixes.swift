@@ -56,10 +56,16 @@ extension AppModel {
         guard busyFindingIDs.insert(finding.id).inserted else { return }
         defer { busyFindingIDs.remove(finding.id) }
         do {
-            workspace.finishPullRequest(of: finding.id, at: try await fixer.createPullRequest(draft, for: finding))
+            let url = try await fixer.createPullRequest(draft, for: finding, coAuthor: coAuthor(of: finding))
+            workspace.finishPullRequest(of: finding.id, at: url)
         } catch {
             throw AuditError(error)
         }
+    }
+
+    func coAuthor(of finding: Finding) -> CoAuthor? {
+        guard namesAgentInCommits, let fix = finding.localFix else { return nil }
+        return CoAuthor(agentID: fix.agentID, model: fix.model)
     }
 
     func deleteFix(of finding: Finding) {

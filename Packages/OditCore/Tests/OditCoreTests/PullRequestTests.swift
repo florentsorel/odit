@@ -25,6 +25,17 @@ struct PullRequestTests {
         #expect(command.input == "Adds a timeout.")
     }
 
+    @Test func theAgentIsNamedInTheCommitWhenAsked() async throws {
+        let fixture = try await GitFixture()
+        let fixer = fixer(fixture, gitHub(fixture))
+        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let coAuthor = CoAuthor(agentID: "Claude Code", model: "claude-opus-5-6")
+        _ = try await fixer.createPullRequest(draft, for: fixed, coAuthor: coAuthor)
+        let trailers = try await fixture.git("log", "-1", "--format=%(trailers:key=Co-Authored-By,valueonly)", branch)
+        #expect(trailers.trimmingCharacters(in: .newlines) == "Claude Opus 5.6 <noreply@anthropic.com>")
+        #expect(try await fixture.git("log", "-1", "--format=%s", branch) == "fix: add a timeout\n")
+    }
+
     @Test func whatThePersonEditedIsSentToo() async throws {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, gitHub(fixture))

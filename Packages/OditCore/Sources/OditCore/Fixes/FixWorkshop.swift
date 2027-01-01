@@ -28,7 +28,7 @@ struct FixWorkshop: Sendable {
         return Start(commit: commit, branch: branch, recentTitles: try await recentTitles(of: finding, at: commit))
     }
 
-    func commit(_ finding: Finding, title: String, author: CommitAuthor) async throws {
+    func commit(_ finding: Finding, title: String, author: CommitAuthor, coAuthor: CoAuthor? = nil) async throws {
         try await inWorktree(of: finding, ["add", "--all"])
         guard try await !inWorktree(of: finding, ["diff", "--cached", "--name-only", "HEAD"]).isEmpty else { return }
         try await inWorktree(
@@ -36,7 +36,7 @@ struct FixWorkshop: Sendable {
             [
                 "-c", "user.name=\(author.displayName)", "-c", "user.email=\(author.email)",
                 "commit", "--quiet", "--message=\(title)",
-            ]
+            ] + (coAuthor.map { ["--message=\($0.trailer)"] } ?? [])
         )
     }
 

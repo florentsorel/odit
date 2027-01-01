@@ -50,9 +50,15 @@ struct PullRequestSheet: View {
             }
             ToolbarItem(placement: .confirmationAction) {
                 Button("Create", action: create)
-                    .disabled(isCreating || !draft.isComplete || !model.isGitHubCommandLineInstalled)
+                    .disabled(!canCreate)
             }
         }
+    }
+
+    /// The sheet can be open on the main window and on the review of the fix at the same time.
+    private var canCreate: Bool {
+        draft.isComplete && model.isGitHubCommandLineInstalled && !model.busyFindingIDs.contains(finding.id)
+            && model.workspace.finding(id: finding.id)?.status == .fixReady
     }
 
     private func create() {

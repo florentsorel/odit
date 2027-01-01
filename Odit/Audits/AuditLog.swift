@@ -6,16 +6,20 @@ struct AuditLog: View {
     var height = Layout.auditLogHeight
 
     var body: some View {
-        ScrollView {
-            LazyVStack(alignment: .leading, spacing: Spacing.related) {
-                ForEach(entries) { entry in
-                    AuditLogRow(content: entry.content)
+        VStack(spacing: 0) {
+            Divider()
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: Spacing.related) {
+                    ForEach(entries) { entry in
+                        AuditLogRow(content: entry.content)
+                    }
                 }
+                .padding(.vertical, Spacing.related)
+                .frame(maxWidth: .infinity, alignment: .leading)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .defaultScrollAnchor(.bottom)
+            .defaultScrollAnchor(.top, for: .alignment)
+            .frame(height: height)
         }
-        .defaultScrollAnchor(.bottom)
-        .defaultScrollAnchor(.top, for: .alignment)
-        .frame(height: height)
     }
 }

@@ -9,6 +9,8 @@ struct DetailColumn: View {
         case .findings(let filter):
             FindingsPage(filter: filter)
                 .id(filter)
+        case .queue:
+            QueuePage()
         case .repository(let id):
             if let repository = model.workspace.repository(id: id) {
                 RepositoryPage(repository: repository)

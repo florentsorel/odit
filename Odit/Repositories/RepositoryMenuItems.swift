@@ -11,11 +11,11 @@ struct RepositoryMenuItems: View {
         Group {
             AuditModePicker(mode: $model[modeOf: target])
                 .pickerStyle(.inline)
-            Toggle("Audit before the other repositories", isOn: $model[isPriority: target])
+            Toggle("Priority", isOn: $model[isPriority: target])
                 .disabled(repository?.mode == .manual)
             Divider()
             Button(action: toggleQueue) {
-                Text(model.isQueued(target) ? "Cancel the Queued Audit" : "Audit Next")
+                Text(model.isQueued(target) ? "Remove from Queue" : "Add to Queue")
             }
             .keyboardShortcut(Shortcuts.auditNext)
         }

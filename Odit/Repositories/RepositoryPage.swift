@@ -21,6 +21,6 @@ struct RepositoryPage: View {
         .searchable(text: $searchText, prompt: Text("Search findings"))
         .findingInspector(for: model.selectedFindingID)
         .navigationTitle(Text(verbatim: repository.name))
-        .navigationSubtitle(Text(verbatim: repository.organizationID))
+        .navigationSubtitle(Text(repository.subtitle))
     }
 }

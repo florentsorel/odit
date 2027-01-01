@@ -35,6 +35,19 @@ struct AgentTuningTests {
         #expect(profile.efforts(forModel: "typed-by-hand", in: models) == [.low, .medium, .high])
     }
 
+    @Test func anInheritedEffortIsDroppedWhenTheModelDoesNotHaveIt() throws {
+        let profile = try #require(AgentProfile.profile(of: "Codex"))
+        let models = [
+            AgentModel(id: "opus", name: "Opus", efforts: [.low, .high]),
+            AgentModel(id: "small", name: "Small", efforts: [.low]),
+        ]
+        #expect(profile.tuning(of: AgentTuning(), settings: settings, models: models) == settings)
+        #expect(
+            profile.tuning(of: AgentTuning(model: "small"), settings: settings, models: models)
+                == AgentTuning(model: "small")
+        )
+    }
+
     @Test func aRepositoryKeepsOneTuningPerAgent() throws {
         var repository = Repository(organizationID: "acme", name: "payments")
         repository.setTuning(AgentTuning(model: "haiku"), of: "Claude Code")

@@ -13,6 +13,10 @@ struct Sidebar: View {
                         .tag(SidebarItem.findings(filter))
                 }
             }
+            Section("Audits") {
+                QueueSidebarRow()
+                    .tag(SidebarItem.queue)
+            }
             ForEach(model.workspace.selectedOrganizations) { organization in
                 OrganizationSection(organization: organization)
             }

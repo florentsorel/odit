@@ -2,6 +2,7 @@ import SwiftUI
 
 struct AgentStep: View {
     @Environment(AppModel.self) private var model
+    @State private var isNamingModel = false
 
     var body: some View {
         @Bindable var model = model
@@ -12,8 +13,9 @@ struct AgentStep: View {
             )
             AgentPicker()
             HStack(spacing: Spacing.section) {
-                AgentTuningFields(tuning: $model.tuning)
+                AgentTuningFields(tuning: $model.tuning, isNamingModel: $isNamingModel)
             }
+            .modelNameAlert(isPresented: $isNamingModel, tuning: $model.tuning)
             GitHubCommandLineLabel()
         }
     }

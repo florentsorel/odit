@@ -11,8 +11,8 @@ extension AuditMode {
 
     var explanation: LocalizedStringResource {
         switch self {
-        case .automatic: "Odit audits this repository when its turn comes."
-        case .manual: "Odit audits this repository only when you ask."
+        case .automatic: "Odit can pick this repository when the queue is empty."
+        case .manual: "Odit audits this repository only when you add it to the queue."
         }
     }
 

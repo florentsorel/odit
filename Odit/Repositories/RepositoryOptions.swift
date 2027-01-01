@@ -6,28 +6,33 @@ struct RepositoryOptions: View {
     let repository: Repository
 
     var body: some View {
-        @Bindable var model = model
-        Form {
-            AuditModePicker(mode: $model[modeOf: target])
-                .pickerStyle(.segmented)
-                .fixedSize()
-            Text(repository.mode.explanation)
-                .foregroundStyle(.secondary)
-            Toggle("Audit before the other repositories", isOn: $model[isPriority: target])
-                .disabled(repository.mode == .manual)
-                .frame(minHeight: Layout.formRowHeight)
-            AgentTuningFields(tuning: $model[tuningOf: target], settings: model.tuning)
-            LabeledContent("Last audit") {
-                LastAuditText(date: repository.lastAudit)
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: Spacing.related) {
+                choices
+                Spacer()
+                RepositoryQueueToggle(target: target)
             }
-            .frame(minHeight: Layout.formRowHeight)
-            LabeledContent("Next audit") {
-                RepositoryQueueControl(target: target)
+            VStack(alignment: .leading, spacing: Spacing.related) {
+                HStack(spacing: Spacing.related) {
+                    choices
+                }
+                RepositoryQueueToggle(target: target)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .formStyle(.columns)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(Spacing.group)
+        .padding(.horizontal, Spacing.group)
+        .padding(.vertical, Spacing.related)
+    }
+
+    @ViewBuilder private var choices: some View {
+        @Bindable var model = model
+        AuditModeMenu(mode: $model[modeOf: target])
+        AgentTuningMenu(tuning: $model[tuningOf: target], settings: model.tuning)
+        Toggle("Priority", isOn: $model[isPriority: target])
+            .toggleStyle(.checkbox)
+            .fixedSize()
+            .disabled(repository.mode == .manual)
+            .help("When the queue is empty, Odit is three times more likely to pick this repository.")
     }
 
     private var target: RepositoryTarget {

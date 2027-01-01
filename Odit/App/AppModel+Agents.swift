@@ -25,6 +25,20 @@ extension AppModel {
         AgentProfile.profile(of: selectedAgentID)?.efforts(forModel: id, in: selectedAgentModels) ?? []
     }
 
+    func modelName(_ id: AgentModel.ID) -> String {
+        selectedAgentModels.first { $0.id == id }?.name ?? id
+    }
+
+    func tuning(of repository: AgentTuning) -> AgentTuning {
+        AgentProfile.profile(of: selectedAgentID)?
+            .tuning(of: repository, settings: tuning, models: selectedAgentModels) ?? AgentTuning()
+    }
+
+    func changing(_ tuning: AgentTuning, toModel id: AgentModel.ID?, settings: AgentTuning?) -> AgentTuning {
+        AgentTuning(model: id, effort: tuning.effort)
+            .keepingEffort(among: efforts(forModel: id ?? settings?.model))
+    }
+
     private func detectAgents() {
         let finder = ExecutableFinder.mac
         agents = Agent.detected(by: finder)

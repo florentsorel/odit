@@ -2601,16 +2601,6 @@
         }
       }
     },
-    "This Fix No Longer Exists": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ce correctif n’existe plus"
-          }
-        }
-      }
-    },
     "This agent cannot audit yet.": {
       "localizations": {
         "fr": {

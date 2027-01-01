@@ -26,10 +26,10 @@ struct FixReview: View {
             ToolbarItem { OpenFolderMenu(folder: model.fixFolders.worktree(of: finding)) }
             ToolbarSpacer(.fixed)
             ToolbarItem {
-                Button("Discard Fix…", role: .destructive, action: requestDiscard)
+                ToolbarTextButton(title: "Discard Fix…", role: .destructive, action: requestDiscard)
             }
             ToolbarItem {
-                Button("Mark as Fixed", action: markAsFixed)
+                ToolbarTextButton(title: "Mark as Fixed", action: markAsFixed)
             }
         }
         .discardFixAlert(for: $pendingDiscard)

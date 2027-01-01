@@ -18,13 +18,14 @@ struct FixProgressView: View {
                 Text(run.start, style: .timer)
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
+                Button("Stop", action: model.stopFix)
+                    .accessibilityLabel("Stop Fix")
             }
             DisclosureGroup(isExpanded: $showsDetails) {
                 AuditLog(entries: run.progress.entries, height: Layout.fixLogHeight)
             } label: {
                 CurrentActivityLabel(progress: run.progress)
             }
-            Button("Stop Fix", action: model.stopFix)
         }
     }
 }

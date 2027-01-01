@@ -55,8 +55,8 @@ extension FixRequest {
         """
         # Report
 
-        summary: what you changed and why, in a few sentences or a short list, in Markdown. End with what the person \
-        has to check, since nothing was run. Write it, and what you say while you work, in \(language).
+        summary: what you changed and why, in a few sentences or a short list, in Markdown without headings, tables \
+        or links. End with what the person has to check, since nothing was run. Write it, and what you say while you work, in \(language).
         """
     }
 }

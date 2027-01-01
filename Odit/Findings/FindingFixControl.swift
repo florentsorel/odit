@@ -12,11 +12,8 @@ struct FindingFixControl: View {
                 tuningMenu
             }
             VStack(alignment: .leading, spacing: Spacing.related) {
-                HStack(spacing: Spacing.related) {
-                    Text("Model for the Fix")
-                    tuningMenu
-                }
                 fixButton
+                tuningMenu
             }
         }
         if !model.canAgentFix {

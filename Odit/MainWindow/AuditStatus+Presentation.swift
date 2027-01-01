@@ -8,7 +8,7 @@ extension AuditStatus {
         case .auditing: "Auditing…"
         case .paused: "Audits paused"
         case .onlyOnRequest: "Audits only when you ask"
-        case .scheduled: "Audits are not available yet"
+        case .scheduled: "Automatic audits are not available yet"
         }
     }
 

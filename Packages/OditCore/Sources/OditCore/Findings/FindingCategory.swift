@@ -1,4 +1,4 @@
-public enum FindingCategory: CaseIterable, Sendable {
+public enum FindingCategory: String, CaseIterable, Codable, Sendable {
     case performance
     case cost
     case reliability

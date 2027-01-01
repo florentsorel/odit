@@ -12,7 +12,8 @@ extension AgentProfile {
             AgentModel(id: name.lowercased(), name: name, efforts: [.low, .medium, .high, .veryHigh, .maximum])
         }),
         efforts: [.low, .medium, .high, .veryHigh, .maximum],
-        effortArguments: { ["--effort", $0.rawValue] }
+        effortArguments: { ["--effort", $0.rawValue] },
+        audit: .claudeCode
     )
 
     private static let codex = AgentProfile(

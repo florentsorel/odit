@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Finding: Identifiable, Equatable, Sendable {
+public struct Finding: Identifiable, Codable, Equatable, Sendable {
     public let id: String
     public let title: String
     public let repositoryID: Repository.ID
@@ -12,6 +12,8 @@ public struct Finding: Identifiable, Equatable, Sendable {
     public let effort: Int
     public let proof: String
     public let fix: String
+    public let commit: String?
+    public let locations: [SourceLocation]
     public private(set) var status: FindingStatus
     public private(set) var rejectionReason: String
     private var tunings: [Agent.ID: AgentTuning] = [:]
@@ -28,6 +30,8 @@ public struct Finding: Identifiable, Equatable, Sendable {
         effort: Int,
         proof: String,
         fix: String,
+        commit: String? = nil,
+        locations: [SourceLocation] = [],
         status: FindingStatus = .toTriage,
         rejectionReason: String = ""
     ) {
@@ -42,6 +46,8 @@ public struct Finding: Identifiable, Equatable, Sendable {
         self.effort = effort
         self.proof = proof
         self.fix = fix
+        self.commit = commit
+        self.locations = locations
         self.status = status
         self.rejectionReason = rejectionReason
     }

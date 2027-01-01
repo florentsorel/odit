@@ -25,6 +25,7 @@ struct QueueRow: View {
                 .help("Remove from Queue")
         }
         .padding(.vertical, Layout.rowVerticalPadding)
+        .fullWidthSeparator()
     }
 
     private func remove() {

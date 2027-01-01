@@ -21,7 +21,7 @@ struct FindingActionButton: View {
         guard let id = model.findingID(for: target), let finding = model.workspace.finding(id: id) else {
             return false
         }
-        return finding.status.availableActions.contains(action)
+        return action.isSupported && finding.status.availableActions.contains(action)
     }
 
     private func perform() {

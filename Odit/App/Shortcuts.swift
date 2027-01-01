@@ -3,6 +3,7 @@ import SwiftUI
 
 enum Shortcuts {
     static let auditNow = KeyboardShortcut("r")
+    static let stopAudit = KeyboardShortcut(".")
     static let allRepositories = KeyboardShortcut("o", modifiers: [.command, .shift])
     static let auditNext = KeyboardShortcut("r", modifiers: [.command, .shift])
     static let quit = KeyboardShortcut("q")

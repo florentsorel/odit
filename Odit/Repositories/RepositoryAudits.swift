@@ -13,14 +13,20 @@ struct RepositoryAudits: View {
             Section {
                 AgentTuningFields(tuning: tuning, inherited: .settings(model.tuning), isNamingModel: $isNamingModel)
             } footer: {
-                Text("Used each time \(model.selectedAgentID) audits this repository. Each finding can have another model for its fix.")
+                Text(agentExplanation)
             }
-            Section("Past Audits") {
-                LabeledContent("Last audit", value: repository.lastAuditText)
-            }
+            PastAudits(audits: model.workspace.audits(of: repository.id))
         }
         .formStyle(.grouped)
         .modelNameAlert(isPresented: $isNamingModel, tuning: tuning, inherited: .settings(model.tuning))
+    }
+
+    private var agentExplanation: LocalizedStringResource {
+        if model.canAgentAudit {
+            "Used each time \(model.selectedAgentID) audits this repository. Each finding can have another model for its fix."
+        } else {
+            "Odit can audit with Claude Code only for now. Choose it in Settings to audit this repository."
+        }
     }
 
     private var tuning: Binding<AgentTuning> {

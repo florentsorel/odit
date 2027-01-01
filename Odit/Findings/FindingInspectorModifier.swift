@@ -4,6 +4,7 @@ import SwiftUI
 struct FindingInspectorModifier: ViewModifier {
     @Environment(AppModel.self) private var model
     @State private var isPresented = false
+    @State private var windowWidth = Layout.mainWindowDefaultWidth
 
     func body(content: Content) -> some View {
         content
@@ -12,7 +13,7 @@ struct FindingInspectorModifier: ViewModifier {
                     .inspectorColumnWidth(
                         min: Layout.inspectorMinWidth,
                         ideal: Layout.inspectorIdealWidth,
-                        max: Layout.inspectorMaxWidth
+                        max: Layout.inspectorMaxWidth(windowWidth: windowWidth)
                     )
                     .interactiveDismissDisabled()
                     .toolbar {
@@ -24,6 +25,7 @@ struct FindingInspectorModifier: ViewModifier {
                         }
                     }
             }
+            .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { windowWidth = $0 }
             .onChange(of: finding?.id, followSelection)
             .onChange(of: isPresented, reopenIfNeeded)
     }

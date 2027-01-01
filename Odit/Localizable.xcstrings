@@ -11,6 +11,46 @@
         }
       }
     },
+    "%lld files read": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file read"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files read"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier lu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers lus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld findings to triage": {
       "localizations": {
         "en": {
@@ -44,6 +84,46 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "%lld constats à trier"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld new findings": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new finding"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld new findings"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nouveau constat"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld nouveaux constats"
                 }
               }
             }
@@ -231,12 +311,42 @@
         }
       }
     },
+    "Audit Next Repository": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auditer le repo suivant"
+          }
+        }
+      }
+    },
     "Audit Now": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Auditer maintenant"
+          }
+        }
+      }
+    },
+    "Audit Once With": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auditer une fois avec"
+          }
+        }
+      }
+    },
+    "Audit finished": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audit terminé"
           }
         }
       }
@@ -271,6 +381,16 @@
         }
       }
     },
+    "Auditing %@…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audit en cours : %@"
+          }
+        }
+      }
+    },
     "Auditing…": {
       "localizations": {
         "fr": {
@@ -287,16 +407,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audits"
-          }
-        }
-      }
-    },
-    "Audits are not available yet": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les audits ne sont pas encore disponibles"
           }
         }
       }
@@ -327,6 +437,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Automatique"
+          }
+        }
+      }
+    },
+    "Automatic audits are not available yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les audits automatiques ne sont pas encore disponibles"
           }
         }
       }
@@ -387,6 +507,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez votre agent"
+          }
+        }
+      }
+    },
+    "Close": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
           }
         }
       }
@@ -507,6 +637,56 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout désélectionner"
+          }
+        }
+      }
+    },
+    "Dismiss": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorer"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        }
+      }
+    },
+    "Download": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement"
+          }
+        }
+      }
+    },
+    "Downloaded at commit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargé au commit"
+          }
+        }
+      }
+    },
+    "Downloading the repository…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement du repo…"
           }
         }
       }
@@ -771,6 +951,16 @@
         }
       }
     },
+    "Hides the details": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masque le détail"
+          }
+        }
+      }
+    },
     "High": {
       "localizations": {
         "fr": {
@@ -801,12 +991,32 @@
         }
       }
     },
+    "Impact × reach × confidence ÷ effort. The highest scores are worth fixing first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact × étendue × confiance ÷ effort. Les scores les plus élevés sont à corriger en premier."
+          }
+        }
+      }
+    },
     "In Progress": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "En cours"
+          }
+        }
+      }
+    },
+    "In the code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans le code"
           }
         }
       }
@@ -847,16 +1057,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continuer les audits quand la fenêtre est fermée"
-          }
-        }
-      }
-    },
-    "Last audit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernier audit"
           }
         }
       }
@@ -961,12 +1161,12 @@
         }
       }
     },
-    "Never": {
+    "Never audited": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Jamais"
+            "value": "Jamais audité"
           }
         }
       }
@@ -1021,6 +1221,16 @@
         }
       }
     },
+    "Not started": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas commencé"
+          }
+        }
+      }
+    },
     "Nothing Selected": {
       "localizations": {
         "fr": {
@@ -1051,22 +1261,12 @@
         }
       }
     },
-    "Odit audits the queue first, in the order you fill it.": {
+    "Odit audits this repository only when you ask for it or add it to the queue.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odit audite d’abord la file, dans l’ordre où vous la remplissez."
-          }
-        }
-      }
-    },
-    "Odit audits this repository only when you add it to the queue.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odit audite ce repo seulement quand vous l’ajoutez à la file."
+            "value": "Odit audite ce repo seulement quand vous le demandez ou l’ajoutez à la file."
           }
         }
       }
@@ -1081,12 +1281,42 @@
         }
       }
     },
+    "Odit can audit with Claude Code only for now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit ne peut auditer qu’avec Claude Code pour le moment."
+          }
+        }
+      }
+    },
+    "Odit can audit with Claude Code only for now. Choose it in Settings to audit this repository.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit ne peut auditer qu’avec Claude Code pour le moment. Choisissez-le dans les réglages pour auditer ce repo."
+          }
+        }
+      }
+    },
     "Odit can pick this repository when the queue is empty.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Odit peut choisir ce repo quand la file est vide."
+          }
+        }
+      }
+    },
+    "Odit cannot start a fix, a ticket or a remote agent yet.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit ne peut pas encore lancer un correctif, un ticket ou un agent distant."
           }
         }
       }
@@ -1167,6 +1397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ouvrir Réglages Système…"
+          }
+        }
+      }
+    },
+    "Open this line on GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir cette ligne sur GitHub"
           }
         }
       }
@@ -1341,6 +1581,66 @@
         }
       }
     },
+    "Read %lld files": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %lld files"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lecture de %lld fichier"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lecture de %lld fichiers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Read the code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture du code"
+          }
+        }
+      }
+    },
+    "Reading %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de %@"
+          }
+        }
+      }
+    },
     "Reason": {
       "localizations": {
         "fr": {
@@ -1431,6 +1731,16 @@
         }
       }
     },
+    "Remove from Audits": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retirer des audits"
+          }
+        }
+      }
+    },
     "Remove from Queue": {
       "localizations": {
         "fr": {
@@ -1511,12 +1821,12 @@
         }
       }
     },
-    "Sample findings": {
+    "Score": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Constats d’exemple"
+            "value": "Score"
           }
         }
       }
@@ -1537,6 +1847,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rechercher un constat"
+          }
+        }
+      }
+    },
+    "Searched": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche"
+          }
+        }
+      }
+    },
+    "Searching %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de %@"
           }
         }
       }
@@ -1601,6 +1931,26 @@
         }
       }
     },
+    "Show Progress": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir le suivi"
+          }
+        }
+      }
+    },
+    "Shows the details": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche le détail"
+          }
+        }
+      }
+    },
     "Sign In with GitHub": {
       "localizations": {
         "fr": {
@@ -1651,6 +2001,16 @@
         }
       }
     },
+    "Starting the agent…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage de l’agent…"
+          }
+        }
+      }
+    },
     "Step %lld of %lld": {
       "localizations": {
         "fr": {
@@ -1661,12 +2021,12 @@
         }
       }
     },
-    "Stop Auditing": {
+    "Stop Audit": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne plus auditer"
+            "value": "Arrêter l’audit"
           }
         }
       }
@@ -1721,12 +2081,52 @@
         }
       }
     },
+    "The agent finished without a report Odit can read.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent a terminé sans rapport lisible par Odit."
+          }
+        }
+      }
+    },
     "The agent reads the code during audits and writes the fixes you ask for. Odit uses the account it is already signed in to.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "L’agent lit le code pendant les audits et écrit les correctifs que vous demandez. Odit utilise le compte auquel il est déjà connecté."
+          }
+        }
+      }
+    },
+    "The agent stopped before the end of the audit.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent s’est arrêté avant la fin de l’audit."
+          }
+        }
+      }
+    },
+    "The agent was not found on this Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent est introuvable sur ce Mac."
+          }
+        }
+      }
+    },
+    "The audit failed for an unknown reason. Try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’audit a échoué pour une raison inconnue. Réessayez."
           }
         }
       }
@@ -1751,12 +2151,32 @@
         }
       }
     },
+    "The findings could not be saved on this Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les constats n’ont pas pu être enregistrés sur ce Mac."
+          }
+        }
+      }
+    },
     "The next audits and fixes use this agent. A repository can have its own model and effort, on its page.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Les prochains audits et correctifs utilisent cet agent. Un repo peut avoir son propre modèle et son propre effort, sur sa page."
+          }
+        }
+      }
+    },
+    "The repository could not be downloaded from GitHub.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le repo n’a pas pu être téléchargé depuis GitHub."
           }
         }
       }
@@ -1927,6 +2347,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bienvenue dans Odit"
+          }
+        }
+      }
+    },
+    "What the agent did": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que l’agent a fait"
+          }
+        }
+      }
+    },
+    "Write the report": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rédaction du rapport"
+          }
+        }
+      }
+    },
+    "Writing the report…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rédaction du rapport…"
           }
         }
       }

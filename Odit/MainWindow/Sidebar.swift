@@ -23,7 +23,11 @@ struct Sidebar: View {
                 OrganizationSection(organization: organization)
             }
         }
-        .navigationSplitViewColumnWidth(min: Layout.sidebarMinWidth, ideal: Layout.sidebarIdealWidth)
+        .navigationSplitViewColumnWidth(
+            min: Layout.sidebarMinWidth,
+            ideal: Layout.sidebarIdealWidth,
+            max: Layout.sidebarMaxWidth
+        )
         .safeAreaInset(edge: .bottom) {
             AuditStatusBar()
         }

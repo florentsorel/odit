@@ -9,6 +9,11 @@ public struct AgentProfile: Sendable {
     let models: ModelSource
     let efforts: [AgentEffort]
     let effortArguments: @Sendable (AgentEffort) -> [String]
+    var audit: AuditAdapter?
+
+    public var canAudit: Bool {
+        audit != nil
+    }
 
     public func arguments(for tuning: AgentTuning) -> [String] {
         let model = tuning.model.map { ["--model", $0] } ?? []

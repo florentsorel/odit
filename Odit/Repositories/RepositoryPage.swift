@@ -4,26 +4,30 @@ import SwiftUI
 struct RepositoryPage: View {
     @Environment(AppModel.self) private var model
     let repository: Repository
-    @State private var tab = RepositoryTab.findings
 
     var body: some View {
+        @Bindable var model = model
         content
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    RepositoryTabPicker(tab: $tab, findingCount: findings(search: "").count)
+                    RepositoryTabPicker(tab: $model.repositoryTab, findingCount: findings(search: "").count)
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    RepositoryQueueControl(target: .repository(repository.id))
+                    RepositoryAuditMenu(target: .repository(repository.id))
                 }
             }
-            .onChange(of: tab, clearSelection)
+            .onChange(of: model.repositoryTab, clearSelection)
             .navigationTitle(Text(verbatim: repository.name))
             .navigationSubtitle(Text(verbatim: subtitle))
     }
 
     @ViewBuilder private var content: some View {
-        switch tab {
-        case .findings: SearchableFindings(showsRepository: false, findings: findings(search:))
+        switch model.repositoryTab {
+        case .findings:
+            VStack(spacing: 0) {
+                RepositoryAuditProgress(repositoryID: repository.id)
+                SearchableFindings(showsRepository: false, findings: findings(search:))
+            }
         case .audits: RepositoryAudits(repository: repository)
         }
     }

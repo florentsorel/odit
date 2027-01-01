@@ -23,6 +23,11 @@ struct FindingActionTests {
         #expect(FindingStatus.toTriage.availableActions.first == .fixLocally)
     }
 
+    @Test(arguments: FindingStatus.allCases)
+    func everyStatusHasAnActionTheAppCanDo(status: FindingStatus) {
+        #expect(status.availableActions.contains { $0.isSupported })
+    }
+
     @Test func applyingAnActionChangesTheStatus() throws {
         var finding = Fixtures.finding()
         try finding.apply(.createTicket)

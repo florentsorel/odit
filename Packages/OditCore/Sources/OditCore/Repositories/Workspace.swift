@@ -1,7 +1,8 @@
 public struct Workspace: Equatable, Sendable {
     public var organizations: [Organization]
     public var repositories: [Repository]
-    public private(set) var findings: [Finding]
+    public internal(set) var findings: [Finding]
+    public internal(set) var audits: [AuditRecord] = []
     var queuedRepositoryIDs: [Repository.ID] = []
 
     public init(organizations: [Organization], repositories: [Repository], findings: [Finding]) {
@@ -10,8 +11,9 @@ public struct Workspace: Equatable, Sendable {
         self.findings = findings
     }
 
-    public init(choices: RepositoryChoices, findings: [Finding]) {
-        self.init(organizations: choices.organizations, repositories: choices.repositories, findings: findings)
+    public init(choices: RepositoryChoices, history: AuditHistory) {
+        self.init(organizations: choices.organizations, repositories: choices.repositories, findings: history.findings)
+        audits = history.audits
         queuedRepositoryIDs = choices.queuedRepositoryIDs
     }
 

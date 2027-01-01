@@ -15,11 +15,4 @@ extension AuditMode {
         case .manual: "Odit audits this repository only when you ask for it or add it to the queue."
         }
     }
-
-    var symbolName: String {
-        switch self {
-        case .automatic: "arrow.triangle.2.circlepath"
-        case .manual: "hand.raised"
-        }
-    }
 }

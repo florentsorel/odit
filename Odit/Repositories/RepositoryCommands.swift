@@ -9,6 +9,7 @@ struct RepositoryCommands: Commands {
                 RepositoryMenuItems(target: .selection)
                 Divider()
                 OpenSettingsButton(title: "Choose Repositories…", tab: .repositories)
+                    .keyboardShortcut(Shortcuts.chooseRepositories)
             }
             .environment(model)
         }

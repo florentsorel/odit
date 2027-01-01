@@ -18,7 +18,11 @@ struct OrganizationAccessControl: View {
                 if isSignedInWithBrowser {
                     Button("Give Access on GitHub…", action: openGitHub)
                 }
-                RepositoryReloadControl()
+                if model.gitHubSignIn.isSignedIn {
+                    RepositoryReloadControl()
+                } else {
+                    OpenSettingsButton(title: "Reconnect…", tab: .gitHub)
+                }
             }
             if let error = model.gitHubError {
                 GitHubErrorLabel(error: error)

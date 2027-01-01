@@ -5,8 +5,8 @@ extension AppModel {
     static func live(defaults: UserDefaults = .standard) -> AppModel {
         let choices = RepositoryChoicesStore(defaults: defaults).load()
         let model = AppModel(
-            agents: SampleData.agents,
-            selectedAgentID: "Claude Code",
+            agents: [],
+            selectedAgentID: defaults.string(forKey: DefaultsKey.selectedAgentID) ?? "",
             workspace: Workspace(
                 organizations: choices.organizations,
                 repositories: choices.repositories,
@@ -15,6 +15,7 @@ extension AppModel {
             gitHub: GitHubSession(store: KeychainGitHubAccountStore(service: "local.odit.Odit")),
             defaults: defaults
         )
+        model.detectAgents()
         model.restoreGitHubSignIn()
         return model
     }

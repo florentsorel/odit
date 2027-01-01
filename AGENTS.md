@@ -2,7 +2,7 @@
 
 Odit is a native macOS app that audits GitHub repositories and production, read-only, with Claude Code. It lists findings (performance, cost, reliability, recurring errors, security), and the person decides what happens to each one: fix it on this Mac, hand it to a remote agent, create a ticket, or reject it.
 
-Status: GitHub is real, the rest is a mockup. The sign-in, the organizations and the repositories come from GitHub. The findings and the list of agents are fictional (`SampleData.swift`), and no audit runs. The repository choices, the end of the onboarding, the sidebar selection and the inspector visibility are saved.
+Status: GitHub is real, the rest is a mockup. The sign-in, the organizations and the repositories come from GitHub. The agents are the ones found on the Mac. The findings are fictional (`SampleData.swift`), and no audit runs. The repository choices, the chosen agent, the end of the onboarding, the sidebar selection and the inspector visibility are saved.
 
 ## What exists
 

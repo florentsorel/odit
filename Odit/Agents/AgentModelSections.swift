@@ -25,11 +25,8 @@ struct AgentModelSections<Row: View>: View {
         }
     }
 
+    /// `Opus (5.5)` moves and `Opus 5.5` does not: the chosen one is also read without its section.
     private func title(of model: AgentModel) -> Text {
-        if let version = model.currentVersion {
-            Text("\(model.name), now \(version)")
-        } else {
-            Text(verbatim: model.name)
-        }
+        Text(verbatim: model.currentVersion.map { "\(model.name) (\($0))" } ?? model.name)
     }
 }

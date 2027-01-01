@@ -51,16 +51,6 @@
         }
       }
     },
-    "%@, now %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%1$@, actuellement %2$@"
-          }
-        }
-      }
-    },
     "%lld Findings Selected": {
       "localizations": {
         "en": {

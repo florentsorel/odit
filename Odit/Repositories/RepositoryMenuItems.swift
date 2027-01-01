@@ -18,11 +18,17 @@ struct RepositoryMenuItems: View {
                 Text(model.isQueued(target) ? "Remove from Queue" : "Add to Queue")
             }
             .keyboardShortcut(Shortcuts.auditNext)
+            Divider()
+            Button("Stop Auditing", action: stopAuditing)
         }
         .disabled(repository == nil)
     }
 
     private func toggleQueue() {
         model.toggleQueue(for: target)
+    }
+
+    private func stopAuditing() {
+        model[isIncluded: target] = false
     }
 }

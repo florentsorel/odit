@@ -6,8 +6,9 @@ Status: everything up to the first audit is real. The sign-in, the organizations
 
 ## What exists
 
-- **Onboarding** in its own window at first launch: GitHub sign-in, choice of the coding agent, organizations, repositories with their mode (automatic or manual), pace.
+- **Onboarding** in its own window at first launch: GitHub sign-in, choice of the coding agent, repositories with their mode (automatic or manual), pace.
 - **Main window**: a sidebar with the findings (to triage, in progress, closed) and the audited repositories. A repository page has two tabs: its findings, and its audits, which hold every option of the repository in one place (automatic or manual, picked more often, model, effort, past audits). The tabs and the queue button are in the toolbar. The search field is above the list it searches. The inspector is for the selected finding only and is closed without one; the model for a fix is next to the button that starts the fix. Every option says what it is, with no need for a tooltip, and a button says what it will do: a state is shown as text, never as a pressed button. A search field filters the findings.
+- **All Repositories**: the page where the audited repositories are chosen, also used by the onboarding (`RepositoryChooser`). Organizations on the left, with how many of their repositories are audited; the repositories of the selected one on the right, the most recently pushed first. An organization is only a way to browse: there is nothing to choose on it. The sidebar lists the audited repositories only.
 - **Menus**: every action on a finding or a repository is in the Finding and Repository menus, with a shortcut, and in the context menu of its row.
 - **Menu bar item** and **Settings** (pace, GitHub connection, agent). When GitHub is disconnected, the sidebar says so and links to Settings.
 
@@ -85,7 +86,7 @@ Everything else is noise: no comment that restates a name, describes a type, exp
 - It must feel like a Mac app: standard window chrome, system font, SF Symbols, standard controls before custom ones. No design system on top.
 - Standard controls keep the system accent color. Colors are semantic system colors, never a fixed value in code. A state is always a shape, a word and a color, never color alone.
 - Light and dark themes are both first-class. Support Increase Contrast and Reduce Motion. Every control has an accessibility label and is reachable from the keyboard.
-- Distances come from the `Spacing` scale (`Odit/App/Spacing.swift`). Every stack states its spacing and every padding names a step of that scale: no bare number and no default `.padding()`. Lists and forms keep the system metrics, except the lists of the setup: they look like its cards, through `choiceListStyle()` and `choiceRowInsets()`.
+- Distances come from the `Spacing` scale (`Odit/App/Spacing.swift`). Every stack states its spacing and every padding names a step of that scale: no bare number and no default `.padding()`. Lists and forms keep the system metrics.
 - An onboarding step starts at the top of its window, so the title stays at the same place from one step to the next. Only the welcome step is centered.
 - A button is as wide as its title and has no icon in a window. One action is prominent, the others are plain or in a menu. Buttons as wide as the window are for iPhone.
 - Every action exists as a menu item and in the context menu of what it acts on.

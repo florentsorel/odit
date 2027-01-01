@@ -15,13 +15,8 @@ public struct Workspace: Equatable, Sendable {
         queuedRepositoryIDs = choices.queuedRepositoryIDs
     }
 
-    public var selectedOrganizations: [Organization] {
-        organizations.filter(\.isSelected)
-    }
-
     public var auditedRepositories: [Repository] {
-        let selectedIDs = Set(selectedOrganizations.map(\.id))
-        return repositories.filter { $0.isIncluded && selectedIDs.contains($0.organizationID) }
+        repositories.filter(\.isIncluded)
     }
 
     public func repository(id: Repository.ID) -> Repository? {
@@ -33,21 +28,8 @@ public struct Workspace: Equatable, Sendable {
         change(&repositories[index])
     }
 
-    public func repositoryCount(in organizationID: Organization.ID) -> Int {
-        repositories.count { $0.organizationID == organizationID }
-    }
-
     public func auditedRepositories(in organizationID: Organization.ID) -> [Repository] {
         auditedRepositories.filter { $0.organizationID == organizationID }
-    }
-
-    public func selectableRepositoryIDs(matching search: String) -> Set<Repository.ID> {
-        let selectedIDs = Set(selectedOrganizations.map(\.id))
-        return Set(
-            repositories
-                .filter { selectedIDs.contains($0.organizationID) && $0.matches(search: search) }
-                .map(\.id)
-        )
     }
 
     public func findings(matching filter: FindingFilter, search: String = "") -> [Finding] {
@@ -84,11 +66,5 @@ public struct Workspace: Equatable, Sendable {
     public mutating func setTuning(_ tuning: AgentTuning, of agentID: Agent.ID, forFinding id: Finding.ID) {
         guard let index = findings.firstIndex(where: { $0.id == id }) else { return }
         findings[index].setTuning(tuning, of: agentID)
-    }
-
-    public mutating func setIncluded(_ isIncluded: Bool, for ids: Set<Repository.ID>) {
-        for index in repositories.indices where ids.contains(repositories[index].id) {
-            repositories[index].isIncluded = isIncluded
-        }
     }
 }

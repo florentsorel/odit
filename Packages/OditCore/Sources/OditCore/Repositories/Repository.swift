@@ -8,6 +8,7 @@ public struct Repository: Identifiable, Codable, Equatable, Sendable {
     public var mode: AuditMode
     public var isPriority: Bool
     public var lastAudit: Date?
+    public private(set) var lastPush: Date?
     private var tunings: [Agent.ID: AgentTuning]?
     private var privacy: Bool?
 
@@ -32,9 +33,10 @@ public struct Repository: Identifiable, Codable, Equatable, Sendable {
         self.lastAudit = lastAudit
     }
 
-    func withPrivacy(_ isPrivate: Bool) -> Repository {
+    func updated(from entry: GitHubCatalog.Entry) -> Repository {
         var repository = self
-        repository.privacy = isPrivate
+        repository.privacy = entry.isPrivate
+        repository.lastPush = entry.lastPush
         return repository
     }
 

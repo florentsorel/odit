@@ -7,6 +7,7 @@ struct SidebarItemTests {
         .findings(.inProgress),
         .findings(.closed),
         .queue,
+        .allRepositories,
         .repository("acme/payments"),
         .repository("acme/name:with:colons"),
     ])

@@ -14,15 +14,13 @@ struct OrganizationAccessControl: View {
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
             }
-            HStack(spacing: Spacing.related) {
-                if isSignedInWithBrowser {
-                    Button("Give Access on GitHub…", action: openGitHub)
-                }
-                if model.gitHubSignIn.isSignedIn {
-                    RepositoryReloadControl()
-                } else {
-                    OpenSettingsButton(title: "Reconnect…", tab: .gitHub)
-                }
+            if isSignedInWithBrowser {
+                Button("Give Access on GitHub…", action: openGitHub)
+            }
+            if model.gitHubSignIn.isSignedIn {
+                RepositoryReloadControl()
+            } else {
+                OpenSettingsButton(title: "Reconnect…", tab: .gitHub)
             }
             if let error = model.gitHubError {
                 GitHubErrorLabel(error: error)

@@ -32,13 +32,6 @@ struct OnboardingStepTests {
         #expect(OnboardingStep.agent.canContinue(workspace: workspace, gitHubSignIn: .signedOut, agents: agents))
     }
 
-    @Test func organizationsStepNeedsOneOrganization() {
-        var workspace = Fixtures.workspace()
-        #expect(OnboardingStep.organizations.canContinue(workspace: workspace, gitHubSignIn: .signedOut, agents: agents))
-        workspace.organizations[0].isSelected = false
-        #expect(!OnboardingStep.organizations.canContinue(workspace: workspace, gitHubSignIn: .signedOut, agents: agents))
-    }
-
     @Test func repositoriesStepNeedsOneAuditedRepository() {
         var workspace = Fixtures.workspace()
         #expect(OnboardingStep.repositories.canContinue(workspace: workspace, gitHubSignIn: .signedOut, agents: agents))

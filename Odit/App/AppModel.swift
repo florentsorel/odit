@@ -93,6 +93,11 @@ final class AppModel {
         }
     }
 
+    subscript(isIncluded target: RepositoryTarget) -> Bool {
+        get { repository(for: target)?.isIncluded ?? false }
+        set { update(target) { $0.isIncluded = newValue } }
+    }
+
     subscript(modeOf target: RepositoryTarget) -> AuditMode {
         get { repository(for: target)?.mode ?? .automatic }
         set { update(target) { $0.mode = newValue } }

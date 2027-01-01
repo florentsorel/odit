@@ -10,8 +10,7 @@ struct RepositoryReloadControl: View {
             if model.isLoadingRepositories {
                 ProgressView()
                     .controlSize(.small)
-                Text("Loading your repositories…")
-                    .foregroundStyle(.secondary)
+                    .accessibilityLabel("Loading your repositories…")
             }
         }
     }

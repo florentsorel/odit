@@ -2,7 +2,6 @@ public enum OnboardingStep: Int, CaseIterable, Sendable {
     case welcome
     case gitHub
     case agent
-    case organizations
     case repositories
     case schedule
 
@@ -15,7 +14,6 @@ public enum OnboardingStep: Int, CaseIterable, Sendable {
         case .welcome, .schedule: true
         case .gitHub: gitHubSignIn.isSignedIn
         case .agent: agents.contains(where: \.isInstalled)
-        case .organizations: !workspace.selectedOrganizations.isEmpty
         case .repositories: !workspace.auditedRepositories.isEmpty
         }
     }

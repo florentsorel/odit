@@ -16,18 +16,16 @@ struct Sidebar: View {
             Section("Audits") {
                 QueueSidebarRow()
                     .tag(SidebarItem.queue)
+                Label("All Repositories", systemImage: "folder")
+                    .tag(SidebarItem.allRepositories)
             }
-            ForEach(model.workspace.selectedOrganizations) { organization in
+            ForEach(model.workspace.auditedOrganizations) { organization in
                 OrganizationSection(organization: organization)
             }
         }
         .navigationSplitViewColumnWidth(min: Layout.sidebarMinWidth, ideal: Layout.sidebarIdealWidth)
         .safeAreaInset(edge: .bottom) {
-            VStack(alignment: .leading, spacing: 0) {
-                OpenSettingsButton(title: "Choose Repositories…", tab: .repositories)
-                    .padding(.horizontal, Spacing.group)
-                AuditStatusBar()
-            }
+            AuditStatusBar()
         }
     }
 }

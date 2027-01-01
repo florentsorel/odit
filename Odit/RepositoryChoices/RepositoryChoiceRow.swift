@@ -2,12 +2,16 @@ import OditCore
 import SwiftUI
 
 struct RepositoryChoiceRow: View {
-    @Binding var repository: Repository
+    @Environment(AppModel.self) private var model
+    let repository: Repository
 
     var body: some View {
+        @Bindable var model = model
         HStack(spacing: Spacing.related) {
-            Toggle(isOn: $repository.isIncluded) {
+            Toggle(isOn: $model[isIncluded: target]) {
                 Text(verbatim: repository.name)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
             }
             .toggleStyle(.checkbox)
             if repository.isPrivate {
@@ -17,12 +21,20 @@ struct RepositoryChoiceRow: View {
                     .help("Private")
             }
             Spacer()
-            AuditModePicker(mode: $repository.mode)
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
-                .disabled(!repository.isIncluded)
+            if repository.isIncluded {
+                AuditModePicker(mode: $model[modeOf: target])
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .fixedSize()
+            } else if let lastPush = repository.lastPush {
+                Text("Pushed \(lastPush, format: .relative(presentation: .named))")
+                    .foregroundStyle(.secondary)
+            }
         }
-        .choiceRowInsets()
+        .frame(minHeight: Layout.choiceRowMinHeight)
+    }
+
+    private var target: RepositoryTarget {
+        .repository(repository.id)
     }
 }

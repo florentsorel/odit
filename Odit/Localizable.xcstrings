@@ -51,52 +51,22 @@
         }
       }
     },
+    "%lld of %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur %2$lld"
+          }
+        }
+      }
+    },
     "%lld out of 5": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld sur 5"
-          }
-        }
-      }
-    },
-    "%lld repositories": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repository"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repositories"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repo"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repos"
-                }
-              }
-            }
           }
         }
       }
@@ -167,6 +137,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par défaut de l’agent"
+          }
+        }
+      }
+    },
+    "All Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les repos"
           }
         }
       }
@@ -271,6 +251,16 @@
         }
       }
     },
+    "Audited: %lld of %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audités : %1$lld sur %2$lld"
+          }
+        }
+      }
+    },
     "Auditing…": {
       "localizations": {
         "fr": {
@@ -331,12 +321,12 @@
         }
       }
     },
-    "Automatic: Odit picks the repository by itself, at random. Manual: only when you ask.": {
+    "Automatic: Odit picks the repository by itself, at random. Manual: only when you ask. You can change this later in All Repositories.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatique : Odit choisit le repo tout seul, au hasard. Manuel : seulement quand vous le demandez."
+            "value": "Automatique : Odit choisit le repo tout seul, au hasard. Manuel : seulement quand vous le demandez. Vous pourrez changer ces choix plus tard dans Tous les repos."
           }
         }
       }
@@ -367,26 +357,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler"
-          }
-        }
-      }
-    },
-    "Choose Repositories…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisir les repos…"
-          }
-        }
-      }
-    },
-    "Choose organizations": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez les organisations"
           }
         }
       }
@@ -1001,6 +971,16 @@
         }
       }
     },
+    "No Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun repo"
+          }
+        }
+      }
+    },
     "Not installed on this Mac": {
       "localizations": {
         "fr": {
@@ -1087,16 +1067,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odit liste vos organisations et lit vos repos. Il ne pousse jamais : c’est votre agent qui le fait, quand vous demandez un correctif."
-          }
-        }
-      }
-    },
-    "Odit offers the repositories of the organizations you choose. You can change this in Settings.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odit propose les repos des organisations que vous choisissez. Vous pourrez changer dans les réglages."
           }
         }
       }
@@ -1291,6 +1261,16 @@
         }
       }
     },
+    "Pushed %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier push %@"
+          }
+        }
+      }
+    },
     "Queue": {
       "localizations": {
         "fr": {
@@ -1417,16 +1397,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Retirer de la file"
-          }
-        }
-      }
-    },
-    "Repositories": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Repos"
           }
         }
       }
@@ -1647,6 +1617,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Étape %1$lld sur %2$lld"
+          }
+        }
+      }
+    },
+    "Stop Auditing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne plus auditer"
           }
         }
       }

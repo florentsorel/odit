@@ -16,8 +16,9 @@ enum Layout {
     static let inspectorIdealWidth = 360.0
     static let inspectorMaxWidth = 480.0
     static let settingsWidth = 520.0
-    static let settingsOrganizationsHeight = 150.0
-    static let settingsRepositoriesHeight = 300.0
+    static let organizationColumnWidth = 220.0
+    static let choiceColumnHeaderHeight = 40.0
+    static let choiceRowMinHeight = 28.0
     static let scoreColumnWidth = 34.0
     static let rowVerticalPadding = 4.0
 }

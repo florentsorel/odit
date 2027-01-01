@@ -40,13 +40,13 @@ enum Fixtures {
     static func workspace(findings: [Finding] = []) -> Workspace {
         Workspace(
             organizations: [
-                Organization(id: "acme", isSelected: true),
-                Organization(id: "other", isSelected: false),
+                Organization(id: "acme"),
+                Organization(id: "other"),
             ],
             repositories: [
                 Repository(organizationID: "acme", name: "payments"),
                 Repository(organizationID: "acme", name: "tracker", isIncluded: false),
-                Repository(organizationID: "other", name: "tool"),
+                Repository(organizationID: "other", name: "tool", isIncluded: false),
             ],
             findings: findings
         )

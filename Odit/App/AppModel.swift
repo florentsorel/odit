@@ -28,6 +28,7 @@ final class AppModel {
     var isPaused: Bool {
         didSet { defaults.set(isPaused, forKey: DefaultsKey.isPaused) }
     }
+    var settingsTab = SettingsTab.general
     var findingPendingRejection: Finding?
     var selectedFindingID: Finding.ID?
     var sidebarSelection: SidebarItem? {
@@ -90,6 +91,11 @@ final class AppModel {
         case .repository(let id):
             workspace.repository(id: id)
         }
+    }
+
+    subscript(isIncluded target: RepositoryTarget) -> Bool {
+        get { repository(for: target)?.isIncluded ?? false }
+        set { update(target) { $0.isIncluded = newValue } }
     }
 
     subscript(modeOf target: RepositoryTarget) -> AuditMode {

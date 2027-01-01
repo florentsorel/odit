@@ -2,28 +2,9 @@ import OditCore
 import Testing
 
 struct WorkspaceTests {
-    @Test func aRepositoryIsAuditedOnlyWhenIncludedInASelectedOrganization() {
+    @Test func onlyTheChosenRepositoriesAreAudited() {
         #expect(Fixtures.workspace().auditedRepositories.map(\.id) == ["acme/payments"])
-    }
-
-    @Test func selectingAnOrganizationBringsItsRepositories() {
-        var workspace = Fixtures.workspace()
-        workspace.organizations[1].isSelected = true
-        #expect(workspace.auditedRepositories.map(\.id) == ["acme/payments", "other/tool"])
-        #expect(workspace.auditedRepositories(in: "other").map(\.name) == ["tool"])
-    }
-
-    @Test func repositoryCountIgnoresTheChoices() {
-        #expect(Fixtures.workspace().repositoryCount(in: "acme") == 2)
-    }
-
-    @Test func bulkSelectionOnlyTouchesTheGivenRepositories() {
-        var workspace = Fixtures.workspace()
-        workspace.setIncluded(true, for: workspace.selectableRepositoryIDs(matching: "track"))
-        #expect(workspace.auditedRepositories.map(\.id) == ["acme/payments", "acme/tracker"])
-        workspace.setIncluded(false, for: workspace.selectableRepositoryIDs(matching: ""))
-        #expect(workspace.auditedRepositories.isEmpty)
-        #expect(workspace.repositories.first { $0.id == "other/tool" }?.isIncluded == true)
+        #expect(Fixtures.workspace().auditedRepositories(in: "other").isEmpty)
     }
 
     @Test func updatingARepositoryLeavesTheOthersAlone() {
@@ -85,9 +66,9 @@ struct WorkspaceTests {
         workspace.toggleQueue(for: "acme/payments")
         #expect(workspace.isQueued("acme/payments"))
 
-        workspace.organizations[0].isSelected = false
+        workspace.setIncluded(false, for: ["acme/payments"])
         #expect(!workspace.isQueued("acme/payments"))
-        workspace.organizations[0].isSelected = true
+        workspace.setIncluded(true, for: ["acme/payments"])
 
         workspace.toggleQueue(for: "acme/payments")
         #expect(!workspace.isQueued("acme/payments"))

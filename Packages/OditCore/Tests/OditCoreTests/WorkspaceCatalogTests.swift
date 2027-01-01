@@ -3,11 +3,12 @@ import OditCore
 import Testing
 
 struct WorkspaceCatalogTests {
+    private static let lastPush = Date(timeIntervalSince1970: 1_750_000_000)
     private let catalog = GitHubCatalog(
         organizationIDs: ["acme", "new-org"],
         repositories: [
-            GitHubCatalog.Entry(organizationID: "acme", name: "payments"),
-            GitHubCatalog.Entry(organizationID: "acme", name: "brand-new"),
+            GitHubCatalog.Entry(organizationID: "acme", name: "payments", isPrivate: true, lastPush: Self.lastPush),
+            GitHubCatalog.Entry(organizationID: "acme", name: "brand-new", isPrivate: false),
         ]
     )
 
@@ -19,11 +20,25 @@ struct WorkspaceCatalogTests {
         #expect(workspace.auditedRepositories.map(\.id) == ["acme/payments"])
     }
 
+    @Test func privacyFollowsGitHubEvenForAKnownRepository() {
+        var workspace = Fixtures.workspace()
+        #expect(workspace.repository(id: "acme/payments")?.isPrivate == false)
+        workspace.update(from: catalog)
+        #expect(workspace.repository(id: "acme/payments")?.isPrivate == true)
+        #expect(workspace.repository(id: "acme/brand-new")?.isPrivate == false)
+    }
+
+    @Test func lastPushFollowsGitHub() {
+        var workspace = Fixtures.workspace()
+        workspace.update(from: catalog)
+        #expect(workspace.repository(id: "acme/payments")?.lastPush == Self.lastPush)
+        #expect(workspace.repository(id: "acme/brand-new")?.lastPush == nil)
+    }
+
     @Test func whatIsNewIsNotChosen() {
         var workspace = Fixtures.workspace()
         workspace.update(from: catalog)
         #expect(workspace.organizations.map(\.id) == ["acme", "new-org"])
-        #expect(workspace.organizations.map(\.isSelected) == [true, false])
         #expect(workspace.repository(id: "acme/brand-new")?.isIncluded == false)
     }
 
@@ -41,6 +56,11 @@ struct WorkspaceCatalogTests {
         let restored = try Workspace(choices: JSONDecoder().decode(RepositoryChoices.self, from: data), findings: [])
         #expect(restored == workspace)
         #expect(restored.isQueued("acme/payments"))
+    }
+
+    @Test func choicesSavedWithASelectedOrganizationStillLoad() throws {
+        let saved = Data(#"{"organizations":[{"id":"acme","isSelected":true}],"repositories":[]}"#.utf8)
+        #expect(try JSONDecoder().decode(RepositoryChoices.self, from: saved).organizations == [Organization(id: "acme")])
     }
 
     @Test func choicesSavedBeforeTheQueueStillLoad() throws {

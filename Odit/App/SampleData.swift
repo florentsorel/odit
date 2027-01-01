@@ -10,9 +10,9 @@ enum SampleData {
     ]
 
     static let organizations = [
-        Organization(id: "acme-devops", isSelected: true),
-        Organization(id: "acme-apps", isSelected: false),
-        Organization(id: "octocat", isSelected: false),
+        Organization(id: "acme-devops"),
+        Organization(id: "acme-apps"),
+        Organization(id: "octocat"),
     ]
 
     static let repositories = [
@@ -28,12 +28,12 @@ enum SampleData {
         repository("acme-devops", "ci-workflows"),
         repository("acme-devops", "reporting-api"),
         repository("acme-devops", "search-indexer"),
-        repository("acme-apps", "mobile-app"),
-        repository("acme-apps", "newsletter"),
-        repository("acme-apps", "docs-site"),
-        repository("acme-apps", "invoice-check"),
-        repository("octocat", "dotfiles"),
-        repository("octocat", "side-project"),
+        repository("acme-apps", "mobile-app", isIncluded: false),
+        repository("acme-apps", "newsletter", isIncluded: false),
+        repository("acme-apps", "docs-site", isIncluded: false),
+        repository("acme-apps", "invoice-check", isIncluded: false),
+        repository("octocat", "dotfiles", isIncluded: false),
+        repository("octocat", "side-project", isIncluded: false),
     ]
 
     static let findings = [
@@ -114,6 +114,7 @@ enum SampleData {
     private static func repository(
         _ organization: String,
         _ name: String,
+        isIncluded: Bool = true,
         mode: AuditMode = .automatic,
         isPriority: Bool = false,
         auditedHoursAgo: Double? = nil
@@ -121,6 +122,7 @@ enum SampleData {
         Repository(
             organizationID: organization,
             name: name,
+            isIncluded: isIncluded,
             mode: mode,
             isPriority: isPriority,
             lastAudit: auditedHoursAgo.map { Date.now.addingTimeInterval(-$0 * 3600) }

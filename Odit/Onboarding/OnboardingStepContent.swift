@@ -9,7 +9,6 @@ struct OnboardingStepContent: View {
         case .welcome: WelcomeStep()
         case .gitHub: GitHubStep()
         case .agent: AgentStep()
-        case .organizations: OrganizationsStep()
         case .repositories: RepositoriesStep()
         case .schedule: ScheduleStep()
         }

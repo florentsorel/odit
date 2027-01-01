@@ -5,8 +5,12 @@ struct RepositoryCommands: Commands {
 
     var body: some Commands {
         CommandMenu("Repository") {
-            RepositoryMenuItems(target: .selection)
-                .environment(model)
+            Group {
+                RepositoryMenuItems(target: .selection)
+                Divider()
+                ShowRepositoriesButton()
+            }
+            .environment(model)
         }
     }
 }

@@ -16,8 +16,10 @@ struct Sidebar: View {
             Section("Audits") {
                 QueueSidebarRow()
                     .tag(SidebarItem.queue)
+                Label("All Repositories", systemImage: "folder")
+                    .tag(SidebarItem.allRepositories)
             }
-            ForEach(model.workspace.selectedOrganizations) { organization in
+            ForEach(model.workspace.auditedOrganizations) { organization in
                 OrganizationSection(organization: organization)
             }
         }

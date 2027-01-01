@@ -5,11 +5,9 @@ import SwiftUI
 struct SearchField: NSViewRepresentable {
     @Binding var text: String
     let prompt: LocalizedStringResource
-    var controlSize = NSControl.ControlSize.regular
 
     func makeNSView(context: Context) -> NSSearchField {
         let field = FindableSearchField()
-        field.controlSize = controlSize
         field.placeholderString = String(localized: prompt)
         field.delegate = context.coordinator
         return field

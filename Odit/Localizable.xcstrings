@@ -51,52 +51,22 @@
         }
       }
     },
+    "%lld of %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld sur %2$lld"
+          }
+        }
+      }
+    },
     "%lld out of 5": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "%lld sur 5"
-          }
-        }
-      }
-    },
-    "%lld repositories": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repository"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repositories"
-                }
-              }
-            }
-          }
-        },
-        "fr": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repo"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld repos"
-                }
-              }
-            }
           }
         }
       }
@@ -167,6 +137,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Par défaut de l’agent"
+          }
+        }
+      }
+    },
+    "All": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous"
+          }
+        }
+      }
+    },
+    "All Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les repos"
+          }
+        }
+      }
+    },
+    "An organization is missing? GitHub hides it until it gives Odit access.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il manque une organisation ? GitHub la cache tant qu’elle n’a pas donné accès à Odit."
           }
         }
       }
@@ -261,6 +261,16 @@
         }
       }
     },
+    "Audited: %lld of %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audités : %1$lld sur %2$lld"
+          }
+        }
+      }
+    },
     "Auditing…": {
       "localizations": {
         "fr": {
@@ -321,12 +331,12 @@
         }
       }
     },
-    "Automatic: Odit picks the repository by itself, at random. Manual: only when you ask.": {
+    "Automatic: Odit picks the repository by itself, at random. Manual: only when you ask. You can change this later in All Repositories.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Automatique : Odit choisit le repo tout seul, au hasard. Manuel : seulement quand vous le demandez."
+            "value": "Automatique : Odit choisit le repo tout seul, au hasard. Manuel : seulement quand vous le demandez. Vous pourrez changer ces choix plus tard dans Tous les repos."
           }
         }
       }
@@ -357,16 +367,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Annuler"
-          }
-        }
-      }
-    },
-    "Choose organizations": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisissez les organisations"
           }
         }
       }
@@ -741,6 +741,16 @@
         }
       }
     },
+    "Give Access on GitHub…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Donner l’accès sur GitHub…"
+          }
+        }
+      }
+    },
     "Hand to a Remote Agent": {
       "localizations": {
         "fr": {
@@ -971,6 +981,36 @@
         }
       }
     },
+    "No Private Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun repo privé"
+          }
+        }
+      }
+    },
+    "No Public Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun repo public"
+          }
+        }
+      }
+    },
+    "No Repositories": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun repo"
+          }
+        }
+      }
+    },
     "Not installed on this Mac": {
       "localizations": {
         "fr": {
@@ -1151,6 +1191,16 @@
         }
       }
     },
+    "Organizations": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Organisations"
+          }
+        }
+      }
+    },
     "Other Actions": {
       "localizations": {
         "fr": {
@@ -1221,12 +1271,42 @@
         }
       }
     },
+    "Private": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Privé"
+          }
+        }
+      }
+    },
     "Proof": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Preuve"
+          }
+        }
+      }
+    },
+    "Public": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Public"
+          }
+        }
+      }
+    },
+    "Pushed %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier push %@"
           }
         }
       }
@@ -1581,6 +1661,16 @@
         }
       }
     },
+    "Stop Auditing": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ne plus auditer"
+          }
+        }
+      }
+    },
     "Suggested fix": {
       "localizations": {
         "fr": {
@@ -1677,16 +1767,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "La demande a été refusée sur GitHub."
-          }
-        }
-      }
-    },
-    "These are the organizations your GitHub account can read. One with no repository may still have to approve Odit.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Voici les organisations que votre compte GitHub peut lire. Si l’une n’a aucun repo, elle doit peut-être encore approuver Odit."
           }
         }
       }
@@ -1817,6 +1897,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec le compte de la GitHub CLI"
+          }
+        }
+      }
+    },
+    "Visibility": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Visibilité"
           }
         }
       }

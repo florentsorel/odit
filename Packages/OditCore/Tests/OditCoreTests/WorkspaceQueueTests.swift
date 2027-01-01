@@ -3,7 +3,7 @@ import Testing
 
 struct WorkspaceQueueTests {
     private var workspace = Workspace(
-        organizations: [Organization(id: "acme", isSelected: true)],
+        organizations: [Organization(id: "acme")],
         repositories: [
             Repository(organizationID: "acme", name: "a"),
             Repository(organizationID: "acme", name: "b", isPriority: true),

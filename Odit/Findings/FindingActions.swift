@@ -16,8 +16,7 @@ struct FindingActions: View {
             }
             ForEach(finding.status.availableActions, id: \.self) { action in
                 if action == .fixLocally {
-                    FindingActionButton(action: action, target: .finding(finding.id))
-                        .buttonStyle(.borderedProminent)
+                    FindingFixControl(finding: finding)
                 } else {
                     FindingActionButton(action: action, target: .finding(finding.id))
                 }

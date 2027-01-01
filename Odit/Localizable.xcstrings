@@ -391,6 +391,16 @@
         }
       }
     },
+    "Close Finding": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer le constat"
+          }
+        }
+      }
+    },
     "Closed": {
       "localizations": {
         "fr": {
@@ -597,6 +607,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Constats"
+          }
+        }
+      }
+    },
+    "Findings (%lld)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Constats (%lld)"
           }
         }
       }
@@ -821,6 +841,16 @@
         }
       }
     },
+    "Last audit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dernier audit"
+          }
+        }
+      }
+    },
     "Loading your repositories…": {
       "localizations": {
         "fr": {
@@ -891,16 +921,6 @@
         }
       }
     },
-    "Model for the Audits": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modèle pour les audits"
-          }
-        }
-      }
-    },
     "Model for the Fix": {
       "localizations": {
         "fr": {
@@ -931,12 +951,12 @@
         }
       }
     },
-    "No Finding Selected": {
+    "Never": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aucun constat sélectionné"
+            "value": "Jamais"
           }
         }
       }
@@ -1137,6 +1157,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Autre…"
+          }
+        }
+      }
+    },
+    "Past Audits": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audits passés"
           }
         }
       }
@@ -1421,6 +1451,16 @@
         }
       }
     },
+    "Section": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Section"
+          }
+        }
+      }
+    },
     "Security": {
       "localizations": {
         "fr": {
@@ -1437,26 +1477,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tout sélectionner"
-          }
-        }
-      }
-    },
-    "Select a finding to see its proof and decide what to do.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sélectionnez un constat pour voir sa preuve et décider de la suite."
-          }
-        }
-      }
-    },
-    "Select a finding to see its proof, decide what to do and choose the model for its fix.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sélectionnez un constat pour voir sa preuve, décider de la suite et choisir le modèle de son correctif."
           }
         }
       }
@@ -1661,6 +1681,16 @@
         }
       }
     },
+    "Three times more likely to be picked than the others.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois fois plus de chances d’être choisi que les autres."
+          }
+        }
+      }
+    },
     "Ticket created": {
       "localizations": {
         "fr": {
@@ -1687,16 +1717,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "À trier"
-          }
-        }
-      }
-    },
-    "Toggle Inspector": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Afficher ou masquer l’inspecteur"
           }
         }
       }
@@ -1761,12 +1781,12 @@
         }
       }
     },
-    "Used each time %@ audits this repository.": {
+    "Used each time %@ audits this repository. Each finding can have another model for its fix.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Utilisé chaque fois que %@ audite ce repo."
+            "value": "Utilisés chaque fois que %@ audite ce repo. Chaque constat peut avoir un autre modèle pour son correctif."
           }
         }
       }
@@ -1811,16 +1831,6 @@
         }
       }
     },
-    "When the queue is empty, Odit is three times more likely to pick this repository.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quand la file est vide, Odit a trois fois plus de chances de choisir ce repo."
-          }
-        }
-      }
-    },
     "You choose the repositories it audits.": {
       "localizations": {
         "fr": {
@@ -1837,16 +1847,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre connexion a expiré. Reconnectez-vous."
-          }
-        }
-      }
-    },
-    "audited %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "audité %@"
           }
         }
       }
@@ -1986,16 +1986,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS a refusé la modification."
-          }
-        }
-      }
-    },
-    "never audited": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "jamais audité"
           }
         }
       }

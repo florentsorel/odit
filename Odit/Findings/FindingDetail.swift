@@ -14,9 +14,6 @@ struct FindingDetail: View {
                 if finding.status == .rejected {
                     FindingTextSection(title: "Reason for rejection", text: finding.rejectionReason)
                 }
-                if finding.status.availableActions.contains(.fixLocally) {
-                    FindingFixTuning(finding: finding)
-                }
                 FindingActions(finding: finding)
             }
             .frame(maxWidth: .infinity, alignment: .leading)

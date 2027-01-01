@@ -40,12 +40,15 @@ extension AppModel {
     }
 
     func inheritedFixTuning(of finding: Finding) -> InheritedTuning {
-        guard let repository = workspace.repository(id: finding.repositoryID),
-              let profile = AgentProfile.profile(of: selectedAgentID) else {
+        guard let repository = workspace.repository(id: finding.repositoryID) else {
             return .settings(tuning)
         }
-        let chosen = repository.tuning(of: selectedAgentID)
-        return .repository(profile.tuning(chosen, inheriting: tuning, models: selectedAgentModels))
+        return .repository(applied(repository.tuning(of: selectedAgentID), inheriting: tuning))
+    }
+
+    func applied(_ chosen: AgentTuning, inheriting inherited: AgentTuning) -> AgentTuning {
+        AgentProfile.profile(of: selectedAgentID)?
+            .tuning(chosen, inheriting: inherited, models: selectedAgentModels) ?? AgentTuning()
     }
 
     private func detectAgents() {

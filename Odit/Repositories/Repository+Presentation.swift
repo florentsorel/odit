@@ -2,15 +2,14 @@ import Foundation
 import OditCore
 
 extension Repository {
-    func subtitle(queuePosition: Int?) -> String {
-        [organizationID, lastAuditText, queuePosition.map(Self.queueText)]
-            .compactMap(\.self)
-            .joined(separator: " · ")
+    var lastAuditText: String {
+        lastAudit?.formatted(.relative(presentation: .named)) ?? String(localized: "Never")
     }
 
-    private var lastAuditText: String {
-        guard let lastAudit else { return String(localized: "never audited") }
-        return String(localized: "audited \(lastAudit.formatted(.relative(presentation: .named)))")
+    func subtitle(queuePosition: Int?) -> String {
+        [organizationID, queuePosition.map(Self.queueText)]
+            .compactMap(\.self)
+            .joined(separator: " · ")
     }
 
     private static func queueText(position: Int) -> String {

@@ -7,18 +7,17 @@ struct RepositoryAuditChoice: View {
 
     var body: some View {
         @Bindable var model = model
-        HStack(spacing: Spacing.group) {
+        Section {
             AuditModePicker(mode: $model[modeOf: target])
                 .pickerStyle(.segmented)
-                .fixedSize()
-                .help(Text(repository.mode.explanation))
             if repository.mode == .automatic {
-                Toggle("Pick more often", isOn: $model[isPriority: target])
-                    .toggleStyle(.switch)
-                    .controlSize(.mini)
-                    .fixedSize()
-                    .help("When the queue is empty, Odit is three times more likely to pick this repository.")
+                Toggle(isOn: $model[isPriority: target]) {
+                    Text("Pick more often")
+                    Text("Three times more likely to be picked than the others.")
+                }
             }
+        } footer: {
+            Text(repository.mode.explanation)
         }
     }
 

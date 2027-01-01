@@ -11,6 +11,7 @@ struct AgentTuningForm: View {
             AgentTuningFields(tuning: $tuning, inherited: inherited, isNamingModel: $isNamingModel)
         }
         .formStyle(.columns)
+        .fixedSize()
         .modelNameAlert(isPresented: $isNamingModel, tuning: $tuning, inherited: inherited)
     }
 }

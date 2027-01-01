@@ -30,7 +30,6 @@ struct AgentModelPicker: View {
             Text("Other…")
                 .tag(Choice.other)
         }
-        .fixedSize()
     }
 
     private var choice: Binding<Choice> {

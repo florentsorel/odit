@@ -15,6 +15,7 @@ struct AgentStep: View {
             HStack(spacing: Spacing.section) {
                 AgentTuningFields(tuning: $model.tuning, inherited: .agentDefault, isNamingModel: $isNamingModel)
             }
+            .fixedSize()
             .modelNameAlert(isPresented: $isNamingModel, tuning: $model.tuning, inherited: .agentDefault)
             GitHubCommandLineLabel()
         }

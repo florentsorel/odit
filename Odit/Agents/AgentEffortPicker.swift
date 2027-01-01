@@ -16,7 +16,6 @@ struct AgentEffortPicker: View {
                     .tag(AgentEffort?.some(effort))
             }
         }
-        .fixedSize()
     }
 
     private var inheritedEffort: AgentEffort? {

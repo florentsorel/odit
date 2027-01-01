@@ -2,14 +2,12 @@ import OditCore
 import SwiftUI
 
 struct FindingInspectorModifier: ViewModifier {
-    let findingID: Finding.ID?
-    let repositoryID: Repository.ID?
-    @AppStorage(DefaultsKey.isInspectorPresented) private var isPresented = true
+    @Environment(AppModel.self) private var model
 
     func body(content: Content) -> some View {
         content
-            .inspector(isPresented: $isPresented) {
-                FindingInspector(findingID: findingID, repositoryID: repositoryID)
+            .inspector(isPresented: isPresented) {
+                FindingInspector(finding: finding)
                     .inspectorColumnWidth(
                         min: Layout.inspectorMinWidth,
                         ideal: Layout.inspectorIdealWidth,
@@ -17,13 +15,29 @@ struct FindingInspectorModifier: ViewModifier {
                     )
             }
             .toolbar {
-                ToolbarItem {
-                    Button("Toggle Inspector", systemImage: "sidebar.trailing", action: toggle)
+                if finding != nil {
+                    ToolbarItem {
+                        Button("Close Finding", systemImage: "sidebar.trailing", action: close)
+                    }
                 }
             }
     }
 
-    private func toggle() {
-        isPresented.toggle()
+    private var finding: Finding? {
+        model.selectedFindingID.flatMap { model.workspace.finding(id: $0) }
+    }
+
+    private var isPresented: Binding<Bool> {
+        Binding {
+            finding != nil
+        } set: { isPresented in
+            if !isPresented {
+                close()
+            }
+        }
+    }
+
+    private func close() {
+        model.selectedFindingID = nil
     }
 }

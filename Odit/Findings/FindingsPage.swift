@@ -15,7 +15,7 @@ struct FindingsPage: View {
             selection: $model.selectedFindingID
         )
         .searchable(text: $searchText, prompt: Text("Search findings"))
-        .findingInspector(for: model.selectedFindingID)
+        .findingInspector()
         .navigationTitle(Text(filter.title))
     }
 }

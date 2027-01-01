@@ -101,6 +101,7 @@ Everything else is noise: no comment that restates a name, describes a type, exp
 - Distances come from the `Spacing` scale (`Odit/App/Spacing.swift`). Every stack states its spacing and every padding names a step of that scale: no bare number and no default `.padding()`. Lists and forms keep the system metrics.
 - An onboarding step starts at the top of its window, so the title stays at the same place from one step to the next. Only the welcome step is centered.
 - A button is as wide as its title and has no icon in a window. One action is prominent, the others are plain or in a menu. Buttons as wide as the window are for iPhone.
+- The smallest width of the main window comes from its columns (`navigationSplitViewColumnWidth`), never from a `frame(minWidth:)` around them: with one, opening the inspector pushes the sidebar out of the window during the animation.
 - Every action exists as a menu item and in the context menu of what it acts on.
 - Plurals go through the String Catalog (`one` and `other` in both languages), never through a hand-built string.
 - No em dashes in UI copy, comments or docs.

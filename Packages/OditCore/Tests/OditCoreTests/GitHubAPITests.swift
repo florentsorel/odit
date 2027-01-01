@@ -32,6 +32,24 @@ struct GitHubAPITests {
         await #expect(throws: expected) { try await GitHubAPI(transport: transport).login(token: "secret") }
     }
 
+    @Test(arguments: [
+        ("open", false, PullRequestState.open), ("closed", false, .closed), ("closed", true, .merged),
+    ])
+    func aPullRequestHasAState(state: String, merged: Bool, expected: PullRequestState) async throws {
+        let answer = #"{"number":7,"state":"\#(state)","merged":\#(merged),"head":{"sha":"abc"}}"#
+        let transport = StubTransport(["/repos/acme/payments/pulls/7": [.json(answer)]])
+        let page = try #require(URL(string: "https://github.com/acme/payments/pull/7"))
+        let pullRequest = try await GitHubAPI(transport: transport).pullRequest(at: page, token: "secret")
+        #expect(pullRequest == PullRequest(number: 7, state: expected, headCommit: "abc"))
+    }
+
+    @Test func anotherPageIsNotAPullRequest() async throws {
+        let page = try #require(URL(string: "https://github.com/acme/payments/issues/7"))
+        await #expect(throws: GitHubError.unexpected) {
+            try await GitHubAPI(transport: StubTransport([:])).pullRequest(at: page, token: "secret")
+        }
+    }
+
     private func repository(_ owner: String, _ name: String, archived: Bool = false) -> String {
         #"{"name":"\#(name)","owner":{"login":"\#(owner)"},"private":\#(name == "payments"),"archived":\#(archived),"disabled":false,"pushed_at":\#(name == "payments" ? "\"2025-06-15T15:06:40Z\"" : "null")}"#
     }

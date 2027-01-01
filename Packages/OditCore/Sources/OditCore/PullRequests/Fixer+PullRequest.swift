@@ -14,4 +14,13 @@ extension Fixer {
         }
         return try await pullRequests.create(draft, from: fix.branch, in: finding.repositoryID)
     }
+
+    /// Returns whether the fix was kept, because it holds work that the pull request does not have.
+    public func cleanUp(_ finding: Finding, mergedIn pullRequest: PullRequest, token: String) async -> Bool {
+        let keepsFix = await workshop.holdsUnsentWork(finding, missingFrom: pullRequest, token: token)
+        if !keepsFix {
+            await discard(finding)
+        }
+        return keepsFix
+    }
 }

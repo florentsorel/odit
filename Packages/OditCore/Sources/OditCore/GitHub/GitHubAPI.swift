@@ -19,6 +19,13 @@ struct GitHubAPI: Sendable {
         )
     }
 
+    /// The page of a pull request and its address in the API differ by one letter: `/pull/7` and `/pulls/7`.
+    func pullRequest(at page: URL, token: String) async throws -> PullRequest {
+        guard let path = page.path().wholeMatch(of: /\/([^\/]+\/[^\/]+)\/pull\/(\d+)/) else { throw GitHubError.unexpected }
+        let (data, _) = try await get(URL("\(Self.host)/repos/\(path.1)/pulls/\(path.2)", strategy: .url), token: token)
+        return try JSONDecoder.snakeCase.decode(PullRequestResponse.self, from: data).pullRequest
+    }
+
     private func allPages<Item: Decodable & Sendable>(of path: String, token: String) async throws -> [Item] {
         var items: [Item] = []
         var nextURL: URL? = try URL("\(Self.host)/\(path)?per_page=100", strategy: .url)

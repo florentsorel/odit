@@ -19,6 +19,8 @@ struct FindingActions: View {
                 FixReadyView(finding: finding)
             case .pullRequestCreated:
                 PullRequestView(finding: finding)
+            case .fixed where finding.mergedPullRequest != nil:
+                MergedPullRequestView(finding: finding)
             default:
                 Label {
                     Text(finding.status.title)

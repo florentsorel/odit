@@ -20,10 +20,13 @@ struct GitCommandLine: Sendable {
         return result.output
     }
 
-    /// A refused push starts with the address of the repository, and explains the refusal below.
-    private static func reason(in errors: String) -> String {
-        let lines = errors.split(whereSeparator: \.isNewline)
-        return String(lines.first { !$0.hasPrefix("To ") } ?? "").trimmingCharacters(in: .whitespaces)
+    /// A refused push starts with the address of the repository or with empty lines of GitHub, and explains the refusal
+    /// below.
+    static func reason(in errors: String) -> String {
+        errors.split(whereSeparator: \.isNewline)
+            .filter { !$0.hasPrefix("To ") }
+            .map { ($0.hasPrefix("remote:") ? $0.dropFirst("remote:".count) : $0).trimmingCharacters(in: .whitespaces) }
+            .first { !$0.isEmpty } ?? ""
     }
 
     /// The token goes through the environment: an argument is visible to every program of the Mac, and a URL is kept in

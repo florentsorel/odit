@@ -83,6 +83,16 @@ struct PullRequestTests {
         }
     }
 
+    @Test(arguments: [
+        ("fatal: not a git repository\n", "fatal: not a git repository"),
+        ("remote: \nremote: Permission denied to octocat.\nfatal: 403\n", "Permission denied to octocat."),
+        ("To https://github.com/a/b.git\n ! [remote rejected] x -> x (no workflow scope)\n", "! [remote rejected] x -> x (no workflow scope)"),
+        ("", ""),
+    ])
+    func theReasonOfAGitFailureIsFound(errors: String, reason: String) {
+        #expect(GitCommandLine.reason(in: errors) == reason)
+    }
+
     @Test func aBranchStillOnGitHubIsNotUsedAgain() async throws {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, gitHub(fixture))

@@ -29,8 +29,9 @@ extension AppModel {
         selectedAgentModels.first { $0.id == id }?.name ?? id
     }
 
-    func applied(_ tuning: AgentTuning) -> AgentTuning {
-        tuning.keepingEffort(among: efforts(forModel: tuning.model))
+    func tuning(of repository: AgentTuning) -> AgentTuning {
+        AgentProfile.profile(of: selectedAgentID)?
+            .tuning(of: repository, settings: tuning, models: selectedAgentModels) ?? AgentTuning()
     }
 
     func changing(_ tuning: AgentTuning, toModel id: AgentModel.ID?, settings: AgentTuning?) -> AgentTuning {

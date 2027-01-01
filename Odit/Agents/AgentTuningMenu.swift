@@ -19,7 +19,7 @@ struct AgentTuningMenu: View {
     }
 
     private var summary: String {
-        let applied = model.applied(tuning.completed(by: settings))
+        let applied = model.tuning(of: tuning)
         let parts = [applied.model.map(model.modelName), applied.effort?.title].compactMap(\.self)
         return parts.isEmpty ? String(localized: "Agent Default") : parts.joined(separator: " · ")
     }

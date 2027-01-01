@@ -11,7 +11,7 @@ struct MenuBarContent: View {
         Text(model.status.title)
         Text("\(model.workspace.findings(matching: .toTriage).count) findings to triage")
         Divider()
-        Button("Audit Now", action: model.auditNow)
+        AuditNowButton()
         Toggle("Pause Audits", isOn: $model.isPaused)
         Divider()
         Button("Open Odit", action: openOdit)

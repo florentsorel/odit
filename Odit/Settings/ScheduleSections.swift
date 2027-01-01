@@ -17,7 +17,7 @@ struct ScheduleSections: View {
         }
         Section {
             Toggle("Keep auditing when the window is closed", isOn: $schedule.keepsRunningInMenuBar)
-            Toggle("Open Odit at login", isOn: $schedule.opensAtLogin)
+            LoginItemToggle()
         } footer: {
             Text("Odit stays in the menu bar. Nothing runs while the Mac sleeps.")
         }

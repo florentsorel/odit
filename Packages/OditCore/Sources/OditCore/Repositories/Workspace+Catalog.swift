@@ -1,6 +1,10 @@
 extension Workspace {
     public var choices: RepositoryChoices {
-        RepositoryChoices(organizations: organizations, repositories: repositories)
+        RepositoryChoices(
+            organizations: organizations,
+            repositories: repositories,
+            queuedRepositoryIDs: queuedRepositoryIDs
+        )
     }
 
     /// What appears on GitHub is never chosen by itself: an audit spends the plan of the person's agent.

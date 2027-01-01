@@ -1,4 +1,4 @@
-public enum AuditFrequency: String, CaseIterable, Identifiable, Sendable {
+public enum AuditFrequency: String, CaseIterable, Codable, Identifiable, Sendable {
     case every20Minutes
     case hourly
     case every3Hours

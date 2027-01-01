@@ -3,6 +3,8 @@ enum DefaultsKey {
     static let sidebarSelection = "sidebarSelection"
     static let isInspectorPresented = "isInspectorPresented"
     static let selectedAgentID = "selectedAgentID"
+    static let schedule = "schedule"
+    static let isPaused = "isPaused"
     static let agentTunings = "agentTunings"
     static let repositoryChoices = "repositoryChoices"
 }

@@ -6,7 +6,7 @@ enum Layout {
     static let onboardingWidth = 700.0
     static let onboardingHeight = 580.0
     static let welcomeTextWidth = 460.0
-    static let welcomeSymbolSize = 56.0
+    static let welcomeIconSize = 96.0
     static let featureIconWidth = 28.0
     static let cardCornerRadius = 12.0
     static let groupedFormInset = 20.0

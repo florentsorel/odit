@@ -10,6 +10,9 @@ struct FindingDetail: View {
                 FindingHeader(finding: finding)
                 FindingScores(finding: finding)
                 FindingTextSection(title: "Proof", text: finding.proof)
+                if !finding.locations.isEmpty {
+                    FindingLocations(finding: finding)
+                }
                 FindingTextSection(title: "Suggested fix", text: finding.fix)
                 if finding.status == .rejected {
                     FindingTextSection(title: "Reason for rejection", text: finding.rejectionReason)

@@ -2,10 +2,6 @@ import Foundation
 import OditCore
 
 extension Repository {
-    var lastAuditText: String {
-        lastAudit?.formatted(.relative(presentation: .named)) ?? String(localized: "Never")
-    }
-
     func subtitle(queuePosition: Int?) -> String {
         [queuePosition.map(Self.queueText), organizationID]
             .compactMap(\.self)

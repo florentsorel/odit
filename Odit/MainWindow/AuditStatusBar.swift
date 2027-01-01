@@ -5,9 +5,9 @@ struct AuditStatusBar: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Spacing.tight) {
+        VStack(alignment: .leading, spacing: Spacing.related) {
             Label {
-                Text(model.status.title)
+                Text(model.statusTitle)
             } icon: {
                 Image(systemName: model.status.symbolName)
                     .foregroundStyle(model.status == .disconnected ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
@@ -15,9 +15,12 @@ struct AuditStatusBar: View {
             if model.status == .disconnected {
                 OpenSettingsButton(title: "Reconnect…", tab: .gitHub)
             }
-            Text("Sample findings")
-                .font(.callout)
-                .foregroundStyle(.secondary)
+            if let run = model.currentAudit {
+                CurrentAuditView(run: run)
+            }
+            if let error = model.auditError {
+                AuditErrorView(error: error)
+            }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(Spacing.group)

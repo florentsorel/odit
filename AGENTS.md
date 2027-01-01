@@ -2,7 +2,7 @@
 
 Odit is a native macOS app that audits GitHub repositories and production, read-only, with Claude Code. It lists findings (performance, cost, reliability, recurring errors, security), and the person decides what happens to each one: fix it on this Mac, hand it to a remote agent, create a ticket, or reject it.
 
-Status: everything up to the first audit is real. The sign-in, the organizations and the repositories come from GitHub. The agents are the ones found on the Mac. The findings are fictional (`SampleData.swift`), the actions on them only change their status, and no audit runs: Audit Now is disabled until the engine exists. Never show a made-up value as if it were real. The repository choices, the chosen agent, its model and effort, the pace, the pause, the queue, the end of the onboarding and the sidebar selection are saved.
+Status: an audit of the code of one repository is real, from the clone to the saved findings, when the person starts it and with Claude Code only. Nothing starts by itself yet: the pace, the daily limit and the pause are saved but have no effect. Production is not read. A finding can be rejected, marked as fixed or moved back to triage; a fix, a ticket and a remote agent are shown but disabled (`FindingAction.isSupported`). `SampleData.swift` is for the previews only. Never show a made-up value as if it were real. Every choice, the findings and the past audits are saved.
 
 ## What exists
 
@@ -18,13 +18,18 @@ Status: everything up to the first audit is real. The sign-in, the organizations
 - **GitHub tokens**: the client ID is public and lives in `GitHubOAuthApp.swift`. There is no client secret and there must never be one in the repo: the device flow does not need it. Access tokens expire after 8 hours and `GitHubSession` renews them. Tokens go to the Keychain only, never to a file, the defaults or a log. The token of the GitHub CLI is never stored: it is asked from `gh` each time.
 - **Model and effort**: `AgentProfile` holds what differs between agents: the command, where its models come from, its efforts and the arguments that carry both. Codex and Antigravity list their models themselves, so the app never goes stale; the others have aliases that always point to the latest version. A repository can replace the model, the effort or both, for each agent, and follows the settings for the rest. A finding can do the same for its fix, and follows its repository.
 - **What is audited next**: the queue works like a playlist, in the order it was filled. Once it is empty, Odit draws a repository at random among the automatic ones, and a priority one counts three times in the draw. A manual repository is audited only through the queue. The rule is `Workspace.nextRepository`.
+- **What an audit does**: `Auditor` makes a shallow clone in a temporary folder, starts the agent in it, reads its report and deletes the folder. The agent can only read: the adapter (`AuditAdapter`) gives it no shell, no web and no file outside the clone, and the repository cannot bring its own hooks, servers or settings. The GitHub token goes to git through the environment and never reaches the agent.
+- **What the agent is told**: `AuditInstructions.swift`. The task, the method and the limits are the same for everyone. The context is built for each audit: the repository and its commit, what past audits looked at so that this one looks elsewhere, and the known findings with the reason of each rejection so that they do not come back. The report follows `AuditSchema`, in the language of the app.
+- **Findings on disk**: `history.json` in Application Support, readable by the person only. It describes open security problems: never log its content or send it anywhere.
 - **Nothing is audited by default**: a repository is audited only once the person has chosen it, including one that appears on GitHub later.
 - **Agents**: the person picks one of the coding agents found on the Mac (Claude Code, Codex, Gemini CLI, and so on). The agent audits and writes fixes; pushes and pull requests go through `gh`. Each agent gets its own adapter, and an agent is offered for unattended audits only if its command line can be limited to read-only commands.
 - **Distribution**: there is no paid Apple Developer account and there will not be one. Releases are signed ad hoc and never notarized: do not add Developer ID signing or notarization. The release notes tell people how to allow the first launch.
 
 ## What comes next
 
-- The engine, in `Packages/OditCore`: rotation between repositories, findings store, git clones and worktrees, and the Claude Code runs (`claude -p` with a closed list of read-only commands and a JSON schema for the findings). The app, not Claude, writes the files.
+- Automatic audits, at the chosen pace and within the daily limit, with a time limit for each one.
+- The fix of a finding in a worktree, then tickets and remote agents.
+- The other agents, each with its own `AuditAdapter`, and the reading of production.
 
 ## Build
 
@@ -57,7 +62,7 @@ Status: everything up to the first audit is real. The sign-in, the organizations
 - No force unwrap, `try!` or `as!` outside tests.
 - One main type per file. Prefer small value types to class hierarchies.
 - Tests use Swift Testing. A rotation or ordering rule gets a test before it gets a screen.
-- Tests never reach the outside: no network, no Keychain, no `gh`, no real waiting. What touches the outside sits behind a protocol or a closure (`HTTPTransport`, `GitHubAccountStore`, `GitHubCommandLine`, `now`, `sleep`) and tests pass a stub.
+- Tests never reach the outside: no network, no Keychain, no `gh`, no agent, no real waiting. What touches the outside sits behind a protocol or a closure (`HTTPTransport`, `GitHubAccountStore`, `GitHubCommandLine`, `CommandRunner`, `now`, `sleep`) and tests pass a stub. Temporary files and the basic commands of macOS are fine.
 - Log with `os.Logger`. No `print`.
 
 ## Language

@@ -5,8 +5,13 @@ struct AuditCommands: Commands {
 
     var body: some Commands {
         CommandMenu("Audit") {
-            AuditNowButton()
-                .keyboardShortcut(Shortcuts.auditNow)
+            Group {
+                AuditNextButton()
+                StopAuditButton()
+                    .keyboardShortcut(Shortcuts.stopAudit)
+            }
+            .environment(model)
+            Divider()
             Toggle("Pause Audits", isOn: $model.isPaused)
         }
     }

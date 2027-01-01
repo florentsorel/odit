@@ -53,7 +53,7 @@ struct WorkspaceCatalogTests {
         var workspace = Fixtures.workspace()
         workspace.toggleQueue(for: "acme/payments")
         let data = try JSONEncoder().encode(workspace.choices)
-        let restored = try Workspace(choices: JSONDecoder().decode(RepositoryChoices.self, from: data), findings: [])
+        let restored = try Workspace(choices: JSONDecoder().decode(RepositoryChoices.self, from: data), history: AuditHistory())
         #expect(restored == workspace)
         #expect(restored.isQueued("acme/payments"))
     }

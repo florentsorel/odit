@@ -14,12 +14,14 @@ struct RepositoryMenuItems: View {
             Toggle("Pick More Often", isOn: $model[isPriority: target])
                 .disabled(repository?.mode == .manual)
             Divider()
+            AuditNowButton(target: target)
+                .keyboardShortcut(Shortcuts.auditNow)
             Button(action: toggleQueue) {
                 Text(model.isQueued(target) ? "Remove from Queue" : "Add to Queue")
             }
             .keyboardShortcut(Shortcuts.auditNext)
             Divider()
-            Button("Stop Auditing", action: stopAuditing)
+            Button("Remove from Audits", action: stopAuditing)
         }
         .disabled(repository == nil)
     }

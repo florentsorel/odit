@@ -1,0 +1,66 @@
+import Foundation
+@testable import OditCore
+import Testing
+
+struct WorkspaceAuditsTests {
+    private let date = Date(timeIntervalSince1970: 1_800_000_000)
+    private var workspace = Fixtures.workspace(findings: [Fixtures.finding("AUD-0041", title: "No timeout")])
+
+    @Test mutating func newFindingsAreNumberedAfterTheKnownOnes() {
+        record(["No index", "No limit"])
+        #expect(workspace.findings.map(\.id) == ["AUD-0041", "AUD-0042", "AUD-0043"])
+        #expect(workspace.finding(id: "AUD-0042")?.status == .toTriage)
+        #expect(workspace.finding(id: "AUD-0042")?.commit == "abc123")
+    }
+
+    @Test mutating func aKnownFindingIsNotAddedTwice() {
+        record(["no TIMEOUT", "No index"])
+        #expect(workspace.findings.map(\.title) == ["No timeout", "No index"])
+        #expect(workspace.audits.first?.findingCount == 1)
+    }
+
+    @Test mutating func anAuditLeavesTheQueueAndIsRemembered() {
+        workspace.toggleQueue(for: "acme/payments")
+        record([])
+        #expect(workspace.queuedRepositories.isEmpty)
+        #expect(workspace.repository(id: "acme/payments")?.lastAudit == date)
+        #expect(workspace.audits(of: "acme/payments").map(\.summary) == ["summary"])
+        #expect(workspace.audits(of: "acme/tracker").isEmpty)
+    }
+
+    @Test mutating func theNextAuditKnowsThePastOnes() {
+        for number in 1...6 {
+            record([], summary: "part \(number)", at: date.addingTimeInterval(Double(number)))
+        }
+        let request = request()
+        #expect(request.pastSummaries == ["part 6", "part 5", "part 4", "part 3", "part 2"])
+        #expect(request.knownFindings.map(\.title) == ["No timeout"])
+    }
+
+    @Test mutating func scoresStayOnTheScale() {
+        record(["Odd"], impact: 9, effort: 0)
+        #expect(workspace.findings.last?.impact == 5)
+        #expect(workspace.findings.last?.effort == 1)
+    }
+
+    private func request() -> AuditRequest {
+        workspace.auditRequest(for: "acme/payments", agentID: "Claude Code", tuning: AgentTuning(), language: "English")
+    }
+
+    private mutating func record(
+        _ titles: [String],
+        summary: String = "summary",
+        impact: Int = 3,
+        effort: Int = 3,
+        at date: Date? = nil
+    ) {
+        let findings = titles.map {
+            ReportedFinding(
+                title: $0, category: .reliability, severity: .high, impact: impact, exposure: 3, confidence: 3,
+                effort: effort, proof: "proof", fix: "fix", locations: []
+            )
+        }
+        let answer = AgentAnswer(report: AuditReport(summary: summary, findings: findings), model: nil)
+        workspace.record(AuditOutcome(commit: "abc123", answer: answer), of: request(), at: date ?? self.date)
+    }
+}

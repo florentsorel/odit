@@ -20,6 +20,9 @@ final class AppModel {
                 defaults.save(workspace.choices, forKey: DefaultsKey.repositoryChoices)
                 sidebarSelection = workspace.reachable(sidebarSelection)
             }
+            if workspace.history != oldValue.history {
+                saveHistory()
+            }
         }
     }
     var schedule: Schedule {
@@ -41,9 +44,13 @@ final class AppModel {
     var gitHubSignIn: GitHubSignIn
     var gitHubError: GitHubError?
     var isLoadingRepositories = false
+    var currentAudit: AuditRun?
+    var auditError: AuditError?
 
     @ObservationIgnored let gitHub: GitHubSession
     @ObservationIgnored var gitHubTask: Task<Void, Never>?
+    @ObservationIgnored var auditTask: Task<Void, Never>?
+    @ObservationIgnored private let historyStore: (any AuditHistoryStore)?
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "local.odit.Odit", category: "findings")
 
@@ -53,6 +60,7 @@ final class AppModel {
         workspace: Workspace,
         gitHub: GitHubSession,
         gitHubSignIn: GitHubSignIn = .signedOut,
+        historyStore: (any AuditHistoryStore)? = nil,
         defaults: UserDefaults = .standard
     ) {
         self.agents = agents
@@ -63,6 +71,7 @@ final class AppModel {
         self.workspace = workspace
         self.gitHub = gitHub
         self.gitHubSignIn = gitHubSignIn
+        self.historyStore = historyStore
         self.defaults = defaults
         let savedSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
         self.sidebarSelection = workspace.reachable(savedSelection ?? .findings(.toTriage))
@@ -71,7 +80,7 @@ final class AppModel {
     var status: AuditStatus {
         .resolve(
             isSignedIn: gitHubSignIn.isSignedIn || gitHubSignIn == .connecting,
-            isAuditing: false,
+            isAuditing: currentAudit != nil,
             isPaused: isPaused,
             frequency: schedule.frequency
         )
@@ -144,6 +153,15 @@ final class AppModel {
 
     func reject(_ id: Finding.ID, reason: String) {
         apply(.reject, reason: reason, toFinding: id)
+    }
+
+    private func saveHistory() {
+        do {
+            try historyStore?.save(workspace.history)
+        } catch {
+            logger.error("The findings were not saved: \(String(describing: error))")
+            auditError = .notSaved
+        }
     }
 
     private func apply(_ action: FindingAction, reason: String, toFinding id: Finding.ID) {

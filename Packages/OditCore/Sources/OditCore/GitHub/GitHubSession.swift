@@ -48,8 +48,12 @@ public actor GitHubSession {
     }
 
     public func catalog() async throws -> GitHubCatalog {
+        try await api.catalog(token: accessToken())
+    }
+
+    public func accessToken() async throws -> String {
         guard let account else { throw GitHubError.signInExpired }
-        return try await api.catalog(token: accessToken(for: account.credential))
+        return try await accessToken(for: account.credential)
     }
 
     private func accessToken(for credential: GitHubCredential) async throws -> String {

@@ -8,10 +8,14 @@ struct MenuBarContent: View {
 
     var body: some View {
         @Bindable var model = model
-        Text(model.status.title)
+        Text(model.statusTitle)
         Text("\(model.workspace.findings(matching: .toTriage).count) findings to triage")
         Divider()
-        AuditNowButton()
+        if model.currentAudit == nil {
+            AuditNextButton()
+        } else {
+            StopAuditButton()
+        }
         Toggle("Pause Audits", isOn: $model.isPaused)
         Divider()
         Button("Open Odit", action: openOdit)

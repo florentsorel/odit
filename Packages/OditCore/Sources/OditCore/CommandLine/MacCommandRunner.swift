@@ -7,20 +7,47 @@ public struct MacCommandRunner: CommandRunner {
         searchPath = finder.searchPath
     }
 
-    public func output(of path: String, arguments: [String]) async throws -> String? {
-        try await Task.detached { [searchPath] in
-            let process = Process()
-            let output = Pipe()
-            process.executableURL = URL(filePath: path)
-            process.arguments = arguments
-            process.environment = ProcessInfo.processInfo.environment.merging(["PATH": searchPath]) { $1 }
-            process.standardInput = FileHandle.nullDevice
-            process.standardOutput = output
-            process.standardError = FileHandle.nullDevice
-            try process.run()
-            let data = try output.fileHandleForReading.readToEnd() ?? Data()
-            process.waitUntilExit()
-            return process.terminationStatus == 0 ? String(data: data, encoding: .utf8) : nil
-        }.value
+    public func run(_ command: Command) async throws -> CommandResult {
+        try Task.checkCancellation()
+        let streams = try CommandStreams(input: command.input)
+        let process = process(for: command, streams: streams)
+        try await withTaskCancellationHandler {
+            try await waitForExit(of: process)
+        } onCancel: {
+            if process.isRunning { process.terminate() }
+        }
+        try Task.checkCancellation()
+        return CommandResult(
+            status: process.terminationStatus,
+            output: try streams.text(of: streams.output),
+            errors: try streams.text(of: streams.errors)
+        )
+    }
+
+    private func process(for command: Command, streams: CommandStreams) -> Process {
+        let process = Process()
+        process.executableURL = URL(filePath: command.path)
+        process.arguments = command.arguments
+        process.environment = ProcessInfo.processInfo.environment
+            .merging(["PATH": searchPath]) { $1 }
+            .merging(command.environment) { $1 }
+        process.currentDirectoryURL = command.folder
+        process.standardInput = streams.input
+        process.standardOutput = streams.output
+        process.standardError = streams.errors
+        return process
+    }
+
+    private func waitForExit(of process: Process) async throws {
+        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
+            process.terminationHandler = { _ in continuation.resume() }
+            do {
+                try process.run()
+                if Task.isCancelled { process.terminate() }
+            } catch {
+                process.terminationHandler = nil
+                continuation.resume(throwing: error)
+            }
+        }
     }
 }

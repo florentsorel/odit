@@ -15,6 +15,9 @@ struct RepositoryPage: View {
                 ToolbarItem(placement: .primaryAction) {
                     RepositoryQueueControl(target: .repository(repository.id))
                 }
+                ToolbarItem(placement: .primaryAction) {
+                    RepositoryAuditControl(target: .repository(repository.id))
+                }
             }
             .onChange(of: tab, clearSelection)
             .navigationTitle(Text(verbatim: repository.name))

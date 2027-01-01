@@ -11,6 +11,7 @@ struct FixerTests {
         let events = EventRecorder()
         let fix = try await fixer.fix(request, token: "t") { await events.add($0) }
         #expect(fix.branch == "fix/aud-0012-delai-absent-le-client-http-attend")
+        #expect(fix.title == "fix: change the text")
         #expect(fix.summary == "Changed the text.")
         #expect(fix.model == "claude-opus")
         #expect(await events.all == [.downloaded(commit: fix.baseCommit), .edited(path: "main.txt")])
@@ -95,9 +96,10 @@ struct FixerTests {
     }
 
     @Test func theInstructionsDescribeTheProblem() {
-        let text = request.instructions(tools: nil)
+        let text = request.instructions(recentTitles: ["fix: one", "feat: two"], tools: nil)
         #expect(text.contains("Délai absent"))
         #expect(text.contains("in English"))
+        #expect(text.contains("- fix: one\n- feat: two"))
     }
 
     private var request: FixRequest {

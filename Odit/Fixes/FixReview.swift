@@ -4,13 +4,14 @@ import SwiftUI
 
 struct FixReview: View {
     @Environment(AppModel.self) private var model
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     let finding: Finding
     let fix: LocalFix
     @State private var files: [FileDiff]?
     @State private var hasFailed = false
     /// An alert of its own: the one of the main window would open there.
     @State private var pendingDiscard: Finding?
+    @State private var pendingPullRequest: Finding?
 
     var body: some View {
         ScrollView {
@@ -27,15 +28,26 @@ struct FixReview: View {
             ToolbarSpacer(.fixed)
             ToolbarItem {
                 ToolbarTextButton(title: "Discard Fix…", role: .destructive, action: requestDiscard)
+                    .disabled(model.busyFindingIDs.contains(finding.id))
             }
-            ToolbarItem {
-                ToolbarTextButton(title: "Mark as Fixed", action: markAsFixed)
-            }
+            ToolbarSpacer(.fixed)
+            ToolbarItem { pullRequestButton }
         }
         .discardFixAlert(for: $pendingDiscard)
+        .sheet(item: $pendingPullRequest, content: PullRequestSheet.init)
         .task(id: fix, loadChanges)
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             Task { await loadChanges() }
+        }
+    }
+
+    @ViewBuilder private var pullRequestButton: some View {
+        if let url = fix.pullRequest {
+            ToolbarTextButton(title: "Open Pull Request") { openURL(url) }
+        } else {
+            ToolbarTextButton(title: "Create Pull Request…", action: requestPullRequest)
+                .buttonStyle(.borderedProminent)
+                .disabled(model.busyFindingIDs.contains(finding.id))
         }
     }
 
@@ -65,8 +77,7 @@ struct FixReview: View {
         pendingDiscard = finding
     }
 
-    private func markAsFixed() {
-        model.apply(.markAsFixed, toFinding: finding.id)
-        dismiss()
+    private func requestPullRequest() {
+        pendingPullRequest = finding
     }
 }

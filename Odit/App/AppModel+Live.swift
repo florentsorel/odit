@@ -6,8 +6,7 @@ extension AppModel {
     static func live(defaults: UserDefaults = .standard) -> AppModel {
         let choices = defaults.value(RepositoryChoices.self, forKey: DefaultsKey.repositoryChoices)
         let historyStore = FileAuditHistoryStore(file: historyFile)
-        var workspace = Workspace(choices: choices ?? RepositoryChoices(), history: history(from: historyStore))
-        workspace.cancelInterruptedFixes()
+        let workspace = Workspace(choices: choices ?? RepositoryChoices(), history: history(from: historyStore))
         let model = AppModel(
             agents: [],
             selectedAgentID: defaults.string(forKey: DefaultsKey.selectedAgentID) ?? "",
@@ -17,6 +16,7 @@ extension AppModel {
             fixFolders: FixFolders(root: URL.homeDirectory.appending(path: ".odit")),
             defaults: defaults
         )
+        model.workspace.cancelInterruptedFixes()
         model.keepAgentsUpToDate()
         model.restoreGitHubSignIn()
         model.stopRunsWhenQuitting()

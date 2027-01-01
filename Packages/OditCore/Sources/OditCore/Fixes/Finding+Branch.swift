@@ -3,6 +3,10 @@ import Foundation
 extension Finding {
     private static let longestSlug = 40
 
+    var fixBranchPrefix: String {
+        "fix/\(id.lowercased())"
+    }
+
     /// The identifier makes the branch unique, and the title makes it readable on GitHub.
     var fixBranch: String {
         let words = title
@@ -13,6 +17,6 @@ extension Finding {
         for word in words where slug.count + word.count < Self.longestSlug {
             slug += "-\(word)"
         }
-        return "fix/\(id.lowercased())\(slug)"
+        return fixBranchPrefix + slug
     }
 }

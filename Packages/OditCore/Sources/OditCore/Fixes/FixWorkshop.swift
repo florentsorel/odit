@@ -6,17 +6,46 @@ struct FixWorkshop: Sendable {
     let folders: FixFolders
     var remote: @Sendable (Repository.ID) -> String = GitHubRemote.url
 
-    func prepare(_ finding: Finding, token: String) async throws -> String {
+    struct Start: Equatable {
+        let commit: String
+        let branch: String
+        let recentTitles: [String]
+    }
+
+    private static let recentCommitCount = 10
+
+    func prepare(_ finding: Finding, token: String) async throws -> Start {
         try await updateRepository(finding.repositoryID, token: token)
         let commit = try await inRepository(of: finding, ["rev-parse", "refs/remotes/origin/HEAD"]).firstLine
         await discard(finding)
+        let branch = try await freeBranch(for: finding)
         let worktree = folders.worktree(of: finding)
         try createFolder(worktree.deletingLastPathComponent())
         try await inRepository(
             of: finding,
-            ["worktree", "add", "--quiet", "--no-track", "-b", finding.fixBranch, path(worktree), commit]
+            ["worktree", "add", "--quiet", "--no-track", "-b", branch, path(worktree), commit]
         )
-        return commit
+        return Start(commit: commit, branch: branch, recentTitles: try await recentTitles(of: finding, at: commit))
+    }
+
+    func commit(_ finding: Finding, title: String, author: CommitAuthor) async throws {
+        try await inWorktree(of: finding, ["add", "--all"])
+        guard try await !inWorktree(of: finding, ["diff", "--cached", "--name-only", "HEAD"]).isEmpty else { return }
+        try await inWorktree(
+            of: finding,
+            [
+                "-c", "user.name=\(author.displayName)", "-c", "user.email=\(author.email)",
+                "commit", "--quiet", "--message=\(title)",
+            ]
+        )
+    }
+
+    func push(_ finding: Finding, to branch: String, token: String) async throws {
+        try await inWorktree(
+            of: finding,
+            ["push", "--quiet", remote(finding.repositoryID), "HEAD:refs/heads/\(branch)"],
+            token: token
+        )
     }
 
     func changes(of finding: Finding, since commit: String) async throws -> [FileDiff] {
@@ -33,7 +62,42 @@ struct FixWorkshop: Sendable {
         _ = try? await inRepository(of: finding, ["worktree", "remove", "--force", path(worktree)])
         try? FileManager.default.removeItem(at: worktree)
         _ = try? await inRepository(of: finding, ["worktree", "prune"])
-        _ = try? await inRepository(of: finding, ["branch", "--quiet", "-D", finding.fixBranch])
+        for branch in await localBranches(of: finding) {
+            _ = try? await inRepository(of: finding, ["branch", "--quiet", "-D", branch])
+        }
+    }
+
+    private func localBranches(of finding: Finding) async -> [String] {
+        let pattern = "refs/heads/\(finding.fixBranchPrefix)"
+        let branches = try? await inRepository(
+            of: finding,
+            ["for-each-ref", "--format=%(refname:short)", pattern, "\(pattern)-*"]
+        )
+        return branches?.split(separator: "\n").map(String.init) ?? []
+    }
+
+    /// The branch of an earlier pull request can still be on GitHub, where another fix cannot replace it.
+    private func freeBranch(for finding: Finding) async throws -> String {
+        let taken = Set(
+            try await inRepository(
+                of: finding,
+                ["for-each-ref", "--format=%(refname:lstrip=3)", "refs/remotes/origin"]
+            ).split(separator: "\n").map(String.init)
+        )
+        var branch = finding.fixBranch
+        var number = 2
+        while taken.contains(branch) {
+            branch = "\(finding.fixBranch)-\(number)"
+            number += 1
+        }
+        return branch
+    }
+
+    private func recentTitles(of finding: Finding, at commit: String) async throws -> [String] {
+        try await inRepository(
+            of: finding,
+            ["log", "--no-merges", "--format=%s", "--max-count=\(Self.recentCommitCount)", commit]
+        ).split(separator: "\n").map(String.init)
     }
 
     private func updateRepository(_ id: Repository.ID, token: String) async throws {
@@ -71,11 +135,12 @@ struct FixWorkshop: Sendable {
     /// The agent can write in the worktree, so the link to the repository that git keeps there is not trusted: another
     /// one could bring settings that start a program.
     @discardableResult
-    private func inWorktree(of finding: Finding, _ arguments: [String]) async throws -> String {
+    private func inWorktree(of finding: Finding, _ arguments: [String], token: String? = nil) async throws -> String {
         let gitFolder = folders.repository(finding.repositoryID).appending(path: ".git/worktrees/\(finding.id)")
         let worktree = path(folders.worktree(of: finding))
         return try await git.output(
-            ["-C", worktree, "--git-dir", path(gitFolder), "--work-tree", worktree] + arguments
+            ["-C", worktree, "--git-dir", path(gitFolder), "--work-tree", worktree] + arguments,
+            token: token
         )
     }
 

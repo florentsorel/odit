@@ -4,14 +4,18 @@ import Foundation
 public struct LocalFix: Codable, Equatable, Sendable {
     public let branch: String
     public let baseCommit: String
+    /// Missing from the fixes that were written before pull requests existed.
+    public let title: String?
     public let summary: String
     public let agentID: Agent.ID
     public let model: String?
     public let date: Date
+    public internal(set) var pullRequest: URL?
 
     public init(
         branch: String,
         baseCommit: String,
+        title: String? = nil,
         summary: String,
         agentID: Agent.ID,
         model: String?,
@@ -19,6 +23,7 @@ public struct LocalFix: Codable, Equatable, Sendable {
     ) {
         self.branch = branch
         self.baseCommit = baseCommit
+        self.title = title
         self.summary = summary
         self.agentID = agentID
         self.model = model

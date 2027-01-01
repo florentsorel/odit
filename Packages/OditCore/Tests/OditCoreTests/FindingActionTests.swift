@@ -61,10 +61,10 @@ struct FindingActionTests {
         #expect(finding.rejectionReason == "Choix voulu")
     }
 
-    @Test func movingBackToTriageForgetsTheReason() throws {
+    @Test func reopeningForgetsTheReason() throws {
         var finding = Fixtures.finding()
         try finding.apply(.reject, reason: "Choix voulu")
-        try finding.apply(.moveBackToTriage)
+        try finding.apply(.reopen)
         #expect(finding.status == .toTriage)
         #expect(finding.rejectionReason.isEmpty)
     }

@@ -6,7 +6,7 @@ struct FixReadyView: View {
     let finding: Finding
 
     var body: some View {
-        Label("A fix is ready on this Mac. Nothing was sent to GitHub.", systemImage: "checkmark.circle")
+        Label("A fix is ready on this Mac. It has no pull request yet.", systemImage: "checkmark.circle")
             .fixedSize(horizontal: false, vertical: true)
         HStack(spacing: Spacing.related) {
             Button("Review Fix", action: review)

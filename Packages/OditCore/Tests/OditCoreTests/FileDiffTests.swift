@@ -71,6 +71,18 @@ struct FileDiffTests {
         #expect(files[0].hunks[0].lines.map(\.text) == ["-- a comment", "++ b", "diff --git a/x b/x", "end"])
     }
 
+    @Test func anUnusualPathIsReadable() {
+        let files = FileDiff.read(#"""
+        diff --git "a/a \"quoted\" na\303\257ve.txt" "b/a \"quoted\" na\303\257ve.txt"
+        new file mode 100644
+        diff --git "a/one\ttab.txt" b/two.txt
+        rename from "one\ttab.txt"
+        rename to two.txt
+        """#)
+        #expect(files.map(\.path) == [#"a "quoted" naïve.txt"#, "two.txt"])
+        #expect(files.last?.change == .renamed(from: "one\ttab.txt"))
+    }
+
     @Test func noChangeGivesNoFile() {
         #expect(FileDiff.read("").isEmpty)
     }

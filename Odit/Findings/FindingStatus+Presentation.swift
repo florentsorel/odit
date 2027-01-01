@@ -7,6 +7,7 @@ extension FindingStatus {
         case .toTriage: "To triage"
         case .fixingLocally: "Being fixed on this Mac"
         case .fixReady: "Fix to review"
+        case .pullRequestCreated: "Pull request created"
         case .handedToRemoteAgent: "Handed to a Remote Agent"
         case .ticketCreated: "Ticket created"
         case .fixed: "Fixed"

@@ -3,8 +3,8 @@ enum FixSchema {
     {
       "type": "object",
       "additionalProperties": false,
-      "required": ["summary"],
-      "properties": { "summary": { "type": "string" } }
+      "required": ["title", "summary"],
+      "properties": { "title": { "type": "string" }, "summary": { "type": "string" } }
     }
     """
 }

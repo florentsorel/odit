@@ -26,6 +26,9 @@ enum Layout {
     static let scoreColumnWidth = 44.0
     static let fixWindowWidth = 960.0
     static let fixWindowHeight = 720.0
+    static let pullRequestWidth = 600.0
+    static let pullRequestBodyHeight = 200.0
+    static let textEditorInset = 5.0
     static let lineNumberWidth = 36.0
     static let shortCommitLength = 7
     static let auditLogHeight = 240.0

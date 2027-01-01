@@ -16,8 +16,14 @@ struct GitCommandLine: Sendable {
             arguments: arguments,
             environment: environment(token: token)
         ))
-        guard result.hasSucceeded else { throw AuditError.gitFailed(details: result.errors.firstLine) }
+        guard result.hasSucceeded else { throw AuditError.gitFailed(details: Self.reason(in: result.errors)) }
         return result.output
+    }
+
+    /// A refused push starts with the address of the repository, and explains the refusal below.
+    private static func reason(in errors: String) -> String {
+        let lines = errors.split(whereSeparator: \.isNewline)
+        return String(lines.first { !$0.hasPrefix("To ") } ?? "").trimmingCharacters(in: .whitespaces)
     }
 
     /// The token goes through the environment: an argument is visible to every program of the Mac, and a URL is kept in

@@ -4,11 +4,11 @@ import SwiftUI
 struct AgentEffortPicker: View {
     @Binding var effort: AgentEffort?
     let efforts: [AgentEffort]
-    let settings: AgentTuning?
+    let inherited: InheritedTuning
 
     var body: some View {
         Picker("Effort", selection: $effort) {
-            InheritedChoiceLabel(isInSettings: settings == nil, value: inheritedEffort?.title)
+            Text(inherited.title(value: inheritedEffort?.title))
                 .tag(AgentEffort?.none)
             Divider()
             ForEach(efforts, id: \.self) { effort in
@@ -16,10 +16,9 @@ struct AgentEffortPicker: View {
                     .tag(AgentEffort?.some(effort))
             }
         }
-        .fixedSize()
     }
 
     private var inheritedEffort: AgentEffort? {
-        settings?.keepingEffort(among: efforts).effort
+        inherited.tuning.keepingEffort(among: efforts).effort
     }
 }

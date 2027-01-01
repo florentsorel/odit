@@ -5,25 +5,20 @@ struct FindingActions: View {
     let finding: Finding
 
     var body: some View {
-        VStack(spacing: Spacing.related) {
-            if finding.status != .toTriage {
+        VStack(alignment: .leading, spacing: Spacing.related) {
+            if finding.status == .toTriage {
+                FindingTriageActions(finding: finding)
+                    .labelStyle(.titleOnly)
+            } else {
                 Label {
                     Text(finding.status.title)
                 } icon: {
                     Image(systemName: "info.circle")
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            ForEach(finding.status.availableActions, id: \.self) { action in
-                if action == .fixLocally {
-                    FindingActionButton(action: action, target: .finding(finding.id))
-                        .buttonStyle(.borderedProminent)
-                } else {
-                    FindingActionButton(action: action, target: .finding(finding.id))
-                }
+                FindingFollowUpActions(finding: finding)
+                    .labelStyle(.titleOnly)
             }
         }
-        .buttonSizing(.flexible)
-        .controlSize(.large)
+        .fixedSize(horizontal: false, vertical: true)
     }
 }

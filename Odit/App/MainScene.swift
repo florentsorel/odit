@@ -15,7 +15,6 @@ struct MainScene: Scene {
         .defaultLaunchBehavior(isPresentedAtLaunch ? .presented : .suppressed)
         .commands {
             SidebarCommands()
-            InspectorCommands()
             AuditCommands(model: model)
             RepositoryCommands(model: model)
             FindingCommands(model: model)

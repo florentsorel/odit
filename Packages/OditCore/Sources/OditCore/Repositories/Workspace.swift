@@ -81,6 +81,11 @@ public struct Workspace: Equatable, Sendable {
         try findings[index].apply(action, reason: reason)
     }
 
+    public mutating func setTuning(_ tuning: AgentTuning, of agentID: Agent.ID, forFinding id: Finding.ID) {
+        guard let index = findings.firstIndex(where: { $0.id == id }) else { return }
+        findings[index].setTuning(tuning, of: agentID)
+    }
+
     public mutating func setIncluded(_ isIncluded: Bool, for ids: Set<Repository.ID>) {
         for index in repositories.indices where ids.contains(repositories[index].id) {
             repositories[index].isIncluded = isIncluded

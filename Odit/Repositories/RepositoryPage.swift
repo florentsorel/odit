@@ -4,23 +4,39 @@ import SwiftUI
 struct RepositoryPage: View {
     @Environment(AppModel.self) private var model
     let repository: Repository
-    @State private var searchText = ""
+    @State private var tab = RepositoryTab.findings
 
     var body: some View {
-        @Bindable var model = model
-        VStack(spacing: 0) {
-            RepositoryOptions(repository: repository)
-            Divider()
-            FindingsList(
-                findings: model.workspace.findings(in: repository.id, search: searchText),
-                showsRepository: false,
-                isSearching: !searchText.isEmpty,
-                selection: $model.selectedFindingID
-            )
+        content
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    RepositoryTabPicker(tab: $tab, findingCount: findings(search: "").count)
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    RepositoryQueueControl(target: .repository(repository.id))
+                }
+            }
+            .onChange(of: tab, clearSelection)
+            .navigationTitle(Text(verbatim: repository.name))
+            .navigationSubtitle(Text(verbatim: subtitle))
+    }
+
+    @ViewBuilder private var content: some View {
+        switch tab {
+        case .findings: SearchableFindings(showsRepository: false, findings: findings(search:))
+        case .audits: RepositoryAudits(repository: repository)
         }
-        .searchable(text: $searchText, prompt: Text("Search findings"))
-        .findingInspector(for: model.selectedFindingID)
-        .navigationTitle(Text(verbatim: repository.name))
-        .navigationSubtitle(Text(repository.subtitle))
+    }
+
+    private var subtitle: String {
+        repository.subtitle(queuePosition: model.workspace.queuePosition(of: repository.id))
+    }
+
+    private func findings(search: String) -> [Finding] {
+        model.workspace.findings(in: repository.id, search: search)
+    }
+
+    private func clearSelection() {
+        model.selectedFindingID = nil
     }
 }

@@ -29,14 +29,26 @@ extension AppModel {
         selectedAgentModels.first { $0.id == id }?.name ?? id
     }
 
-    func tuning(of repository: AgentTuning) -> AgentTuning {
-        AgentProfile.profile(of: selectedAgentID)?
-            .tuning(of: repository, settings: tuning, models: selectedAgentModels) ?? AgentTuning()
+    func changing(_ tuning: AgentTuning, toModel id: AgentModel.ID?, inherited: AgentTuning) -> AgentTuning {
+        AgentTuning(model: id, effort: tuning.effort)
+            .keepingEffort(among: efforts(forModel: id ?? inherited.model))
     }
 
-    func changing(_ tuning: AgentTuning, toModel id: AgentModel.ID?, settings: AgentTuning?) -> AgentTuning {
-        AgentTuning(model: id, effort: tuning.effort)
-            .keepingEffort(among: efforts(forModel: id ?? settings?.model))
+    subscript(fixTuningOf id: Finding.ID) -> AgentTuning {
+        get { workspace.finding(id: id)?.tuning(of: selectedAgentID) ?? AgentTuning() }
+        set { workspace.setTuning(newValue, of: selectedAgentID, forFinding: id) }
+    }
+
+    func inheritedFixTuning(of finding: Finding) -> InheritedTuning {
+        guard let repository = workspace.repository(id: finding.repositoryID) else {
+            return .settings(tuning)
+        }
+        return .repository(applied(repository.tuning(of: selectedAgentID), inheriting: tuning))
+    }
+
+    func applied(_ chosen: AgentTuning, inheriting inherited: AgentTuning) -> AgentTuning {
+        AgentProfile.profile(of: selectedAgentID)?
+            .tuning(chosen, inheriting: inherited, models: selectedAgentModels) ?? AgentTuning()
     }
 
     private func detectAgents() {

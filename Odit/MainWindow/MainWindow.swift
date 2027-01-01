@@ -11,6 +11,7 @@ struct MainWindow: View {
         } detail: {
             DetailColumn()
         }
+        .findingInspector()
         .sheet(item: $model.findingPendingRejection, content: RejectSheet.init)
     }
 }

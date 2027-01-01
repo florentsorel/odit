@@ -1,7 +1,6 @@
 enum DefaultsKey {
     static let hasCompletedOnboarding = "hasCompletedOnboarding"
     static let sidebarSelection = "sidebarSelection"
-    static let isInspectorPresented = "isInspectorPresented"
     static let selectedAgentID = "selectedAgentID"
     static let schedule = "schedule"
     static let isPaused = "isPaused"

@@ -12,7 +12,7 @@ struct RepositoriesStep: View {
                 subtitle: "Automatic: Odit picks the repository by itself, at random. Manual: only when you ask."
             )
             HStack(spacing: Spacing.related) {
-                SearchField(text: $searchText, prompt: "Filter repositories")
+                SearchField(text: $searchText, prompt: "Filter repositories", controlSize: .large)
                 Button("Select All", action: selectAll)
                 Button("Deselect All", action: deselectAll)
             }

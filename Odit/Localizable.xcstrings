@@ -51,6 +51,16 @@
         }
       }
     },
+    "%@, now %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, actuellement %2$@"
+          }
+        }
+      }
+    },
     "%lld Findings Selected": {
       "localizations": {
         "en": {
@@ -1327,6 +1337,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Correctif en cours : %@"
+          }
+        }
+      }
+    },
+    "Follows New Versions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suit les nouvelles versions"
           }
         }
       }
@@ -2687,6 +2707,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Démarrage de l’agent…"
+          }
+        }
+      }
+    },
+    "Stays on One Version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste sur une version"
           }
         }
       }

@@ -18,9 +18,8 @@ struct AgentModelPicker: View {
             Text(inherited.title(value: inherited.tuning.model.map(model.modelName)))
                 .tag(Choice.inherited)
             Divider()
-            ForEach(model.selectedAgentModels) { model in
-                Text(verbatim: model.name)
-                    .tag(Choice.model(model.id))
+            AgentModelSections(models: model.selectedAgentModels) { model, title in
+                title.tag(Choice.model(model.id))
             }
             if let modelID, !isListed(modelID) {
                 Text(verbatim: modelID)

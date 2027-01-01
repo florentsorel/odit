@@ -1,7 +1,12 @@
 public struct AgentProfile: Sendable {
     enum ModelSource: Sendable {
         case known([AgentModel])
-        case listed(arguments: [String], read: @Sendable (String) -> [AgentModel])
+        case listed(
+            arguments: [String],
+            input: String = "",
+            read: @Sendable (String) -> [AgentModel],
+            otherwise: [AgentModel] = []
+        )
     }
 
     public let id: Agent.ID

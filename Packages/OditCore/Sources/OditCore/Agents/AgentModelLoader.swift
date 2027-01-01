@@ -11,10 +11,11 @@ public struct AgentModelLoader: Sendable {
         switch profile.models {
         case .known(let models):
             return models
-        case .listed(let arguments, let read):
-            guard let path = finder.path(of: profile.command) else { return [] }
-            let output = try? await runner.output(of: path, arguments: arguments)
-            return output.map(read) ?? []
+        case .listed(let arguments, let input, let read, let knownModels):
+            guard let path = finder.path(of: profile.command) else { return knownModels }
+            let result = try? await runner.run(Command(path: path, arguments: arguments, input: input))
+            let models = result.map { $0.hasSucceeded ? read($0.output) : [] } ?? []
+            return models.isEmpty ? knownModels : models
         }
     }
 }

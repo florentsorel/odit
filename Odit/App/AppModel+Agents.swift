@@ -31,12 +31,22 @@ extension AppModel {
         }
     }
 
+    /// An agent updated while Odit runs can have new versions.
+    func reloadSelectedAgentModels() async {
+        let id = selectedAgentID
+        guard let profile = AgentProfile.profile(of: id) else { return }
+        let models = await Self.modelLoader(finder: .mac).models(of: profile)
+        if !models.isEmpty {
+            agentModels[id] = models
+        }
+    }
+
     func efforts(forModel id: AgentModel.ID?) -> [AgentEffort] {
         AgentProfile.profile(of: selectedAgentID)?.efforts(forModel: id, in: selectedAgentModels) ?? []
     }
 
     func modelName(_ id: AgentModel.ID) -> String {
-        selectedAgentModels.first { $0.id == id }?.name ?? id
+        selectedAgentModels.first { $0.id == id }?.fullName ?? id
     }
 
     func changing(_ tuning: AgentTuning, toModel id: AgentModel.ID?, inherited: AgentTuning) -> AgentTuning {
@@ -67,7 +77,11 @@ extension AppModel {
         agents = Agent.detected(by: finder)
         isGitHubCommandLineInstalled = finder.path(of: InstalledGitHubCommandLine.command) != nil
         selectedAgentID = Agent.preferredID(in: agents, current: selectedAgentID) ?? selectedAgentID
-        loadMissingModels(with: AgentModelLoader(finder: finder, runner: MacCommandRunner(finder: finder)))
+        loadMissingModels(with: Self.modelLoader(finder: finder))
+    }
+
+    private static func modelLoader(finder: ExecutableFinder) -> AgentModelLoader {
+        AgentModelLoader(finder: finder, runner: MacCommandRunner(finder: finder))
     }
 
     private func loadMissingModels(with loader: AgentModelLoader) {

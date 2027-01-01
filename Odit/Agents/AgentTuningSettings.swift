@@ -10,6 +10,7 @@ struct AgentTuningSettings: View {
                 .font(.headline)
             AgentTuningForm(tuning: $model.tuning, inherited: .agentDefault)
         }
+        .task(id: model.selectedAgentID, model.reloadSelectedAgentModels)
         VStack(alignment: .leading, spacing: Spacing.related) {
             Text("Fixes")
                 .font(.headline)

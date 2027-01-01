@@ -8,10 +8,14 @@ struct GitHubSignInCard: View {
         switch model.gitHubSignIn {
         case .signedOut:
             GitHubSignedOutView()
-        case .showingCode, .waitingForApproval:
-            GitHubDeviceCodeView()
-        case .signedIn(let method):
-            GitHubSignedInView(method: method)
+        case .connecting:
+            GitHubConnectingView()
+        case .showingCode(let code):
+            GitHubDeviceCodeView(code: code, isWaiting: false)
+        case .waitingForApproval(let code):
+            GitHubDeviceCodeView(code: code, isWaiting: true)
+        case .signedIn(let login, let method):
+            GitHubSignedInView(login: login, method: method)
         }
     }
 }

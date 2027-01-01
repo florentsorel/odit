@@ -2,7 +2,7 @@
 
 Odit is a native macOS app that audits GitHub repositories and production, read-only, with Claude Code. It lists findings (performance, cost, reliability, recurring errors, security), and the person decides what happens to each one: fix it on this Mac, hand it to a remote agent, create a ticket, or reject it.
 
-Status: a mockup. The screens run on fictional data (`AppModel+Sample.swift`). Nothing calls GitHub, Claude or AWS yet. Only the end of the onboarding, the sidebar selection and the inspector visibility are saved.
+Status: GitHub is real, the rest is a mockup. The sign-in, the organizations and the repositories come from GitHub. The findings and the list of agents are fictional (`SampleData.swift`), and no audit runs. The repository choices, the end of the onboarding, the sidebar selection and the inspector visibility are saved.
 
 ## What exists
 
@@ -13,7 +13,9 @@ Status: a mockup. The screens run on fictional data (`AppModel+Sample.swift`). N
 
 ## Decisions
 
-- **GitHub access**: an OAuth App with the device flow (a code to enter on github.com), token in the Keychain. No installation on the organization; an owner approves the app once if the organization restricts third-party apps. The token can also write (`repo` scope has no read-only form): read-only is enforced by the app. The GitHub CLI account and a pasted token are fallbacks.
+- **GitHub access**: an OAuth App with the device flow (a code to enter on github.com). No installation on the organization; an owner approves the app once if the organization restricts third-party apps. The token can also write (`repo` scope has no read-only form): read-only is enforced by the app. The GitHub CLI account and a pasted token are fallbacks.
+- **GitHub tokens**: the client ID is public and lives in `GitHubOAuthApp.swift`. There is no client secret and there must never be one in the repo: the device flow does not need it. Access tokens expire after 8 hours and `GitHubSession` renews them. Tokens go to the Keychain only, never to a file, the defaults or a log. The token of the GitHub CLI is never stored: it is asked from `gh` each time.
+- **Nothing is audited by default**: a repository is audited only once the person has chosen it, including one that appears on GitHub later.
 - **Agents**: the person picks one of the coding agents found on the Mac (Claude Code, Codex, Gemini CLI, and so on). The agent audits and writes fixes; pushes and pull requests go through `gh`. Each agent gets its own adapter, and an agent is offered for unattended audits only if its command line can be limited to read-only commands.
 - **Distribution**: there is no paid Apple Developer account and there will not be one. Releases are signed ad hoc and never notarized: do not add Developer ID signing or notarization. The release notes tell people how to allow the first launch.
 
@@ -51,6 +53,7 @@ Status: a mockup. The screens run on fictional data (`AppModel+Sample.swift`). N
 - No force unwrap, `try!` or `as!` outside tests.
 - One main type per file. Prefer small value types to class hierarchies.
 - Tests use Swift Testing. A rotation or ordering rule gets a test before it gets a screen.
+- Tests never reach the outside: no network, no Keychain, no `gh`, no real waiting. What touches the outside sits behind a protocol or a closure (`HTTPTransport`, `GitHubAccountStore`, `GitHubCommandLine`, `now`, `sleep`) and tests pass a stub.
 - Log with `os.Logger`. No `print`.
 
 ## Language

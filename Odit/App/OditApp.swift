@@ -3,9 +3,7 @@ import SwiftUI
 @main
 struct OditApp: App {
     @AppStorage(DefaultsKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
-    @State private var model = AppModel.sample(
-        isSignedInToGitHub: UserDefaults.standard.bool(forKey: DefaultsKey.hasCompletedOnboarding)
-    )
+    @State private var model = AppModel.live()
 
     var body: some Scene {
         MainScene(model: model, isPresentedAtLaunch: hasCompletedOnboarding)

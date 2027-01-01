@@ -3,6 +3,7 @@ import SwiftUI
 
 struct GitHubSignedInView: View {
     @Environment(AppModel.self) private var model
+    let login: String
     let method: GitHubSignInMethod
 
     var body: some View {
@@ -12,7 +13,7 @@ struct GitHubSignedInView: View {
                 .foregroundStyle(.green)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: Spacing.tight) {
-                Text("Signed in as \(model.accountName)")
+                Text("Signed in as \(login)")
                     .font(.headline)
                 Text(method.title)
                     .foregroundStyle(.secondary)

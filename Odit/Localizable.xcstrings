@@ -391,6 +391,16 @@
         }
       }
     },
+    "Connecting to GitHub…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connexion à GitHub…"
+          }
+        }
+      }
+    },
     "Continue": {
       "localizations": {
         "fr": {
@@ -631,6 +641,46 @@
         }
       }
     },
+    "GitHub cannot be reached. Check your connection and try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub est injoignable. Vérifiez votre connexion et réessayez."
+          }
+        }
+      }
+    },
+    "GitHub does not accept this sign-in. Sign in again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub n’accepte pas cette connexion. Reconnectez-vous."
+          }
+        }
+      }
+    },
+    "GitHub gave an unexpected answer. Try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub a donné une réponse inattendue. Réessayez."
+          }
+        }
+      }
+    },
+    "GitHub has received too many requests from your account. Try again in an hour.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub a reçu trop de requêtes de votre compte. Réessayez dans une heure."
+          }
+        }
+      }
+    },
     "GitHub is disconnected. Audits are on hold.": {
       "localizations": {
         "fr": {
@@ -757,6 +807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dernier audit"
+          }
+        }
+      }
+    },
+    "Loading your repositories…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chargement de vos repos…"
           }
         }
       }
@@ -1151,6 +1211,16 @@
         }
       }
     },
+    "Reload from GitHub": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recharger depuis GitHub"
+          }
+        }
+      }
+    },
     "Repository": {
       "localizations": {
         "fr": {
@@ -1181,12 +1251,12 @@
         }
       }
     },
-    "Sample data": {
+    "Sample findings": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Données d’exemple"
+            "value": "Constats d’exemple"
           }
         }
       }
@@ -1341,12 +1411,52 @@
         }
       }
     },
+    "The GitHub CLI is not signed in. Run gh auth login in Terminal, then try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La GitHub CLI n’est pas connectée. Lancez gh auth login dans le Terminal, puis réessayez."
+          }
+        }
+      }
+    },
+    "The GitHub CLI was not found on this Mac.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La GitHub CLI est introuvable sur ce Mac."
+          }
+        }
+      }
+    },
+    "The Keychain refused access (error %d).": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le Trousseau a refusé l’accès (erreur %d)."
+          }
+        }
+      }
+    },
     "The agent reads the code during audits and writes the fixes you ask for. Odit uses the ones already signed in on this Mac.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "L’agent lit le code pendant les audits et écrit les correctifs que vous demandez. Odit utilise ceux déjà connectés sur ce Mac."
+          }
+        }
+      }
+    },
+    "The code has expired. Start again to get a new one.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le code a expiré. Recommencez pour en obtenir un autre."
           }
         }
       }
@@ -1371,12 +1481,22 @@
         }
       }
     },
-    "These are the organizations your GitHub account can read. You can change this later.": {
+    "The request was refused on GitHub.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce sont les organisations que votre compte GitHub peut lire. Ce choix se modifie plus tard."
+            "value": "La demande a été refusée sur GitHub."
+          }
+        }
+      }
+    },
+    "These are the organizations your GitHub account can read. One with no repository may still have to approve Odit.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voici les organisations que votre compte GitHub peut lire. Si l’une n’a aucun repo, elle doit peut-être encore approuver Odit."
           }
         }
       }
@@ -1507,6 +1627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Vous choisissez les repos qu’il audite."
+          }
+        }
+      }
+    },
+    "Your sign-in has expired. Sign in again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre connexion a expiré. Reconnectez-vous."
           }
         }
       }

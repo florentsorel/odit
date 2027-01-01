@@ -1,6 +1,6 @@
 import Foundation
 
-public struct Repository: Identifiable, Equatable, Sendable {
+public struct Repository: Identifiable, Codable, Equatable, Sendable {
     public let id: String
     public let organizationID: Organization.ID
     public let name: String

@@ -12,6 +12,9 @@ struct GitHubConnectionView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(Spacing.group)
             }
+            if let error = model.gitHubError {
+                GitHubErrorLabel(error: error)
+            }
             if !model.gitHubSignIn.isSignedIn {
                 HStack(spacing: Spacing.related) {
                     Button("Use the GitHub CLI Account", action: useCommandLineAccount)
@@ -25,7 +28,7 @@ struct GitHubConnectionView: View {
     }
 
     private func useCommandLineAccount() {
-        model.signInToGitHub(with: .commandLine)
+        model.signIn(with: .commandLine)
     }
 
     private func showTokenSheet() {

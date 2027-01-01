@@ -9,7 +9,7 @@ struct OrganizationsStep: View {
         VStack(alignment: .leading, spacing: Spacing.group) {
             OnboardingStepHeader(
                 title: "Choose organizations",
-                subtitle: "These are the organizations your GitHub account can read. You can change this later."
+                subtitle: "These are the organizations your GitHub account can read. One with no repository may still have to approve Odit."
             )
             List($model.workspace.organizations) { $organization in
                 OrganizationChoiceRow(
@@ -18,6 +18,10 @@ struct OrganizationsStep: View {
                 )
             }
             .listStyle(.bordered)
+            if let error = model.gitHubError {
+                GitHubErrorLabel(error: error)
+            }
+            RepositoryReloadControl()
         }
     }
 }

@@ -1,4 +1,4 @@
-public enum AuditMode: String, CaseIterable, Identifiable, Sendable {
+public enum AuditMode: String, CaseIterable, Codable, Identifiable, Sendable {
     case automatic
     case manual
 

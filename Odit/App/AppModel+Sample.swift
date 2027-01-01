@@ -2,10 +2,8 @@ import Foundation
 import OditCore
 
 extension AppModel {
-    static func sample(isSignedInToGitHub: Bool = true, defaults: UserDefaults = .standard) -> AppModel {
-        let model = AppModel(
-            accountName: "octocat",
-            deviceCode: "WDJB-MJHT",
+    static func sample(gitHubSignIn: GitHubSignIn = .signedIn(login: "octocat", method: .browser)) -> AppModel {
+        AppModel(
             agents: SampleData.agents,
             selectedAgentID: "Claude Code",
             workspace: Workspace(
@@ -13,11 +11,9 @@ extension AppModel {
                 repositories: SampleData.repositories,
                 findings: SampleData.findings
             ),
-            defaults: defaults
+            gitHub: GitHubSession(store: KeychainGitHubAccountStore(service: "local.odit.Odit.preview")),
+            gitHubSignIn: gitHubSignIn,
+            defaults: UserDefaults(suiteName: "local.odit.Odit.preview") ?? .standard
         )
-        if isSignedInToGitHub {
-            model.signInToGitHub(with: .browser)
-        }
-        return model
     }
 }

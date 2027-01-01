@@ -1,0 +1,36 @@
+import Foundation
+@testable import OditCore
+import Testing
+
+struct GitHubAPITests {
+    @Test func catalogFollowsEveryPageAndSkipsArchivedRepositories() async throws {
+        let next = #"<https://api.github.com/user/repos?per_page=100&page=2>; rel="next", <https://api.github.com/x>; rel="last""#
+        let transport = StubTransport([
+            "/user/orgs": [.json(#"[{"login":"acme"},{"login":"empty"}]"#)],
+            "/user/repos": [
+                .json("[\(repository("acme", "tracker")),\(repository("acme", "old", archived: true))]", headers: ["Link": next]),
+                .json("[\(repository("octocat", "dotfiles")),\(repository("acme", "payments"))]"),
+            ],
+        ])
+        let catalog = try await GitHubAPI(transport: transport).catalog(token: "secret")
+        #expect(catalog.organizationIDs == ["acme", "empty", "octocat"])
+        #expect(catalog.repositories.map(\.name) == ["dotfiles", "payments", "tracker"])
+        #expect(await transport.authorizations(at: "/user/repos") == ["Bearer secret", "Bearer secret"])
+    }
+
+    @Test(arguments: [
+        (401, [:], GitHubError.unauthorized),
+        (403, ["X-RateLimit-Remaining": "0"], .rateLimited),
+        (403, ["X-RateLimit-Remaining": "12"], .unexpected),
+        (429, [:], .rateLimited),
+        (500, [:], .unexpected),
+    ] as [(Int, [String: String], GitHubError)])
+    func refusalsHaveACause(status: Int, headers: [String: String], expected: GitHubError) async {
+        let transport = StubTransport(["/user": [.json("{}", status: status, headers: headers)]])
+        await #expect(throws: expected) { try await GitHubAPI(transport: transport).login(token: "secret") }
+    }
+
+    private func repository(_ owner: String, _ name: String, archived: Bool = false) -> String {
+        #"{"name":"\#(name)","owner":{"login":"\#(owner)"},"archived":\#(archived),"disabled":false}"#
+    }
+}

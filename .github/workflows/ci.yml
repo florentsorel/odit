@@ -22,10 +22,10 @@ jobs:
       - name: Test OditCore
         run: swift test --package-path Packages/OditCore
       - name: Build the disk image
-        run: scripts/build-dmg.sh 0.0.0
+        run: scripts/build-dmg.sh
       - uses: actions/upload-artifact@v7
         with:
           name: Odit-dmg
-          path: build/Odit-0.0.0.dmg
+          path: build/Odit-dev.dmg
           retention-days: 7
           if-no-files-found: error

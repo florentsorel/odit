@@ -11,6 +11,46 @@
         }
       }
     },
+    "%lld files read": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld file read"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld files read"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichier lu"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld fichiers lus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld findings to triage": {
       "localizations": {
         "en": {
@@ -291,6 +331,26 @@
         }
       }
     },
+    "Audit Once With": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auditer une fois avec"
+          }
+        }
+      }
+    },
+    "Audit finished": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audit terminé"
+          }
+        }
+      }
+    },
     "Audit one repository": {
       "localizations": {
         "fr": {
@@ -451,6 +511,16 @@
         }
       }
     },
+    "Close": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fermer"
+          }
+        }
+      }
+    },
     "Close Inspector": {
       "localizations": {
         "fr": {
@@ -577,6 +647,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ignorer"
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminé"
+          }
+        }
+      }
+    },
+    "Download": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement"
+          }
+        }
+      }
+    },
+    "Downloaded at commit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargé au commit"
+          }
+        }
+      }
+    },
+    "Downloading the repository…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Téléchargement du repo…"
           }
         }
       }
@@ -841,6 +951,16 @@
         }
       }
     },
+    "Hides the details": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Masque le détail"
+          }
+        }
+      }
+    },
     "High": {
       "localizations": {
         "fr": {
@@ -1101,6 +1221,16 @@
         }
       }
     },
+    "Not started": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pas commencé"
+          }
+        }
+      }
+    },
     "Nothing Selected": {
       "localizations": {
         "fr": {
@@ -1127,16 +1257,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odit ajoute ici les constats après chaque audit."
-          }
-        }
-      }
-    },
-    "Odit audits the queue first, in the order you fill it.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Odit audite d’abord la file, dans l’ordre où vous la remplissez."
           }
         }
       }
@@ -1461,6 +1581,66 @@
         }
       }
     },
+    "Read %lld files": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %lld file"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Read %lld files"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lecture de %lld fichier"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Lecture de %lld fichiers"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Read the code": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture du code"
+          }
+        }
+      }
+    },
+    "Reading %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de %@"
+          }
+        }
+      }
+    },
     "Reason": {
       "localizations": {
         "fr": {
@@ -1671,6 +1851,26 @@
         }
       }
     },
+    "Searched": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche"
+          }
+        }
+      }
+    },
+    "Searching %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recherche de %@"
+          }
+        }
+      }
+    },
     "Section": {
       "localizations": {
         "fr": {
@@ -1731,6 +1931,26 @@
         }
       }
     },
+    "Show Progress": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voir le suivi"
+          }
+        }
+      }
+    },
+    "Shows the details": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Affiche le détail"
+          }
+        }
+      }
+    },
     "Sign In with GitHub": {
       "localizations": {
         "fr": {
@@ -1777,6 +1997,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Lancer les audits"
+          }
+        }
+      }
+    },
+    "Starting the agent…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Démarrage de l’agent…"
           }
         }
       }
@@ -2117,6 +2347,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "Bienvenue dans Odit"
+          }
+        }
+      }
+    },
+    "What the agent did": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce que l’agent a fait"
+          }
+        }
+      }
+    },
+    "Write the report": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rédaction du rapport"
+          }
+        }
+      }
+    },
+    "Writing the report…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rédaction du rapport…"
           }
         }
       }

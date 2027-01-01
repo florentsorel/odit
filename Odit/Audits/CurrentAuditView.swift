@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct CurrentAuditView: View {
+    @Environment(AppModel.self) private var model
     let run: AuditRun
 
     var body: some View {
@@ -12,7 +13,7 @@ struct CurrentAuditView: View {
                 .monospacedDigit()
                 .foregroundStyle(.secondary)
             Spacer()
-            StopAuditButton()
+            Button("Show Progress", action: model.showCurrentAudit)
         }
     }
 }

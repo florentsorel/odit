@@ -25,7 +25,9 @@ extension AuditRequest {
        - reliability: missing timeouts and retries, leaks, race conditions, swallowed errors, missing health checks.
        - security: missing authentication or authorization, injection, secrets in the code, permissions that are too \
     wide, CI workflows that run untrusted input.
-    4. Try to prove each finding wrong before you keep it: a documented choice, a protection elsewhere in the code, \
+    4. Before each group of reads or searches, say in one short sentence what you look for and why. The person \
+    follows these sentences while you work.
+    5. Try to prove each finding wrong before you keep it: a documented choice, a protection elsewhere in the code, \
     a path that never runs. Drop what you cannot prove.
     """
 
@@ -33,7 +35,7 @@ extension AuditRequest {
     # Report
 
     - Report at most 5 findings, the most valuable ones. Leave style, naming and missing tests out.
-    - title: the problem in ten words at most. It is read in a list.
+    - title: the problem in ten words at most, in plain text. It is read in a list.
     - severity: critical only for what breaks or exposes the product now.
     - impact, exposure, confidence, effort: from 1 to 5. Exposure is how much of the traffic or of the product is \
     touched. Effort 5 is the heaviest fix. You see the code and not production, so lower the confidence of what \
@@ -71,7 +73,7 @@ extension AuditRequest {
     }
 
     private func language(of request: AuditRequest) -> String {
-        "Write the title, the proof, the fix and the summary in \(request.language)."
+        "Write what you say while you work, the title, the proof, the fix and the summary in \(request.language)."
     }
 
     private static func list(_ lines: [String]) -> String {

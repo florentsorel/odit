@@ -6,7 +6,7 @@ extension AuditAdapter {
     static let claudeCode = AuditAdapter(
         arguments: { schema in
             [
-                "--print", "--output-format", "stream-json", "--verbose",
+                "--print", "--output-format", "stream-json", "--verbose", "--include-partial-messages",
                 "--restricted", "--safe-mode", "--strict-mcp-config",
                 "--tools", "Read,Grep,Glob",
                 "--permission-mode", "dontAsk",
@@ -14,8 +14,17 @@ extension AuditAdapter {
                 "--json-schema", schema,
             ]
         },
+        events: claudeCodeEvents,
         read: readClaudeCode
     )
+
+    private static func claudeCodeEvents(in line: String) -> [AuditEvent] {
+        guard let message = try? JSONDecoder.snakeCase.decode(ClaudeCodeActivity.self, from: Data(line.utf8)) else {
+            return []
+        }
+        if message.event?.contentBlock?.name == ClaudeCodeActivity.reportTool { return [.startedReport] }
+        return (message.message?.content ?? []).compactMap(\.auditEvent)
+    }
 
     private static func readClaudeCode(_ result: CommandResult) throws(AuditError) -> AgentAnswer {
         let messages = result.output.split(separator: "\n").compactMap {

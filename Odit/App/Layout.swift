@@ -23,6 +23,9 @@ enum Layout {
     static let choiceColumnHeaderHeight = 40.0
     static let choiceRowMinHeight = 28.0
     static let scoreColumnWidth = 44.0
+    static let shortCommitLength = 7
+    static let auditLogHeight = 240.0
+    static let stepIconWidth = 18.0
     static let listMarkerWidth = 16.0
     static let codeCornerRadius = 6.0
     static let rowVerticalPadding = 4.0

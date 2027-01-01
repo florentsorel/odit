@@ -7,6 +7,8 @@ struct CommandStreams {
     let input: FileHandle
     let output: FileHandle
     let errors: FileHandle
+    /// The command writes at the position of `output`, so the output is followed with a handle of its own.
+    let liveOutput: FileHandle
 
     init(input text: String) throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "command-\(UUID().uuidString)")
@@ -20,11 +22,23 @@ struct CommandStreams {
         input = try FileHandle(forReadingFrom: folder.appending(path: "input"))
         output = try Self.newFile(named: "output", in: folder)
         errors = try Self.newFile(named: "errors", in: folder)
+        liveOutput = try FileHandle(forReadingFrom: folder.appending(path: "output"))
     }
 
     func text(of handle: FileHandle) throws -> String {
         try handle.seek(toOffset: 0)
         return String(decoding: try handle.readToEnd() ?? Data(), as: UTF8.self)
+    }
+
+    func followOutput(_ onLine: (@Sendable (String) async -> Void)?) async throws {
+        guard let onLine else { return }
+        var lines = LineBuffer()
+        while !Task.isCancelled {
+            for line in lines.add(try liveOutput.readToEnd() ?? Data()) {
+                await onLine(line)
+            }
+            try await Task.sleep(for: .milliseconds(200))
+        }
     }
 
     private static func newFile(named name: String, in folder: URL) throws -> FileHandle {

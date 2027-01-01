@@ -7,10 +7,14 @@ public struct MacCommandRunner: CommandRunner {
         searchPath = finder.searchPath
     }
 
-    public func run(_ command: Command) async throws -> CommandResult {
+    public func run(
+        _ command: Command,
+        onLine: (@Sendable (String) async -> Void)?
+    ) async throws -> CommandResult {
         try Task.checkCancellation()
         let streams = try CommandStreams(input: command.input)
         let process = process(for: command, streams: streams)
+        async let _ = streams.followOutput(onLine)
         try await withTaskCancellationHandler {
             try await waitForExit(of: process)
         } onCancel: {

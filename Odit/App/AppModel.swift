@@ -38,6 +38,7 @@ final class AppModel {
         didSet {
             guard sidebarSelection != oldValue else { return }
             selectedFindingID = nil
+            repositoryTab = .findings
             defaults.set(sidebarSelection?.rawValue, forKey: DefaultsKey.sidebarSelection)
         }
     }
@@ -45,6 +46,8 @@ final class AppModel {
     var gitHubError: GitHubError?
     var isLoadingRepositories = false
     var currentAudit: AuditRun?
+    var finishedAudit: FinishedAudit?
+    var repositoryTab = RepositoryTab.findings
     var auditError: AuditError?
 
     @ObservationIgnored let gitHub: GitHubSession

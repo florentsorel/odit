@@ -2,8 +2,6 @@ import OditCore
 import SwiftUI
 
 struct PastAuditRow: View {
-    private static let shortCommitLength = 7
-
     let audit: AuditRecord
 
     var body: some View {
@@ -23,6 +21,6 @@ struct PastAuditRow: View {
     }
 
     private var origin: String {
-        [audit.model ?? audit.agentID, String(audit.commit.prefix(Self.shortCommitLength))].joined(separator: " · ")
+        [audit.model ?? audit.agentID, String(audit.commit.prefix(Layout.shortCommitLength))].joined(separator: " · ")
     }
 }

@@ -12,7 +12,11 @@ public struct Auditor: Sendable {
         self.folder = folder
     }
 
-    public func audit(_ request: AuditRequest, token: String) async throws -> AuditOutcome {
+    public func audit(
+        _ request: AuditRequest,
+        token: String,
+        onEvent: @escaping @Sendable (AuditEvent) async -> Void = { _ in }
+    ) async throws -> AuditOutcome {
         guard let profile = AgentProfile.profile(of: request.agentID), let adapter = profile.audit else {
             throw AuditError.agentNotSupported
         }
@@ -23,12 +27,18 @@ public struct Auditor: Sendable {
         let clone = folder.appending(path: "repository")
         let commit = try await RepositoryCloner(finder: finder, runner: runner)
             .clone(request.repositoryID, token: token, into: clone)
-        let result = try await runner.run(Command(
+        await onEvent(.downloaded(commit: commit))
+        let command = Command(
             path: agentPath,
             arguments: adapter.arguments(AuditSchema.text) + profile.arguments(for: request.tuning),
             folder: clone,
             input: request.instructions(commit: commit)
-        ))
+        )
+        let result = try await runner.run(command) { line in
+            for event in adapter.events(line) {
+                await onEvent(event.relative(to: clone))
+            }
+        }
         var answer = try adapter.read(result)
         answer.report = answer.report.keepingLocations(in: clone)
         return AuditOutcome(commit: commit, answer: answer)

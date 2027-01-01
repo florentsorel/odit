@@ -30,10 +30,21 @@ extension AppModel {
         canStartAudit && nextRepository() != nil
     }
 
-    func auditNow(_ target: RepositoryTarget) {
+    func auditNow(_ target: RepositoryTarget, model: AgentModel.ID? = nil) {
         if canAudit(target), let repository = repository(for: target) {
-            start(repository)
+            start(repository, model: model)
         }
+    }
+
+    func showCurrentAudit() {
+        if let currentAudit {
+            sidebarSelection = .repository(currentAudit.repository.id)
+            repositoryTab = .findings
+        }
+    }
+
+    func finishedAudit(of repositoryID: Repository.ID) -> FinishedAudit? {
+        finishedAudit?.run.repository.id == repositoryID ? finishedAudit : nil
     }
 
     func auditNextRepository() {
@@ -68,13 +79,17 @@ extension AppModel {
         return workspace.nextRepository(using: &generator)
     }
 
-    private func start(_ repository: Repository) {
+    private func start(_ repository: Repository, model: AgentModel.ID? = nil) {
+        let run = AuditRun(repository: repository, start: .now)
         auditError = nil
-        currentAudit = AuditRun(repository: repository, start: .now)
-        let request = request(for: repository)
+        finishedAudit = nil
+        currentAudit = run
+        repositoryTab = .findings
+        let request = request(for: repository, model: model)
         auditTask = Task {
             do {
-                try await audit(request)
+                let findingCount = try await audit(request)
+                finishedAudit = FinishedAudit(run: currentAudit ?? run, end: .now, findingCount: findingCount)
             } catch {
                 if !Task.isCancelled { auditError = AuditError(error) }
             }
@@ -82,18 +97,25 @@ extension AppModel {
         }
     }
 
-    private func audit(_ request: AuditRequest) async throws {
+    private func audit(_ request: AuditRequest) async throws -> Int {
         let finder = ExecutableFinder.mac
         let auditor = Auditor(finder: finder, runner: MacCommandRunner(finder: finder), folder: Self.auditFolder)
-        let outcome = try await auditor.audit(request, token: gitHub.accessToken())
-        workspace.record(outcome, of: request, at: .now)
+        let outcome = try await auditor.audit(request, token: gitHub.accessToken()) { [weak self] event in
+            await self?.follow(event)
+        }
+        return workspace.record(outcome, of: request, at: .now)
     }
 
-    private func request(for repository: Repository) -> AuditRequest {
-        workspace.auditRequest(
+    private func follow(_ event: AuditEvent) {
+        currentAudit?.progress.add(event)
+    }
+
+    private func request(for repository: Repository, model: AgentModel.ID?) -> AuditRequest {
+        let usual = applied(repository.tuning(of: selectedAgentID), inheriting: tuning)
+        return workspace.auditRequest(
             for: repository.id,
             agentID: selectedAgentID,
-            tuning: applied(repository.tuning(of: selectedAgentID), inheriting: tuning),
+            tuning: applied(AgentTuning(model: model), inheriting: usual),
             language: Self.reportLanguage
         )
     }

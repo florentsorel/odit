@@ -58,6 +58,30 @@ struct AuditorTests {
         #expect(!FileManager.default.fileExists(atPath: folder.path()))
     }
 
+    @Test func thePersonFollowsTheAudit() async throws {
+        let clone = folder.appending(path: "repository").path()
+        let output = """
+        {"type":"assistant","message":{"content":[{"type":"text","text":"I start with the client."}]}}
+        {"type":"assistant","message":{"content":[{"type":"tool_use","name":"Grep","input":{"pattern":"timeout"}},\
+        {"type":"tool_use","name":"Read","input":{"file_path":"\(clone)/main.go"}}]}}
+        {"type":"user","message":{"content":[{"type":"tool_result","content":"secret content"}]}}
+        {"type":"user","message":{"content":"plain"}}
+        {"type":"stream_event","event":{"type":"content_block_start","content_block":{"type":"tool_use",\
+        "name":"StructuredOutput","input":{}}}}
+        \(ClaudeCodeAnswer.success().output)
+        """
+        let events = EventRecorder()
+        _ = try await auditor(StubAuditRunner(files: ["main.go"], agent: CommandResult(output: output)))
+            .audit(request, token: "t") { await events.add($0) }
+        #expect(await events.all == [
+            .downloaded(commit: "abc123"),
+            .said("I start with the client."),
+            .searched(pattern: "timeout"),
+            .read(path: "main.go"),
+            .startedReport,
+        ])
+    }
+
     @Test func aFailedCloneStopsTheAudit() async throws {
         let runner = StubAuditRunner(clone: CommandResult(status: 128, errors: "fatal: not found\nmore"))
         await #expect(throws: AuditError.cloneFailed(details: "fatal: not found")) {

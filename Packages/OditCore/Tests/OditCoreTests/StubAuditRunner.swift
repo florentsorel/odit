@@ -14,13 +14,17 @@ actor StubAuditRunner: CommandRunner {
         self.agent = agent
     }
 
-    func run(_ command: Command) async throws -> CommandResult {
+    func run(_ command: Command, onLine: (@Sendable (String) async -> Void)?) async throws -> CommandResult {
         commands.append(command)
         if command.arguments.first == "clone" {
             try writeFiles(in: URL(filePath: command.arguments.last!))
             return clone
         }
-        return command.arguments.contains("rev-parse") ? CommandResult(output: "abc123\n") : agent
+        if command.arguments.contains("rev-parse") { return CommandResult(output: "abc123\n") }
+        for line in agent.output.split(separator: "\n") {
+            await onLine?(String(line))
+        }
+        return agent
     }
 
     private func writeFiles(in folder: URL) throws {

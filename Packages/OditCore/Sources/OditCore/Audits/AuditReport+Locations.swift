@@ -13,11 +13,9 @@ extension AuditReport {
 
 extension SourceLocation {
     fileprivate func checked(in clone: URL) -> SourceLocation? {
-        let root = clone.resolvingSymlinksInPath().path(percentEncoded: false)
-        let url = path.hasPrefix("/") ? URL(filePath: path) : clone.appending(path: path)
-        let file = url.resolvingSymlinksInPath().path(percentEncoded: false)
-        let prefix = root.hasSuffix("/") ? root : root + "/"
-        guard file.hasPrefix(prefix), FileManager.default.fileExists(atPath: file) else { return nil }
-        return SourceLocation(path: String(file.dropFirst(prefix.count)), line: max(line, 1))
+        guard let relativePath = clone.relativePath(of: path),
+              FileManager.default.fileExists(atPath: clone.appending(path: relativePath).path(percentEncoded: false))
+        else { return nil }
+        return SourceLocation(path: relativePath, line: max(line, 1))
     }
 }

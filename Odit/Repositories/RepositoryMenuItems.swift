@@ -16,18 +16,13 @@ struct RepositoryMenuItems: View {
             Divider()
             AuditNowButton(target: target)
                 .keyboardShortcut(Shortcuts.auditNow)
-            Button(action: toggleQueue) {
-                Text(model.isQueued(target) ? "Remove from Queue" : "Add to Queue")
-            }
-            .keyboardShortcut(Shortcuts.auditNext)
+            AuditWithModelMenu(target: target)
+            QueueButton(target: target)
+                .keyboardShortcut(Shortcuts.auditNext)
             Divider()
             Button("Remove from Audits", action: stopAuditing)
         }
         .disabled(repository == nil)
-    }
-
-    private func toggleQueue() {
-        model.toggleQueue(for: target)
     }
 
     private func stopAuditing() {

@@ -7,11 +7,11 @@ struct AuditWithModelMenu: View {
 
     var body: some View {
         Menu("Audit Once With") {
-            ForEach(model.selectedAgentModels) { agentModel in
+            AgentModelSections(models: model.selectedAgentModels) { agentModel, title in
                 Button {
                     model.auditNow(target, model: agentModel.id)
                 } label: {
-                    Text(verbatim: agentModel.name)
+                    title
                 }
             }
         }

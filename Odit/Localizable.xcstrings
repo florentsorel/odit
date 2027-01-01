@@ -1331,6 +1331,16 @@
         }
       }
     },
+    "Follows New Versions": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suit les nouvelles versions"
+          }
+        }
+      }
+    },
     "Found on this Mac": {
       "localizations": {
         "fr": {
@@ -2687,6 +2697,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Démarrage de l’agent…"
+          }
+        }
+      }
+    },
+    "Stays on One Version": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reste sur une version"
           }
         }
       }

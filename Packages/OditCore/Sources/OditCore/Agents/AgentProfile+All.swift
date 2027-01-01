@@ -8,9 +8,15 @@ extension AgentProfile {
     private static let claudeCode = AgentProfile(
         id: "Claude Code",
         command: "claude",
-        models: .known(["Fable", "Opus", "Sonnet", "Haiku"].map { name in
-            AgentModel(id: name.lowercased(), name: name, efforts: [.low, .medium, .high, .veryHigh, .maximum])
-        }),
+        models: .listed(
+            arguments: [
+                "--print", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
+                "--restricted", "--safe-mode", "--strict-mcp-config", "--no-session-persistence",
+            ],
+            input: AgentModel.claudeCodeQuestion,
+            read: AgentModel.readClaudeCodeAnswer,
+            otherwise: AgentModel.claudeCodeAliases
+        ),
         efforts: [.low, .medium, .high, .veryHigh, .maximum],
         effortArguments: { ["--effort", $0.rawValue] },
         audit: .claudeCode,

@@ -8,7 +8,7 @@ struct AuditInstructionsTests {
             .instructions(commit: "abc123")
         #expect(instructions.contains("acme/payments, at commit abc123"))
         #expect(instructions.contains("in French"))
-        #expect(instructions.components(separatedBy: "  - none").count == 3)
+        #expect(instructions.components(separatedBy: "  - none").count == 4)
     }
 
     @Test func theAgentKnowsWhatWasAlreadySaid() throws {
@@ -23,6 +23,21 @@ struct AuditInstructionsTests {
         #expect(instructions.contains("- No cache (rejected, because: On purpose)"))
         #expect(instructions.contains("- No timeout (toTriage)"))
         #expect(instructions.contains("- Looked at the client."))
+    }
+
+    @Test func theAgentChecksWhatWasFixed() throws {
+        var fixed = Finding(
+            id: "AUD-0001", title: "No timeout", repositoryID: "acme/payments", category: .reliability,
+            severity: .high, impact: 3, exposure: 3, confidence: 3, effort: 3, proof: "proof", fix: "fix",
+            locations: [SourceLocation(path: "client.go", line: 12)]
+        )
+        try fixed.apply(.markAsFixed)
+        let instructions = AuditRequest(repositoryID: "acme/payments", agentID: "Claude Code", knownFindings: [fixed])
+            .instructions(commit: "abc123")
+        let sections = instructions.components(separatedBy: "to check at the end only")
+        #expect(sections.count == 2)
+        #expect(!sections[0].contains("No timeout"))
+        #expect(sections[1].contains("- No timeout (it was in client.go:12)"))
     }
 
     @Test func theSchemaIsValidAndLeavesProductionErrorsOut() throws {

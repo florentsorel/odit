@@ -29,6 +29,8 @@ extension AuditRequest {
     follows these sentences while you work.
     5. Try to prove each finding wrong before you keep it: a documented choice, a protection elsewhere in the code, \
     a path that never runs. Drop what you cannot prove.
+    6. Once this audit is complete, and not before, look at the findings the team says it has fixed. Report one again \
+    only if the problem is still there. This is an extra step: an audit that only does this one is not done.
     """
 
     private static let report = """
@@ -68,7 +70,9 @@ extension AuditRequest {
         \(Self.list(pastSummaries))
         - Findings already known. Do not report them again, even in other words. A rejected one is a choice of the \
         team:
-        \(Self.list(knownFindings.map(\.knownLine)))
+        \(Self.list(knownFindings.filter { $0.status != .fixed }.map(\.knownLine)))
+        - Findings the team says it has fixed, to check at the end only:
+        \(Self.list(knownFindings.filter { $0.status == .fixed }.map(\.fixedLine)))
         """
     }
 
@@ -85,5 +89,10 @@ extension Finding {
     fileprivate var knownLine: String {
         let reason = rejectionReason.isEmpty ? "" : ", because: \(rejectionReason)"
         return "\(title) (\(status.rawValue)\(reason))"
+    }
+
+    fileprivate var fixedLine: String {
+        let places = locations.map { "\($0.path):\($0.line)" }.joined(separator: ", ")
+        return places.isEmpty ? title : "\(title) (it was in \(places))"
     }
 }

@@ -19,6 +19,13 @@ struct WorkspaceAuditsTests {
         #expect(workspace.audits.first?.findingCount == 1)
     }
 
+    @Test(arguments: [(FindingAction.markAsFixed, 2), (.reject, 1)])
+    mutating func onlyAFixedFindingCanComeBack(action: FindingAction, expected: Int) throws {
+        try workspace.apply(action, reason: "On purpose", toFinding: "AUD-0041")
+        record(["No timeout"])
+        #expect(workspace.findings.count == expected)
+    }
+
     @Test mutating func anAuditLeavesTheQueueAndIsRemembered() {
         workspace.toggleQueue(for: "acme/payments")
         record([])

@@ -47,8 +47,13 @@ extension Workspace {
         return newFindings.count
     }
 
+    /// A fixed finding can come back: the fix may not have worked. A rejected one cannot.
+    private func knownTitles(in repositoryID: Repository.ID) -> Set<String> {
+        Set(findings.filter { $0.repositoryID == repositoryID && $0.status != .fixed }.map { $0.title.lowercased() })
+    }
+
     private func newFindings(in outcome: AuditOutcome, of repositoryID: Repository.ID) -> [Finding] {
-        let knownTitles = Set(findings.filter { $0.repositoryID == repositoryID }.map { $0.title.lowercased() })
+        let knownTitles = knownTitles(in: repositoryID)
         let firstNumber = (findings.compactMap(\.number).max() ?? 0) + 1
         return outcome.answer.report.findings
             .filter { !knownTitles.contains($0.title.lowercased()) }

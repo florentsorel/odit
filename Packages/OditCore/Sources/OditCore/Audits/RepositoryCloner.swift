@@ -26,6 +26,14 @@ struct RepositoryCloner: Sendable {
         return commit
     }
 
+    func files(in clone: URL) async throws -> [String] {
+        let output = try await runner.output(
+            of: finder.path(of: "git") ?? Self.systemGit,
+            arguments: ["-C", clone.path(percentEncoded: false), "ls-files"]
+        )
+        return output?.split(separator: "\n").map(String.init) ?? []
+    }
+
     /// The token goes through the environment: an argument is visible to every program of the Mac, and a URL is kept in
     /// the clone. The settings of the person are left out, because they can start hooks and filters.
     private static func environment(token: String) -> [String: String] {

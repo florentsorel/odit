@@ -40,6 +40,12 @@ struct AuditInstructionsTests {
         #expect(sections[1].contains("- No timeout (it was in client.go:12)"))
     }
 
+    @Test func aLongListOfFilesIsCut() {
+        let tools = ToolInstructions(text: "Only read.", files: (1...1200).map { "file\($0)" })
+        #expect(tools.section.contains("file1000\n(and 200 more)"))
+        #expect(!tools.section.contains("file1001"))
+    }
+
     @Test func theSchemaIsValidAndLeavesProductionErrorsOut() throws {
         let schema = try #require(JSONSerialization.jsonObject(with: Data(AuditSchema.text.utf8)) as? [String: Any])
         #expect(schema["required"] as? [String] == ["summary", "findings"])

@@ -26,6 +26,15 @@ struct AuditProgressTests {
         #expect(progress.entries.map(\.content) == [.searched(patterns: ["x", "y"])])
     }
 
+    @Test func aSentenceInPiecesIsOneEntry() {
+        let pieces = progress(.continued("\n"), .continued("I look"), .continued(" for."), .read(path: "a"))
+        #expect(pieces.entries.map(\.content) == [.said("I look for."), .read(paths: ["a"])])
+    }
+
+    @Test func theTextOfTheReportIsLeftOut() {
+        #expect(progress(.startedReport, .continued("\"findings\": []")).entries.isEmpty)
+    }
+
     @Test func aFileReadTwiceCountsOnce() {
         #expect(progress(.read(path: "a"), .said("Again."), .read(path: "a")).readFileCount == 1)
     }

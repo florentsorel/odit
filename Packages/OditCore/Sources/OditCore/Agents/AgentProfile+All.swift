@@ -1,0 +1,53 @@
+extension AgentProfile {
+    public static let all = [claudeCode, codex, geminiCLI, antigravity, cursor]
+
+    public static func profile(of id: Agent.ID) -> AgentProfile? {
+        all.first { $0.id == id }
+    }
+
+    private static let claudeCode = AgentProfile(
+        id: "Claude Code",
+        command: "claude",
+        models: .known(["Fable", "Opus", "Sonnet", "Haiku"].map { name in
+            AgentModel(id: name.lowercased(), name: name, efforts: [.low, .medium, .high, .veryHigh, .maximum])
+        }),
+        efforts: [.low, .medium, .high, .veryHigh, .maximum],
+        effortArguments: { ["--effort", $0.rawValue] }
+    )
+
+    private static let codex = AgentProfile(
+        id: "Codex",
+        command: "codex",
+        models: .listed(arguments: ["debug", "models"], read: AgentModel.readCodexCatalog),
+        efforts: [.low, .medium, .high, .veryHigh],
+        effortArguments: { ["--config", "model_reasoning_effort=\"\($0.rawValue)\""] }
+    )
+
+    private static let geminiCLI = AgentProfile(
+        id: "Gemini CLI",
+        command: "gemini",
+        models: .known([
+            AgentModel(id: "pro", name: "Pro"),
+            AgentModel(id: "flash", name: "Flash"),
+            AgentModel(id: "flash-lite", name: "Flash Lite"),
+        ]),
+        efforts: [],
+        effortArguments: { _ in [] }
+    )
+
+    private static let antigravity = AgentProfile(
+        id: "Antigravity",
+        command: "agy",
+        models: .listed(arguments: ["models"], read: AgentModel.readAntigravityList),
+        efforts: [.low, .medium, .high],
+        effortArguments: { ["--effort", $0.rawValue] }
+    )
+
+    private static let cursor = AgentProfile(
+        id: "Cursor Agent",
+        command: "cursor-agent",
+        models: .known([]),
+        efforts: [],
+        effortArguments: { _ in [] }
+    )
+}

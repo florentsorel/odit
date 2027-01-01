@@ -4,7 +4,7 @@ enum Layout {
     static let mainWindowDefaultWidth = 1180.0
     static let mainWindowDefaultHeight = 740.0
     static let onboardingWidth = 700.0
-    static let onboardingHeight = 580.0
+    static let onboardingHeight = 620.0
     static let welcomeTextWidth = 460.0
     static let welcomeSymbolSize = 56.0
     static let featureIconWidth = 28.0
@@ -17,5 +17,6 @@ enum Layout {
     static let inspectorMaxWidth = 480.0
     static let settingsWidth = 480.0
     static let scoreColumnWidth = 34.0
+    static let formRowHeight = 28.0
     static let rowVerticalPadding = 4.0
 }

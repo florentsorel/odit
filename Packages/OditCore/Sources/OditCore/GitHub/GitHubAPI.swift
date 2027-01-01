@@ -7,7 +7,7 @@ struct GitHubAPI: Sendable {
 
     func login(token: String) async throws -> String {
         let (data, _) = try await get(URL("\(Self.host)/user", strategy: .url), token: token)
-        return try JSONDecoder.gitHub.decode(AccountResponse.self, from: data).login
+        return try JSONDecoder.snakeCase.decode(AccountResponse.self, from: data).login
     }
 
     func catalog(token: String) async throws -> GitHubCatalog {
@@ -24,7 +24,7 @@ struct GitHubAPI: Sendable {
         var nextURL: URL? = try URL("\(Self.host)/\(path)?per_page=100", strategy: .url)
         while let url = nextURL {
             let (data, response) = try await get(url, token: token)
-            items += try JSONDecoder.gitHub.decode([Item].self, from: data)
+            items += try JSONDecoder.snakeCase.decode([Item].self, from: data)
             nextURL = response.nextPageURL
         }
         return items

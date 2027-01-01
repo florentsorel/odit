@@ -17,5 +17,6 @@ struct RepositoryChoiceRow: View {
                 .fixedSize()
                 .disabled(!repository.isIncluded)
         }
+        .choiceRowInsets()
     }
 }

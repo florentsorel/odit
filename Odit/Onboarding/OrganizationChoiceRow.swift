@@ -15,6 +15,6 @@ struct OrganizationChoiceRow: View {
             Text("\(repositoryCount) repositories")
                 .foregroundStyle(.secondary)
         }
-        .padding(.vertical, Layout.rowVerticalPadding)
+        .choiceRowInsets()
     }
 }

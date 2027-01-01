@@ -541,16 +541,6 @@
         }
       }
     },
-    "Filter": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Filtrer"
-          }
-        }
-      }
-    },
     "Filter repositories": {
       "localizations": {
         "fr": {

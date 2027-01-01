@@ -17,7 +17,7 @@ struct OrganizationsStep: View {
                     repositoryCount: model.workspace.repositoryCount(in: organization.id)
                 )
             }
-            .listStyle(.bordered)
+            .choiceListStyle()
             if let error = model.gitHubError {
                 GitHubErrorLabel(error: error)
             }

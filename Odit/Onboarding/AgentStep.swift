@@ -2,7 +2,6 @@ import SwiftUI
 
 struct AgentStep: View {
     @Environment(AppModel.self) private var model
-    @State private var isNamingModel = false
 
     var body: some View {
         @Bindable var model = model
@@ -12,11 +11,17 @@ struct AgentStep: View {
                 subtitle: "The agent reads the code during audits and writes the fixes you ask for. Odit uses the account it is already signed in to."
             )
             AgentPicker()
-            HStack(spacing: Spacing.section) {
-                AgentTuningFields(tuning: $model.tuning, inherited: .agentDefault, isNamingModel: $isNamingModel)
+            Grid(alignment: .leading, horizontalSpacing: Spacing.group, verticalSpacing: Spacing.related) {
+                AgentTuningRow(title: "Audits", tuning: $model.tuning)
+                GridRow {
+                    Color.clear
+                        .gridCellUnsizedAxes([.horizontal, .vertical])
+                    SameTuningToggle()
+                }
+                if !model.usesAuditTuningForFixes {
+                    AgentTuningRow(title: "Fixes", tuning: $model.fixTuning)
+                }
             }
-            .fixedSize()
-            .modelNameAlert(isPresented: $isNamingModel, tuning: $model.tuning, inherited: .agentDefault)
             GitHubCommandLineLabel()
         }
     }

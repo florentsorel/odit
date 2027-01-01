@@ -15,7 +15,7 @@ extension AppModel {
             gitHub: GitHubSession(store: KeychainGitHubAccountStore(service: "local.odit.Odit")),
             defaults: defaults
         )
-        model.detectAgents()
+        model.keepAgentsUpToDate()
         model.restoreGitHubSignIn()
         return model
     }

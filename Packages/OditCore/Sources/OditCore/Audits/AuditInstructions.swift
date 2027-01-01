@@ -38,8 +38,13 @@ extension AuditRequest {
     - impact, exposure, confidence, effort: from 1 to 5. Exposure is how much of the traffic or of the product is \
     touched. Effort 5 is the heaviest fix. You see the code and not production, so lower the confidence of what \
     depends on real traffic.
-    - proof: what you read and why it is a problem. Say when a figure is an estimate, and how you got it.
-    - fix: the change you suggest, in a few sentences.
+    - proof: start with one sentence on what goes wrong and for whom. Then show why in a short list, one fact per \
+    item. Add a code excerpt of a few lines only if it makes the problem obvious. Say when a figure is an estimate, \
+    and how you got it.
+    - fix: the change you suggest, as a short list of steps.
+    - Write proof and fix in Markdown: short paragraphs, lists, `code` for every name taken from the code, fenced \
+    blocks for excerpts. No heading, table or link. The reader has a narrow panel and little time: about 120 words for \
+    the proof, 60 for the fix.
     - locations: the files and lines that prove the finding, with paths relative to the root of the repository.
     - summary: one or two sentences on what you looked at, so that the next audit can look elsewhere.
     """

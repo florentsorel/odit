@@ -12,15 +12,24 @@ enum Layout {
     static let groupedFormInset = 20.0
     static let sidebarMinWidth = 200.0
     static let sidebarIdealWidth = 240.0
+    static let sidebarMaxWidth = 320.0
+    static let contentMinWidth = 360.0
     static let inspectorMinWidth = 300.0
     static let inspectorIdealWidth = 360.0
-    static let inspectorMaxWidth = 480.0
     static let settingsWidth = 520.0
     static let organizationColumnIdealWidth = 250.0
     static let organizationColumnWidths = 220.0...300.0
     static let resizerGrabWidth = 9.0
     static let choiceColumnHeaderHeight = 40.0
     static let choiceRowMinHeight = 28.0
-    static let scoreColumnWidth = 34.0
+    static let scoreColumnWidth = 44.0
+    static let listMarkerWidth = 16.0
+    static let codeCornerRadius = 6.0
     static let rowVerticalPadding = 4.0
+
+    /// The inspector does not respect the minimum width of the list next to it: it crushes the list, or pushes the
+    /// window out of its bounds.
+    static func inspectorMaxWidth(windowWidth: Double) -> Double {
+        max(windowWidth - sidebarMaxWidth - contentMinWidth, inspectorIdealWidth)
+    }
 }

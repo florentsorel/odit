@@ -871,6 +871,16 @@
         }
       }
     },
+    "Impact × reach × confidence ÷ effort. The highest scores are worth fixing first.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Impact × étendue × confiance ÷ effort. Les scores les plus élevés sont à corriger en premier."
+          }
+        }
+      }
+    },
     "In Progress": {
       "localizations": {
         "fr": {
@@ -1627,6 +1637,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Comme dans les réglages (%@)"
+          }
+        }
+      }
+    },
+    "Score": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Score"
           }
         }
       }

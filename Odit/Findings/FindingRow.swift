@@ -7,11 +7,7 @@ struct FindingRow: View {
 
     var body: some View {
         HStack(spacing: Spacing.related) {
-            Text(finding.score, format: .number)
-                .font(.title3)
-                .monospacedDigit()
-                .frame(width: Layout.scoreColumnWidth, alignment: .trailing)
-                .accessibilityLabel(Text("Score \(finding.score)"))
+            FindingScoreBadge(score: finding.score)
             VStack(alignment: .leading, spacing: Spacing.tight) {
                 Text(verbatim: finding.title)
                 if showsRepository {

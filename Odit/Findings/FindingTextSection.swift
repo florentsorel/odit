@@ -8,8 +8,7 @@ struct FindingTextSection: View {
         VStack(alignment: .leading, spacing: Spacing.related) {
             Text(title)
                 .font(.headline)
-            Text(verbatim: text)
-                .textSelection(.enabled)
+            MarkdownText(markdown: text)
         }
     }
 }

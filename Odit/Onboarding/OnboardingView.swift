@@ -46,6 +46,6 @@ struct OnboardingView: View {
 
 #Preview {
     OnboardingView()
-        .environment(AppModel.sample(isSignedInToGitHub: false))
+        .environment(AppModel.sample(gitHubSignIn: .signedOut))
         .frame(width: Layout.onboardingWidth, height: Layout.onboardingHeight)
 }

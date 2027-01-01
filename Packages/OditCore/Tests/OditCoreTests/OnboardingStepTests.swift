@@ -19,10 +19,10 @@ struct OnboardingStepTests {
 
     @Test func gitHubStepWaitsForTheSignIn() {
         let workspace = Fixtures.workspace()
-        for signIn in [GitHubSignIn.signedOut, .showingCode, .waitingForApproval] {
+        for signIn in [GitHubSignIn.signedOut, .connecting, .showingCode(Fixtures.deviceCode), .waitingForApproval(Fixtures.deviceCode)] {
             #expect(!OnboardingStep.gitHub.canContinue(workspace: workspace, gitHubSignIn: signIn, agents: agents))
         }
-        #expect(OnboardingStep.gitHub.canContinue(workspace: workspace, gitHubSignIn: .signedIn(.token), agents: agents))
+        #expect(OnboardingStep.gitHub.canContinue(workspace: workspace, gitHubSignIn: .signedIn(login: "octocat", method: .token), agents: agents))
     }
 
     @Test func agentStepNeedsAnInstalledAgent() {

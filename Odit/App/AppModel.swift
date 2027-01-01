@@ -5,11 +5,16 @@ import os
 
 @Observable
 final class AppModel {
-    let accountName: String
-    let deviceCode: String
     let agents: [Agent]
     var selectedAgentID: Agent.ID
-    var workspace: Workspace
+    var workspace: Workspace {
+        didSet {
+            if workspace.choices != oldValue.choices {
+                choicesStore.save(workspace.choices)
+                sidebarSelection = workspace.reachable(sidebarSelection)
+            }
+        }
+    }
     var schedule = Schedule()
     var isPaused = false
     var findingPendingRejection: Finding?
@@ -22,27 +27,33 @@ final class AppModel {
         }
     }
     private(set) var isAuditing = false
-    private(set) var gitHubSignIn = GitHubSignIn.signedOut
+    var gitHubSignIn: GitHubSignIn
+    var gitHubError: GitHubError?
+    var isLoadingRepositories = false
 
+    @ObservationIgnored let gitHub: GitHubSession
+    @ObservationIgnored var gitHubTask: Task<Void, Never>?
+    @ObservationIgnored private let choicesStore: RepositoryChoicesStore
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "local.odit.Odit", category: "findings")
 
     init(
-        accountName: String,
-        deviceCode: String,
         agents: [Agent],
         selectedAgentID: Agent.ID,
         workspace: Workspace,
+        gitHub: GitHubSession,
+        gitHubSignIn: GitHubSignIn = .signedOut,
         defaults: UserDefaults = .standard
     ) {
-        self.accountName = accountName
-        self.deviceCode = deviceCode
         self.agents = agents
         self.selectedAgentID = selectedAgentID
         self.workspace = workspace
+        self.gitHub = gitHub
+        self.gitHubSignIn = gitHubSignIn
+        self.choicesStore = RepositoryChoicesStore(defaults: defaults)
         self.defaults = defaults
-        self.sidebarSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
-            ?? .findings(.toTriage)
+        let savedSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
+        self.sidebarSelection = workspace.reachable(savedSelection ?? .findings(.toTriage))
     }
 
     var installedAgents: [Agent] {
@@ -51,7 +62,7 @@ final class AppModel {
 
     var status: AuditStatus {
         .resolve(
-            isSignedIn: gitHubSignIn.isSignedIn,
+            isSignedIn: gitHubSignIn.isSignedIn || gitHubSignIn == .connecting,
             isAuditing: isAuditing,
             isPaused: isPaused,
             frequency: schedule.frequency
@@ -119,29 +130,6 @@ final class AppModel {
         } catch {
             logger.error("Action \(String(describing: action)) refused on \(id): \(String(describing: error))")
         }
-    }
-
-    func startGitHubSignIn() {
-        gitHubSignIn = .showingCode
-    }
-
-    /// Placeholder until the OAuth device flow exists: no browser opens, the approval arrives by itself.
-    func openGitHubForApproval() {
-        gitHubSignIn = .waitingForApproval
-        Task {
-            try? await Task.sleep(for: .seconds(2))
-            if gitHubSignIn == .waitingForApproval {
-                gitHubSignIn = .signedIn(.browser)
-            }
-        }
-    }
-
-    func signInToGitHub(with method: GitHubSignInMethod) {
-        gitHubSignIn = .signedIn(method)
-    }
-
-    func signOutOfGitHub() {
-        gitHubSignIn = .signedOut
     }
 
     /// Placeholder until the engine exists: the audit only shows its status for a moment.

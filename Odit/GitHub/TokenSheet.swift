@@ -29,7 +29,7 @@ struct TokenSheet: View {
     }
 
     private func useToken() {
-        model.signInToGitHub(with: .token)
+        model.signIn(with: .token(token.trimmingCharacters(in: .whitespacesAndNewlines)))
         dismiss()
     }
 

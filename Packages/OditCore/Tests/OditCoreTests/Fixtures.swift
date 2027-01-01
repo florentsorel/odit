@@ -1,6 +1,15 @@
+import Foundation
 import OditCore
 
 enum Fixtures {
+    static let deviceCode = DeviceCode(
+        userCode: "ABCD-1234",
+        verificationURL: URL(string: "https://github.com/login/device")!,
+        secret: "secret",
+        expiresAt: .distantFuture,
+        pollingInterval: 5
+    )
+
     static func finding(
         _ id: String = "AUD-0001",
         title: String = "Client HTTP sans timeout",

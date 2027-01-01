@@ -1,4 +1,4 @@
-public struct Organization: Identifiable, Equatable, Sendable {
+public struct Organization: Identifiable, Codable, Equatable, Sendable {
     public let id: String
     public var isSelected: Bool
 

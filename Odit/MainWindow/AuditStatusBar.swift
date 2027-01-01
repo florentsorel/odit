@@ -17,7 +17,7 @@ struct AuditStatusBar: View {
                     Text("Reconnect…")
                 }
             }
-            Text("Sample data")
+            Text("Sample findings")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }

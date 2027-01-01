@@ -7,6 +7,16 @@ extension AppModel {
         set { agentTunings[selectedAgentID] = newValue.isEmpty ? nil : newValue }
     }
 
+    var usesAuditTuningForFixes: Bool {
+        get { fixTunings[selectedAgentID] == nil }
+        set { fixTunings[selectedAgentID] = newValue ? nil : tuning }
+    }
+
+    var fixTuning: AgentTuning {
+        get { fixTunings[selectedAgentID] ?? tuning }
+        set { fixTunings[selectedAgentID] = newValue }
+    }
+
     var selectedAgentModels: [AgentModel] {
         agentModels[selectedAgentID] ?? []
     }
@@ -40,6 +50,7 @@ extension AppModel {
     }
 
     func inheritedFixTuning(of finding: Finding) -> InheritedTuning {
+        guard usesAuditTuningForFixes else { return .settings(fixTuning) }
         guard let repository = workspace.repository(id: finding.repositoryID) else {
             return .settings(tuning)
         }

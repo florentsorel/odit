@@ -5,6 +5,7 @@ enum DefaultsKey {
     static let schedule = "schedule"
     static let isPaused = "isPaused"
     static let agentTunings = "agentTunings"
+    static let fixTunings = "fixTunings"
     static let repositoryChoices = "repositoryChoices"
     static let showsAuditDetails = "showsAuditDetails"
     static let organizationColumnWidth = "organizationColumnWidth"

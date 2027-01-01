@@ -14,6 +14,10 @@ final class AppModel {
     var agentTunings: [Agent.ID: AgentTuning] {
         didSet { defaults.save(agentTunings, forKey: DefaultsKey.agentTunings) }
     }
+    /// An agent without an entry uses the same model and effort for the fixes as for the audits.
+    var fixTunings: [Agent.ID: AgentTuning] {
+        didSet { defaults.save(fixTunings, forKey: DefaultsKey.fixTunings) }
+    }
     var workspace: Workspace {
         didSet {
             if workspace.choices != oldValue.choices {
@@ -70,6 +74,7 @@ final class AppModel {
         self.agents = agents
         self.selectedAgentID = selectedAgentID
         self.agentTunings = defaults.value([Agent.ID: AgentTuning].self, forKey: DefaultsKey.agentTunings) ?? [:]
+        self.fixTunings = defaults.value([Agent.ID: AgentTuning].self, forKey: DefaultsKey.fixTunings) ?? [:]
         self.schedule = defaults.value(Schedule.self, forKey: DefaultsKey.schedule) ?? Schedule()
         self.isPaused = defaults.bool(forKey: DefaultsKey.isPaused)
         self.workspace = workspace

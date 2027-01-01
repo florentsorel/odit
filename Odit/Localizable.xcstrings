@@ -871,6 +871,16 @@
         }
       }
     },
+    "Fixes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correctifs"
+          }
+        }
+      }
+    },
     "Found on this Mac": {
       "localizations": {
         "fr": {
@@ -2357,6 +2367,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Utiliser le compte de la GitHub CLI"
+          }
+        }
+      }
+    },
+    "Use the same model and effort for fixes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Utiliser le même modèle et le même effort pour les correctifs"
           }
         }
       }

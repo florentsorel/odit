@@ -8,7 +8,7 @@ struct OnboardingFooter: View {
     let advance: () -> Void
 
     var body: some View {
-        HStack {
+        HStack(spacing: Spacing.related) {
             Text("Step \(step.number) of \(OnboardingStep.allCases.count)")
                 .foregroundStyle(.secondary)
             Spacer()
@@ -23,6 +23,7 @@ struct OnboardingFooter: View {
             .disabled(!canContinue)
         }
         .controlSize(.large)
-        .padding()
+        .padding(.horizontal, Spacing.pageMargin)
+        .padding(.vertical, Spacing.group)
     }
 }

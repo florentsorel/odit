@@ -24,7 +24,7 @@ struct RepositoryOptions: View {
         }
         .formStyle(.columns)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
+        .padding(Spacing.group)
     }
 
     private var target: RepositoryTarget {

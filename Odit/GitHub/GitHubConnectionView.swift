@@ -6,18 +6,17 @@ struct GitHubConnectionView: View {
     @State private var isShowingTokenSheet = false
 
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: Spacing.group) {
             GroupBox {
                 GitHubSignInCard()
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .padding()
+                    .padding(Spacing.group)
             }
             if !model.gitHubSignIn.isSignedIn {
-                HStack {
+                HStack(spacing: Spacing.related) {
                     Button("Use the GitHub CLI Account", action: useCommandLineAccount)
                     Button("Use a Token…", action: showTokenSheet)
                 }
-                .padding(.top)
             }
         }
         .sheet(isPresented: $isShowingTokenSheet) {

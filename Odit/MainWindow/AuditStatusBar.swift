@@ -5,7 +5,7 @@ struct AuditStatusBar: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: Spacing.tight) {
             Label {
                 Text(model.status.title)
             } icon: {
@@ -22,6 +22,6 @@ struct AuditStatusBar: View {
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding()
+        .padding(Spacing.group)
     }
 }

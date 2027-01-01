@@ -11,9 +11,8 @@ struct OnboardingView: View {
     var body: some View {
         VStack(spacing: 0) {
             OnboardingStepContent(step: step)
-                .frame(maxWidth: Layout.onboardingContentWidth)
-                .padding()
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: step.contentAlignment)
+                .padding(Spacing.pageMargin)
             Divider()
             OnboardingFooter(step: step, canContinue: canContinue, back: goBack, advance: advance)
         }

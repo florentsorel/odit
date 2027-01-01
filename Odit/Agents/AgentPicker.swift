@@ -17,7 +17,7 @@ struct AgentPicker: View {
             .pickerStyle(.radioGroup)
             .labelsHidden()
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .padding(Spacing.group)
         }
     }
 }

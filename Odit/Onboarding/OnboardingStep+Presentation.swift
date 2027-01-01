@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 import OditCore
 
 extension OnboardingStep {
@@ -8,5 +8,9 @@ extension OnboardingStep {
         case .schedule: "Start Auditing"
         default: "Continue"
         }
+    }
+
+    var contentAlignment: Alignment {
+        self == .welcome ? .center : .topLeading
     }
 }

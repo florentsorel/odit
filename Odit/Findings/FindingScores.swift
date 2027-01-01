@@ -5,7 +5,7 @@ struct FindingScores: View {
     let finding: Finding
 
     var body: some View {
-        Grid(alignment: .leading) {
+        Grid(alignment: .leading, horizontalSpacing: Spacing.group, verticalSpacing: Spacing.group) {
             GridRow {
                 FindingScoreCell(title: "Impact", value: finding.impact)
                 FindingScoreCell(title: "Reach", value: finding.exposure)

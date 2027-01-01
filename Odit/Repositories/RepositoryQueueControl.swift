@@ -5,7 +5,7 @@ struct RepositoryQueueControl: View {
     let target: RepositoryTarget
 
     var body: some View {
-        HStack {
+        HStack(spacing: Spacing.related) {
             Text(isQueued ? "Queued for the next audit" : "Not queued")
             Button(action: toggleQueue) {
                 Text(isQueued ? "Cancel" : "Audit Next")

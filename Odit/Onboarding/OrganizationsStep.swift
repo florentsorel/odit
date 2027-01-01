@@ -6,7 +6,7 @@ struct OrganizationsStep: View {
 
     var body: some View {
         @Bindable var model = model
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: Spacing.group) {
             OnboardingStepHeader(
                 title: "Choose organizations",
                 subtitle: "These are the organizations your GitHub account can read. You can change this later."
@@ -18,7 +18,6 @@ struct OrganizationsStep: View {
                 )
             }
             .listStyle(.bordered)
-            .frame(height: Layout.onboardingListHeight)
         }
     }
 }

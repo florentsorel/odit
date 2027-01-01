@@ -5,7 +5,7 @@ struct FindingScoreCell: View {
     let value: Int
 
     var body: some View {
-        VStack(alignment: .leading) {
+        VStack(alignment: .leading, spacing: Spacing.tight) {
             Text(title)
                 .foregroundStyle(.secondary)
             Text("\(value) out of 5")

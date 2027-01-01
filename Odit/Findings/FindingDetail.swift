@@ -6,7 +6,7 @@ struct FindingDetail: View {
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading) {
+            VStack(alignment: .leading, spacing: Spacing.section) {
                 FindingHeader(finding: finding)
                 FindingScores(finding: finding)
                 FindingTextSection(title: "Proof", text: finding.proof)
@@ -15,10 +15,9 @@ struct FindingDetail: View {
                     FindingTextSection(title: "Reason for rejection", text: finding.rejectionReason)
                 }
                 FindingActions(finding: finding)
-                    .padding(.top)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .padding(Spacing.group)
         }
     }
 }

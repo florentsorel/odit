@@ -8,6 +8,7 @@ public actor GitHubSession {
     private let now: @Sendable () -> Date
     private var account: GitHubAccount?
     private var refresh: Task<OAuthTokens, any Error>?
+    private var pullRequests: [URL: PullRequestAnswer] = [:]
 
     public init(
         store: any GitHubAccountStore,
@@ -44,6 +45,7 @@ public actor GitHubSession {
 
     public func signOut() throws {
         account = nil
+        pullRequests = [:]
         try store.delete()
     }
 
@@ -51,8 +53,11 @@ public actor GitHubSession {
         try await api.catalog(token: accessToken())
     }
 
-    public func pullRequest(at page: URL) async throws -> PullRequest {
-        try await api.pullRequest(at: page, token: accessToken())
+    /// One pull request that cannot be read does not hide the others.
+    public func pullRequests(at pages: Set<URL>) async throws -> [URL: Result<PullRequest, GitHubError>] {
+        let answers = await api.pullRequests(at: pages, token: try await accessToken(), known: pullRequests)
+        pullRequests.merge(answers.compactMapValues { try? $0.get() }) { $1 }
+        return answers.mapValues { $0.map(\.pullRequest) }
     }
 
     public func reviewThreads(at page: URL) async throws -> [ReviewThread] {

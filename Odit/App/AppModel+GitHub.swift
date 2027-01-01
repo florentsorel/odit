@@ -64,9 +64,8 @@ extension AppModel {
             return
         }
         gitHubSignIn = .signedIn(login: account.login, method: account.credential.method)
-        async let checkedPullRequests: Void = checkPullRequests()
+        checkPullRequestsNow()
         await loadRepositories()
-        await checkedPullRequests
     }
 
     private func loadRepositories() async {

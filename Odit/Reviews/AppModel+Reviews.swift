@@ -9,13 +9,15 @@ extension AppModel {
     }
 
     func loadReviews(of id: Finding.ID) async {
-        guard let page = workspace.finding(id: id)?.localFix?.pullRequest else { return }
+        guard let page = workspace.finding(id: id)?.localFix?.pullRequest, !reviewPace.isPaused(at: .now) else { return }
+        reviewPace.start(page, at: .now)
         do {
             let threads = try await gitHub.reviewThreads(at: page)
             if reviewThreads[id] != threads {
                 reviewThreads[id] = threads
             }
         } catch {
+            reviewPace.fail(with: GitHubError(error), at: .now)
             Logger(subsystem: "local.odit.Odit", category: "reviews")
                 .error("The reviews of \(id) were not read: \(String(describing: error))")
         }

@@ -58,6 +58,7 @@ extension AppModel {
         do {
             let url = try await fixer.createPullRequest(draft, for: finding, coAuthor: coAuthor(of: finding))
             workspace.finishPullRequest(of: finding.id, at: url)
+            planPullRequestCheck()
         } catch {
             throw AuditError(error)
         }

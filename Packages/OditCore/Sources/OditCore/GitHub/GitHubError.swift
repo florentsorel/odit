@@ -6,7 +6,7 @@ public enum GitHubError: Error, Equatable, Sendable {
     case codeExpired
     case signInExpired
     case unauthorized
-    case rateLimited
+    case rateLimited(until: Date?)
     case commandLineNotFound
     case commandLineSignedOut
     case keychain(status: Int32)

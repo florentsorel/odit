@@ -1,3 +1,4 @@
+import Foundation
 import OditCore
 import Testing
 
@@ -29,6 +30,25 @@ struct FindingActionTests {
     @Test(arguments: restingStatuses)
     func everyStatusHasAnActionTheAppCanDo(status: FindingStatus) {
         #expect(status.availableActions.contains { $0.isSupported })
+    }
+
+    /// A finding keeps the status an older version saved, with or without what the newer ones save next to it.
+    @Test(arguments: restingStatuses)
+    func aSavedStatusCanBeLeft(status: FindingStatus) throws {
+        let saved = try JSONEncoder().encode(Fixtures.finding(status: status))
+        var finding = try JSONDecoder().decode(Finding.self, from: saved)
+        let action = try #require(status.availableActions.first { $0.isSupported && $0 != .createPullRequest })
+        try finding.apply(action)
+        #expect(finding.status != status)
+    }
+
+    @Test func onlyAMergeProvesThatAPullRequestFixedItsFinding() {
+        #expect(FindingStatus.pullRequestCreated.availableActions == [.discardFix])
+    }
+
+    @Test(arguments: [FindingStatus.toTriage, .fixReady, .ticketCreated, .handedToRemoteAgent])
+    func aFindingFixedWithoutOditCanBeClosed(status: FindingStatus) {
+        #expect(status.availableActions.contains(.markAsFixed))
     }
 
     @Test func applyingAnActionChangesTheStatus() throws {

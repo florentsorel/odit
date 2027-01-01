@@ -22,9 +22,10 @@ struct GitHubAPITests {
 
     @Test(arguments: [
         (401, [:], GitHubError.unauthorized),
-        (403, ["X-RateLimit-Remaining": "0"], .rateLimited),
+        (403, ["X-RateLimit-Remaining": "0"], .rateLimited(until: nil)),
+        (403, ["X-RateLimit-Remaining": "0", "X-RateLimit-Reset": "1800000000"], .rateLimited(until: Date(timeIntervalSince1970: 1_800_000_000))),
         (403, ["X-RateLimit-Remaining": "12"], .unexpected),
-        (429, [:], .rateLimited),
+        (429, [:], .rateLimited(until: nil)),
         (500, [:], .unexpected),
     ] as [(Int, [String: String], GitHubError)])
     func refusalsHaveACause(status: Int, headers: [String: String], expected: GitHubError) async {
@@ -39,9 +40,22 @@ struct GitHubAPITests {
         let answer = #"{"number":7,"state":"\#(state)","merged":\#(merged),"merged_at":\#(merged ? "\"2025-06-15T15:06:40Z\"" : "null"),"head":{"sha":"abc"}}"#
         let transport = StubTransport(["/repos/acme/payments/pulls/7": [.json(answer)]])
         let page = try #require(URL(string: "https://github.com/acme/payments/pull/7"))
-        let pullRequest = try await GitHubAPI(transport: transport).pullRequest(at: page, token: "secret")
+        let pullRequest = try await GitHubAPI(transport: transport).pullRequest(at: page, token: "secret").pullRequest
         let mergeDate = merged ? Date(timeIntervalSince1970: 1_750_000_000) : nil
         #expect(pullRequest == PullRequest(number: 7, state: expected, headCommit: "abc", mergeDate: mergeDate))
+    }
+
+    /// The account still has requests left, but sent too many of them in a short time.
+    @Test func aShortRefusalSaysHowLongToWait() throws {
+        let url = try #require(URL(string: "https://api.github.com/user"))
+        let headers = ["X-RateLimit-Remaining": "12", "X-RateLimit-Reset": "1800000000", "Retry-After": "30"]
+        let response = try #require(HTTPURLResponse(url: url, statusCode: 403, httpVersion: nil, headerFields: headers))
+        #expect(response.isRateLimited)
+        #expect(response.rateLimitEnd(from: .distantPast) == Date.distantPast.addingTimeInterval(30))
+    }
+
+    @Test func anAnswerIsNeverReused() {
+        #expect(URLSessionTransport.configuration.urlCache == nil)
     }
 
     @Test func anotherPageIsNotAPullRequest() async throws {

@@ -2,6 +2,7 @@ import OditCore
 import SwiftUI
 
 struct PullRequestView: View {
+    @Environment(AppModel.self) private var model
     @Environment(\.openWindow) private var openWindow
     let finding: Finding
 
@@ -19,13 +20,15 @@ struct PullRequestView: View {
         }
         HStack(spacing: Spacing.related) {
             if let url = finding.localFix?.pullRequest {
-                Link("Open Pull Request", destination: url)
+                Button("Open Pull Request") { model.openPullRequest(at: url) }
                     .buttonStyle(.borderedProminent)
             }
             Button("Review Fix", action: review)
         }
-        FindingActionButton(action: finding.hasClosedPullRequest ? .discardFix : .markAsFixed, target: .finding(finding.id))
-            .labelStyle(.titleOnly)
+        if finding.hasClosedPullRequest {
+            FindingActionButton(action: .discardFix, target: .finding(finding.id))
+                .labelStyle(.titleOnly)
+        }
     }
 
     private func review() {

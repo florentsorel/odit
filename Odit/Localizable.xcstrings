@@ -141,6 +141,16 @@
         }
       }
     },
+    "Agent Default": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Par défaut de l’agent"
+          }
+        }
+      }
+    },
     "Approved in your browser": {
       "localizations": {
         "fr": {
@@ -367,16 +377,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisissez votre agent"
-          }
-        }
-      }
-    },
-    "Chosen by the Agent": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Choisi par l’agent"
           }
         }
       }

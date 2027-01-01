@@ -54,6 +54,11 @@ public struct Workspace: Equatable, Sendable {
         findings.first { $0.id == id }
     }
 
+    /// Unlike a rejected finding, a deleted one is forgotten: a later audit can report it again.
+    public mutating func deleteFinding(id: Finding.ID) {
+        findings.removeAll { $0.id == id }
+    }
+
     public mutating func apply(
         _ action: FindingAction,
         reason: String = "",

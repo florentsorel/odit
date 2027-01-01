@@ -33,6 +33,7 @@ final class AppModel {
     }
     var settingsTab = SettingsTab.general
     var findingPendingRejection: Finding?
+    var findingPendingDeletion: Finding?
     var selectedFindingID: Finding.ID?
     var sidebarSelection: SidebarItem? {
         didSet {
@@ -156,6 +157,17 @@ final class AppModel {
 
     func reject(_ id: Finding.ID, reason: String) {
         apply(.reject, reason: reason, toFinding: id)
+    }
+
+    func requestDeletion(of target: FindingTarget) {
+        findingPendingDeletion = findingID(for: target).flatMap { workspace.finding(id: $0) }
+    }
+
+    func delete(_ id: Finding.ID) {
+        if selectedFindingID == id {
+            selectedFindingID = nil
+        }
+        workspace.deleteFinding(id: id)
     }
 
     private func saveHistory() {

@@ -6,6 +6,7 @@ enum Shortcuts {
     static let stopAudit = KeyboardShortcut(".")
     static let allRepositories = KeyboardShortcut("o", modifiers: [.command, .shift])
     static let auditNext = KeyboardShortcut("r", modifiers: [.command, .shift])
+    static let deleteFinding = KeyboardShortcut(.delete, modifiers: [.command, .option])
     static let quit = KeyboardShortcut("q")
 
     static func shortcut(for action: FindingAction) -> KeyboardShortcut {

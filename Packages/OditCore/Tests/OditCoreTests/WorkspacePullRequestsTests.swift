@@ -18,8 +18,11 @@ struct WorkspacePullRequestsTests {
 
     @Test mutating func aMergedPullRequestClosesItsFinding() throws {
         #expect(workspace.findingsWithPullRequest.map(\.id) == [Self.id])
-        workspace.follow(.merged, of: Self.id, keepsFix: false)
+        #expect(finding?.pullRequestNumber == 7)
+        workspace.follow(.merged, of: Self.id, keepsFix: false, at: .distantPast)
         #expect(finding?.status == .fixed)
+        #expect(finding?.closingDate == .distantPast)
+        #expect(finding?.pullRequestNumber == 7)
         #expect(finding?.mergedPullRequest == page)
         #expect(finding?.localFix == nil)
         #expect(workspace.findingsWithPullRequest.isEmpty)
@@ -47,9 +50,10 @@ struct WorkspacePullRequestsTests {
     }
 
     @Test mutating func aFindingMarkedAsFixedIsStillFollowed() throws {
-        try workspace.apply(.markAsFixed, toFinding: Self.id)
+        try workspace.apply(.markAsFixed, toFinding: Self.id, at: .distantPast)
         #expect(workspace.findingsWithPullRequest.map(\.id) == [Self.id])
         workspace.follow(.merged, of: Self.id, keepsFix: false)
+        #expect(finding?.closingDate == .distantPast)
         #expect(finding?.status == .fixed)
         #expect(finding?.localFix == nil)
     }

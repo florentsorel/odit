@@ -27,7 +27,7 @@ struct WorkspaceAuditsTests {
     }
 
     @Test mutating func aDeletedFindingIsForgotten() {
-        workspace.deleteFinding(id: "AUD-0041")
+        workspace.deleteFindings(ids: ["AUD-0041"])
         #expect(workspace.findings.isEmpty)
         #expect(request().knownFindings.isEmpty)
         record(["No timeout"])

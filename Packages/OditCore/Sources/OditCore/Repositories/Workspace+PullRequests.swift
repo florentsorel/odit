@@ -7,13 +7,16 @@ extension Workspace {
     }
 
     /// Once its pull request is merged, what is left of a fix no longer depends on it: it can be proposed again.
-    public mutating func follow(_ state: PullRequestState, of id: Finding.ID, keepsFix: Bool) {
+    public mutating func follow(_ state: PullRequestState, of id: Finding.ID, keepsFix: Bool, at date: Date = .now) {
         guard let index = findings.firstIndex(where: { $0.id == id && $0.localFix?.pullRequest != nil }) else { return }
         guard state == .merged else {
             findings[index].localFix?.pullRequestState = state
             return
         }
-        findings[index].status = .fixed
+        if findings[index].status != .fixed {
+            findings[index].status = .fixed
+            findings[index].closingDate = date
+        }
         findings[index].mergedPullRequest = findings[index].localFix?.pullRequest
         findings[index].localFix?.pullRequest = nil
         findings[index].localFix?.pullRequestState = nil

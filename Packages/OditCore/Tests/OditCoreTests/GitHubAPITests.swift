@@ -36,11 +36,12 @@ struct GitHubAPITests {
         ("open", false, PullRequestState.open), ("closed", false, .closed), ("closed", true, .merged),
     ])
     func aPullRequestHasAState(state: String, merged: Bool, expected: PullRequestState) async throws {
-        let answer = #"{"number":7,"state":"\#(state)","merged":\#(merged),"head":{"sha":"abc"}}"#
+        let answer = #"{"number":7,"state":"\#(state)","merged":\#(merged),"merged_at":\#(merged ? "\"2025-06-15T15:06:40Z\"" : "null"),"head":{"sha":"abc"}}"#
         let transport = StubTransport(["/repos/acme/payments/pulls/7": [.json(answer)]])
         let page = try #require(URL(string: "https://github.com/acme/payments/pull/7"))
         let pullRequest = try await GitHubAPI(transport: transport).pullRequest(at: page, token: "secret")
-        #expect(pullRequest == PullRequest(number: 7, state: expected, headCommit: "abc"))
+        let mergeDate = merged ? Date(timeIntervalSince1970: 1_750_000_000) : nil
+        #expect(pullRequest == PullRequest(number: 7, state: expected, headCommit: "abc", mergeDate: mergeDate))
     }
 
     @Test func anotherPageIsNotAPullRequest() async throws {

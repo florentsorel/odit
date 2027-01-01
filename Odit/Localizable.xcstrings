@@ -51,6 +51,46 @@
         }
       }
     },
+    "%lld Findings Selected": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Finding Selected"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Findings Selected"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld constat sélectionné"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld constats sélectionnés"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld files read": {
       "localizations": {
         "en": {
@@ -357,6 +397,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tous"
+          }
+        }
+      }
+    },
+    "All Findings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tous les constats"
           }
         }
       }
@@ -681,6 +731,36 @@
         }
       }
     },
+    "Closed Earlier": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clos avant"
+          }
+        }
+      }
+    },
+    "Closed This Week": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clos cette semaine"
+          }
+        }
+      }
+    },
+    "Closed Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clos aujourd’hui"
+          }
+        }
+      }
+    },
     "Confidence": {
       "localizations": {
         "fr": {
@@ -817,6 +897,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Delete %lld Findings?": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld Finding?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld Findings?"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Supprimer %lld constat ?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Supprimer %lld constats ?"
+                }
+              }
+            }
           }
         }
       }
@@ -1111,6 +1231,16 @@
         }
       }
     },
+    "Findings to Show": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Constats à afficher"
+          }
+        }
+      }
+    },
     "Fix": {
       "localizations": {
         "fr": {
@@ -1147,6 +1277,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Corrigé"
+          }
+        }
+      }
+    },
+    "Fixed Findings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Constats corrigés"
+          }
+        }
+      }
+    },
+    "Fixed and Rejected": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Corrigés et rejetés"
           }
         }
       }
@@ -1561,12 +1711,32 @@
         }
       }
     },
+    "No Closed Findings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun constat clos"
+          }
+        }
+      }
+    },
     "No Findings": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Aucun constat"
+          }
+        }
+      }
+    },
+    "No Fixed Findings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun constat corrigé"
           }
         }
       }
@@ -1587,6 +1757,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun repo public"
+          }
+        }
+      }
+    },
+    "No Rejected Findings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun constat rejeté"
           }
         }
       }
@@ -1737,6 +1917,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seulement à ma demande"
+          }
+        }
+      }
+    },
+    "Open": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouverts"
+          }
+        }
+      }
+    },
+    "Open Findings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Constats ouverts"
           }
         }
       }
@@ -2107,6 +2307,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Rejeté"
+          }
+        }
+      }
+    },
+    "Rejected Findings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Constats rejetés"
           }
         }
       }
@@ -2691,6 +2901,16 @@
         }
       }
     },
+    "The findings that are fixed or rejected are kept here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les constats corrigés ou rejetés sont gardés ici."
+          }
+        }
+      }
+    },
     "The next audits and fixes use this agent. A repository can have its own model and effort, on its page.": {
       "localizations": {
         "fr": {
@@ -2737,6 +2957,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La demande a été refusée sur GitHub."
+          }
+        }
+      }
+    },
+    "They will be forgotten, and the reasons of the rejected ones with them. A later audit can report them again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ils seront oubliés, avec la raison de ceux qui sont rejetés. Un prochain audit pourra les signaler à nouveau."
           }
         }
       }
@@ -3156,6 +3386,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS a refusé la modification."
+          }
+        }
+      }
+    },
+    "“%@” will be forgotten, with the reason of its rejection. A later audit can report it again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« %@ » sera oublié, avec la raison de son rejet. Un prochain audit pourra le signaler à nouveau."
           }
         }
       }

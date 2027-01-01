@@ -35,7 +35,7 @@ extension AppModel {
     func showCurrentFix() {
         if let currentFix {
             sidebarSelection = .repository(currentFix.finding.repositoryID)
-            selectedFindingID = currentFix.finding.id
+            selectedFindingIDs = [currentFix.finding.id]
         }
     }
 

@@ -7,7 +7,7 @@ extension Repository {
     }
 
     func subtitle(queuePosition: Int?) -> String {
-        [organizationID, queuePosition.map(Self.queueText)]
+        [queuePosition.map(Self.queueText), organizationID]
             .compactMap(\.self)
             .joined(separator: " · ")
     }
@@ -16,6 +16,6 @@ extension Repository {
         let formatter = NumberFormatter()
         formatter.numberStyle = .ordinal
         let ordinal = formatter.string(from: position as NSNumber) ?? position.formatted()
-        return String(localized: "\(ordinal) in the queue")
+        return String(localized: "\(ordinal) in queue")
     }
 }

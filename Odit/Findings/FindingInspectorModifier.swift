@@ -17,8 +17,10 @@ struct FindingInspectorModifier: ViewModifier {
                     .interactiveDismissDisabled()
                     .toolbar {
                         if finding != nil {
-                            Spacer()
-                            Button("Close Inspector", systemImage: "sidebar.trailing", action: close)
+                            ToolbarSpacer(.flexible)
+                            ToolbarItem {
+                                Button("Close Inspector", systemImage: "sidebar.trailing", action: close)
+                            }
                         }
                     }
             }

@@ -83,6 +83,6 @@ struct AntigravityAuditTests {
         onEvent: @escaping @Sendable (AuditEvent) async -> Void = { _ in }
     ) async throws -> AuditOutcome {
         try await Auditor(finder: ExecutableFinder(folders: ["/bin"]) { _ in true }, runner: runner, folder: folder)
-            .audit(request, token: "t", onEvent: onEvent)
+            .audit(request, token: { "t" }, onEvent: onEvent)
     }
 }

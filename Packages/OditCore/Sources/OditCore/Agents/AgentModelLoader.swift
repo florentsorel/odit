@@ -7,6 +7,7 @@ public struct AgentModelLoader: Sendable {
         self.runner = runner
     }
 
+    @concurrent
     public func models(of profile: AgentProfile) async -> [AgentModel] {
         switch profile.models {
         case .known(let models):

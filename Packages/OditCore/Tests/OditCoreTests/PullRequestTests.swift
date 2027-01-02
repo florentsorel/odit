@@ -11,7 +11,7 @@ struct PullRequestTests {
         let fixture = try await GitFixture()
         let gitHub = gitHub(fixture)
         let fixer = fixer(fixture, gitHub)
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         #expect(try await fixer.createPullRequest(draft, for: fixed) == address)
         #expect(try await fixture.log("fix/aud-0012-no-timeout") == [
             "Octo Cat <42+octocat@users.noreply.github.com> fix: add a timeout", "Test <test@example.com> change",
@@ -34,7 +34,7 @@ struct PullRequestTests {
             to: "api repos/acme/payments/commits?author=octocat&per_page=1"
         )
         let fixer = fixer(fixture, gitHub)
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         _ = try await fixer.createPullRequest(draft, for: fixed)
         #expect(try await fixture.log(branch).first == "Octo Cat <octo@example.com> fix: add a timeout")
     }
@@ -45,7 +45,7 @@ struct PullRequestTests {
         let gitHub = gitHub(fixture)
         await gitHub.answer(answer, to: "api repos/acme/payments/commits?author=octocat&per_page=1")
         let fixer = fixer(fixture, gitHub)
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         _ = try await fixer.createPullRequest(draft, for: fixed)
         #expect(try await fixture.log(branch).first == "Octo Cat <42+octocat@users.noreply.github.com> fix: add a timeout")
     }
@@ -53,7 +53,7 @@ struct PullRequestTests {
     @Test func theAgentIsNamedInTheCommitWhenAsked() async throws {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, gitHub(fixture))
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         let coAuthor = CoAuthor(agentID: "Claude Code", model: "claude-opus-5-6")
         _ = try await fixer.createPullRequest(draft, for: fixed, coAuthor: coAuthor)
         let trailers = try await fixture.git("log", "-1", "--format=%(trailers:key=Co-Authored-By,valueonly)", branch)
@@ -64,7 +64,7 @@ struct PullRequestTests {
     @Test func whatThePersonEditedIsSentToo() async throws {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, gitHub(fixture))
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         try Data("by hand\n".utf8).write(to: fixture.folders.worktree(of: finding).appending(path: "hand.txt"))
         _ = try await fixer.createPullRequest(draft, for: fixed)
         #expect(try await fixture.git("show", "fix/aud-0012-no-timeout:hand.txt") == "by hand\n")
@@ -74,7 +74,7 @@ struct PullRequestTests {
         let fixture = try await GitFixture()
         let gitHub = gitHub(fixture)
         let fixer = fixer(fixture, gitHub)
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         await gitHub.answer(CommandResult(status: 1, errors: "No access\n"), to: "pr")
         await #expect(throws: AuditError.pullRequestFailed(details: "No access")) {
             try await fixer.createPullRequest(draft, for: fixed)
@@ -88,7 +88,7 @@ struct PullRequestTests {
         let fixture = try await GitFixture()
         let gitHub = gitHub(fixture)
         let fixer = fixer(fixture, gitHub)
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         let errors = "a pull request for branch \"b\" into branch \"trunk\" already exists:\n\(address.absoluteString)\n"
         await gitHub.answer(CommandResult(status: 1, errors: errors), to: "pr")
         #expect(try await fixer.createPullRequest(draft, for: fixed) == address)
@@ -97,7 +97,7 @@ struct PullRequestTests {
     @Test func nothingIsSentWithoutTheCommandLine() async throws {
         let fixture = try await GitFixture()
         let gitHub = gitHub(fixture)
-        let fixed = fixed(try await fixer(fixture, gitHub).fix(request, token: "t"))
+        let fixed = fixed(try await fixer(fixture, gitHub).fix(request, token: { "t" }))
         await #expect(throws: GitHubError.commandLineNotFound) {
             try await fixer(fixture, gitHub, hasCommandLine: false).createPullRequest(draft, for: fixed)
         }
@@ -107,7 +107,7 @@ struct PullRequestTests {
     @Test func aRefusedPushSaysWhy() async throws {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, gitHub(fixture))
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         try await fixture.git("branch", "fix/aud-0012-no-timeout", "trunk")
         try await fixture.git("checkout", "--quiet", "fix/aud-0012-no-timeout")
         do {
@@ -133,10 +133,10 @@ struct PullRequestTests {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, gitHub(fixture))
         try await fixture.git("branch", "fix/aud-0012-no-timeout")
-        let fix = try await fixer.fix(request, token: "t")
+        let fix = try await fixer.fix(request, token: { "t" })
         #expect(fix.branch == "fix/aud-0012-no-timeout-2")
         await fixer.discard(finding)
-        let again = try await fixer.fix(request, token: "t")
+        let again = try await fixer.fix(request, token: { "t" })
         #expect(again.branch == "fix/aud-0012-no-timeout-2")
     }
 
@@ -219,7 +219,7 @@ struct PullRequestTests {
 
     private func proposed(_ fixture: GitFixture) async throws -> (Fixer, Finding) {
         let fixer = fixer(fixture, gitHub(fixture))
-        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        let fixed = fixed(try await fixer.fix(request, token: { "t" }))
         _ = try await fixer.createPullRequest(draft, for: fixed)
         return (fixer, fixed)
     }

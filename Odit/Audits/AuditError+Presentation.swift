@@ -11,6 +11,10 @@ extension AuditError {
         case .agentFailed: "The agent stopped before the end."
         case .nothingChanged: "The agent changed nothing."
         case .unreadableReport: "The agent finished without a report Odit can read."
+        case .timeLimitReached(.audit):
+            "The audit was stopped: it was not finished after \(TimeLimit.audit.minutes) minutes."
+        case .timeLimitReached(.fix):
+            "The fix was stopped: it was not finished after \(TimeLimit.fix.minutes) minutes."
         case .pullRequestFailed: "The pull request could not be created."
         case .pushFailed: "The changes could not be pushed."
         case .notSaved: "The findings could not be saved on this Mac."

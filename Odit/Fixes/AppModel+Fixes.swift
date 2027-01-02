@@ -83,7 +83,7 @@ extension AppModel {
     }
 
     private func fix(_ request: FixRequest) async throws -> LocalFix {
-        try await fixer.fix(request, token: gitHub.accessToken()) { [weak self] event in
+        try await fixer.fix(request, token: gitHub.accessToken) { [weak self] event in
             await self?.followFix(event)
         }
     }

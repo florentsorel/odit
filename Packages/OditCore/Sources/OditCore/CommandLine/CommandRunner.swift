@@ -8,9 +8,4 @@ extension CommandRunner {
     public func run(_ command: Command) async throws -> CommandResult {
         try await run(command, onLine: nil)
     }
-
-    public func output(of path: String, arguments: [String]) async throws -> String? {
-        let result = try await run(Command(path: path, arguments: arguments))
-        return result.hasSucceeded ? result.output : nil
-    }
 }

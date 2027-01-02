@@ -2,11 +2,28 @@ import Foundation
 
 public struct MacCommandRunner: CommandRunner {
     private let searchPath: String
+    private let environment: [String: String]
+    private let commands: RunningCommands
+    private let gracePeriod: Duration
 
     public init(finder: ExecutableFinder = .mac) {
-        searchPath = finder.searchPath
+        self.init(finder: finder, commands: .shared)
     }
 
+    /// A command that is asked to stop has `gracePeriod` to put its files in order before it is killed.
+    init(
+        finder: ExecutableFinder,
+        environment: [String: String] = ProcessInfo.processInfo.environment,
+        commands: RunningCommands,
+        gracePeriod: Duration = .seconds(3)
+    ) {
+        self.searchPath = finder.searchPath
+        self.environment = environment
+        self.commands = commands
+        self.gracePeriod = gracePeriod
+    }
+
+    @concurrent
     public func run(
         _ command: Command,
         onLine: (@Sendable (String) async -> Void)?
@@ -15,11 +32,7 @@ public struct MacCommandRunner: CommandRunner {
         let streams = try CommandStreams(input: command.input)
         let process = process(for: command, streams: streams)
         async let _ = streams.followOutput(onLine)
-        try await withTaskCancellationHandler {
-            try await waitForExit(of: process)
-        } onCancel: {
-            if process.isRunning { process.terminate() }
-        }
+        try await commands.run(RunningCommand(process, gracePeriod: gracePeriod))
         try Task.checkCancellation()
         return CommandResult(
             status: process.terminationStatus,
@@ -32,9 +45,7 @@ public struct MacCommandRunner: CommandRunner {
         let process = Process()
         process.executableURL = URL(filePath: command.path)
         process.arguments = command.arguments
-        process.environment = ProcessInfo.processInfo.environment
-            .merging(["PATH": searchPath]) { $1 }
-            .merging(command.environment) { $1 }
+        process.environment = environment(of: command)
         process.currentDirectoryURL = command.folder
         process.standardInput = streams.input
         process.standardOutput = streams.output
@@ -42,16 +53,10 @@ public struct MacCommandRunner: CommandRunner {
         return process
     }
 
-    private func waitForExit(of process: Process) async throws {
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, any Error>) in
-            process.terminationHandler = { _ in continuation.resume() }
-            do {
-                try process.run()
-                if Task.isCancelled { process.terminate() }
-            } catch {
-                process.terminationHandler = nil
-                continuation.resume(throwing: error)
-            }
-        }
+    private func environment(of command: Command) -> [String: String] {
+        let inherited = command.usesGitHubAccount ? environment : environment.withoutGitHubAccess
+        return inherited
+            .merging(["PATH": searchPath]) { $1 }
+            .merging(command.environment) { $1 }
     }
 }

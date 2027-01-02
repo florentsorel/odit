@@ -46,6 +46,7 @@ extension AppModel {
         gitHubError = nil
         gitHubSignIn = .connecting
         gitHubTask = Task {
+            await signOutTask?.value
             do {
                 let account = try await signIn(self)
                 try Task.checkCancellation()
@@ -89,9 +90,10 @@ extension AppModel {
         }
     }
 
+    /// The next sign-in waits for the end of this task, which would otherwise delete the new account.
     private func forgetGitHubAccount() {
         gitHubSignIn = .signedOut
-        Task {
+        signOutTask = Task {
             do {
                 try await gitHub.signOut()
             } catch {

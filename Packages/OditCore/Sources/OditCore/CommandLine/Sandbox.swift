@@ -16,7 +16,8 @@ struct Sandbox: Equatable, Sendable {
             arguments: ["-p", profile(for: command.path), command.path] + command.arguments,
             environment: command.environment,
             folder: command.folder,
-            input: command.input
+            input: command.input,
+            usesGitHubAccount: command.usesGitHubAccount
         )
     }
 

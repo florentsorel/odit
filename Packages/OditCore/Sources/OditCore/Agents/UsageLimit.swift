@@ -5,6 +5,7 @@ enum UsageLimit {
         message.contains(/hit your [^.]{0,40}limit|reached your ([a-z0-9-]+ )?usage limit/.ignoresCase())
             || message.contains(/(usage|spend|session|daily|weekly|monthly|[0-9]+-hour) limit reached/.ignoresCase())
             || message.contains(/quota (reached|exceeded)|exhausted your (quota|capacity)|RESOURCE_EXHAUSTED/.ignoresCase())
+            || message.contains(/hit your spend cap|out of credits/.ignoresCase())
     }
 }
 

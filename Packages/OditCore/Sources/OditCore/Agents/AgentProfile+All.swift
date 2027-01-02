@@ -30,7 +30,9 @@ extension AgentProfile {
         signature: AgentSignature(product: "Codex", email: "noreply@openai.com"),
         models: .listed(arguments: ["debug", "models"], read: AgentModel.readCodexCatalog),
         efforts: [.low, .medium, .high, .veryHigh],
-        effortArguments: { ["--config", "model_reasoning_effort=\"\($0.rawValue)\""] }
+        effortArguments: { ["--config", "model_reasoning_effort=\"\($0.rawValue)\""] },
+        audit: .codex,
+        fix: .codex
     )
 
     private static let geminiCLI = AgentProfile(

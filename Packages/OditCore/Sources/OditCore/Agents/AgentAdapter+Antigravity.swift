@@ -2,7 +2,7 @@ import Foundation
 
 extension AuditAdapter {
     static let antigravity = AuditAdapter(
-        arguments: { Antigravity.arguments(settings: Antigravity.auditSettings, schema: $0) },
+        arguments: { schema, _ in Antigravity.arguments(settings: Antigravity.auditSettings, schema: schema) },
         events: Antigravity.events,
         read: Antigravity.read,
         sandbox: { Antigravity.sandbox($0) },
@@ -13,7 +13,7 @@ extension AuditAdapter {
 extension FixAdapter {
     /// The link to the repository stays protected: git trusts it to find the settings of the repository.
     static let antigravity = FixAdapter(
-        arguments: { Antigravity.arguments(settings: Antigravity.fixSettings, schema: $0) },
+        arguments: { schema, _ in Antigravity.arguments(settings: Antigravity.fixSettings, schema: schema) },
         events: Antigravity.events,
         read: Antigravity.read,
         sandbox: { folders in

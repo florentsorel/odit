@@ -19,6 +19,7 @@ extension AuditProgress.Entry.Content {
         case .read(let paths): "Read \(paths.count) files"
         case .searched: "Searched"
         case .edited(let paths): "Edited \(paths.count) files"
+        case .ran: "Ran"
         }
     }
 
@@ -29,6 +30,7 @@ extension AuditProgress.Entry.Content {
         case .read: "doc.text"
         case .searched: "magnifyingglass"
         case .edited: "pencil"
+        case .ran: "terminal"
         }
     }
 
@@ -38,6 +40,7 @@ extension AuditProgress.Entry.Content {
         case .said(let text): text
         case .read(let paths), .edited(let paths): paths.formatted(.list(type: .and, width: .narrow))
         case .searched(let patterns): patterns.joined(separator: "  ")
+        case .ran(let commands): commands.joined(separator: "\n")
         }
     }
 }

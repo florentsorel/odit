@@ -93,7 +93,9 @@ struct FixerTests {
     }
 
     @Test func theAgentCanEditButHasNoShell() {
-        let arguments = FixAdapter.claudeCode.arguments(FixSchema.text)
+        let folder = URL(filePath: "/code")
+        let folders = AgentFolders(home: folder, code: folder, temporary: folder)
+        let arguments = FixAdapter.claudeCode.arguments(FixSchema.text, folders)
         #expect(arguments.contains("Read,Grep,Glob,Edit,Write"))
         #expect(arguments.contains("--restricted"))
         #expect(!arguments.joined().contains("Bash"))

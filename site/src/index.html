@@ -77,8 +77,8 @@
     <section id="code" class="page grid gap-x-16 gap-y-8 pt-28 sm:pt-34 md:grid-cols-2">
       <h2 class="heading text-[clamp(2.1rem,4vw,3.25rem)] leading-[1.05]">Your code stays between GitHub, your Mac and your agent.</h2>
       <div class="space-y-4.5 text-lg">
-        <p>There is no Odit server and no Odit account. The Claude Code or Antigravity you already have sends what it reads to its provider, under the terms of your account there.</p>
-        <p>During an audit the agent only reads, in a copy of the repository. It has no shell, and it never gets your GitHub token.</p>
+        <p>There is no Odit server and no Odit account. The coding agent you already have sends what it reads to its provider, under the terms of your account there.</p>
+        <p>During an audit the agent can only read, in a copy of the repository. It cannot change a file or read your other files, and it never gets your GitHub token.</p>
         <p>Your own clones are never touched, and nothing is pushed until you create the pull request. A fix is not built or tested: check it before you merge it.</p>
       </div>
     </section>
@@ -91,7 +91,7 @@
           <a href="https://github.com/florentsorel/odit/releases" class="py-3 font-medium underline underline-offset-4 hover:no-underline">See the releases</a>
         </div>
         <div class="mt-9 grid gap-x-14 gap-y-4 text-pine-soft md:grid-cols-2">
-          <p>You need macOS 26 or later, a GitHub account, Git, and Claude Code or Antigravity, installed and signed in. Codex, Gemini CLI and Cursor do not work yet. The GitHub CLI, signed in, is needed to open pull requests. Odit works while your Mac is awake: nothing runs while it sleeps. Each audit counts toward the usage limits of your Claude or Google subscription, as if you had run the agent yourself, so start with a few a day.</p>
+          <p>You need macOS 26 or later, a GitHub account, Git, and Claude Code or Antigravity, installed and signed in. Codex is supported but not tested with a real account, and Gemini CLI and Cursor do not work yet. The GitHub CLI, signed in, is needed to open pull requests. Odit works while your Mac is awake: nothing runs while it sleeps. Each audit counts toward the usage limits of the subscription of your agent, as if you had run the agent yourself, so start with a few a day.</p>
           <p>There is no release yet: for now, you build Odit yourself. It is not signed with an Apple developer certificate, so macOS will block the first launch of a downloaded copy: open System Settings, then Privacy &amp; Security, and choose Open Anyway. A copy you build yourself is not blocked.</p>
         </div>
       </div>

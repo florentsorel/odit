@@ -136,7 +136,7 @@ struct AuditorTests {
         }
     }
 
-    @Test(arguments: [("Codex", AuditError.agentNotSupported), ("Claude Code", .agentNotFound)])
+    @Test(arguments: [("Gemini CLI", AuditError.agentNotSupported), ("Claude Code", .agentNotFound)])
     func anAuditNeedsAnAgentThatCanOnlyRead(agentID: Agent.ID, expected: AuditError) async throws {
         let runner = StubAuditRunner()
         let auditor = Auditor(finder: ExecutableFinder(folders: []) { _ in false }, runner: runner, folder: folder)

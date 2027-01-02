@@ -72,6 +72,25 @@ struct WorkspaceCatalogTests {
         #expect(workspace.auditedRepositories.map(\.id) == ["acme/payments"])
     }
 
+    @Test func aRepositoryThatIsNotAuditedAnymoreKeepsItsChoicesToo() {
+        var workspace = Fixtures.workspace()
+        workspace.updateRepository(id: "acme/payments") {
+            $0.isIncluded = false
+            $0.mode = .manual
+        }
+        workspace.update(from: GitHubCatalog(organizationIDs: [], repositories: []))
+        workspace.update(from: catalog)
+        #expect(workspace.repository(id: "acme/payments")?.mode == .manual)
+        #expect(workspace.auditedRepositories.isEmpty)
+    }
+
+    @Test func aHiddenRepositoryStaysInAQueueThatIsReordered() {
+        var workspace = Fixtures.workspace()
+        workspace.toggleQueue(for: "acme/payments")
+        workspace.reorderQueue([])
+        #expect(workspace.isQueued("acme/payments"))
+    }
+
     @Test func choicesSurviveARoundTrip() throws {
         var workspace = Fixtures.workspace()
         workspace.toggleQueue(for: "acme/payments")

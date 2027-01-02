@@ -19,6 +19,6 @@ extension Workspace {
             return (knownRepositories[repository.id] ?? repository).updated(from: entry)
         }
         let shownIDs = Set(repositories.map(\.id))
-        hiddenRepositories = known.filter { $0.isIncluded && !shownIDs.contains($0.id) }
+        hiddenRepositories = known.filter { $0.hasChoices && !shownIDs.contains($0.id) }
     }
 }

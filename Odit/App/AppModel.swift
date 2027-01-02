@@ -241,7 +241,7 @@ final class AppModel {
         let ids = Set(findings.map(\.id))
         guard canDelete(ids) else { return }
         selectedFindingIDs.subtract(ids)
-        for finding in findings {
+        for finding in workspace.findings where ids.contains(finding.id) {
             deleteFix(of: finding)
         }
         workspace.deleteFindings(ids: ids)

@@ -53,7 +53,14 @@ struct GitWorktree: Sendable {
         return realPath(path.utf8.first == UInt8(ascii: "/") ? String(path) : "\(folder)/\(path)")
     }
 
-    static func realPath(_ path: String) -> String? {
+    static func isSameFolder(_ one: String, _ other: String) -> Bool {
+        var first = stat()
+        var second = stat()
+        return stat(one, &first) == 0 && stat(other, &second) == 0
+            && first.st_dev == second.st_dev && first.st_ino == second.st_ino
+    }
+
+    private static func realPath(_ path: String) -> String? {
         guard let real = realpath(path, nil) else { return nil }
         defer { free(real) }
         return String(cString: real)

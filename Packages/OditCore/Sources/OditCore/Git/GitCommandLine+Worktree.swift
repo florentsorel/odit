@@ -34,10 +34,11 @@ extension GitCommandLine {
 
     /// The settings of a submodule name the folder of its files. With the link of another submodule, git would go to
     /// a folder that is not the one checked here.
+    /// The name of a folder can hold a line break: only the last one of the answer comes from git.
     private func isWhereGitWorks(_ submodule: GitWorktree) async throws -> Bool {
         do {
-            let folder = try await output(["-C", submodule.files, "rev-parse", "--show-toplevel"]).firstLine
-            return folder == GitWorktree.realPath(submodule.files)
+            let answer = try await output(["-C", submodule.files, "rev-parse", "--show-toplevel"])
+            return GitWorktree.isSameFolder(String(Substring(answer.utf8.dropLast())), submodule.files)
         } catch AuditError.gitFailed {
             return false
         }

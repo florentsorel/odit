@@ -120,6 +120,28 @@ struct NestedRepositoryTests {
         #expect(!hasStarted(fixture))
     }
 
+    /// The first line of the answer of git is the folder of the other submodule.
+    @Test func aLineBreakInANameDoesNotHideWhereGitWorks() async throws {
+        let fixture = try await GitFixture()
+        try await addSubmodule("library", to: fixture)
+        let source = fixture.folder.appending(path: "source").path()
+        try await git(fixture, fixture.origin, allowingFiles + ["add", "--name", "other", source, "library\nx"])
+        try await fixture.commit("two submodules\n", to: "about.txt")
+        let fixer = fixer(fixture)
+        let fixed = try await fixed(by: fixer)
+        let worktree = fixture.folders.worktree(of: finding)
+        try await git(fixture, worktree, allowingFiles + ["update", "--init"])
+        #expect(try await fixer.changes(of: fixed).map(\.path) == ["main.txt"])
+        let link = worktree.appending(path: "library\nx/.git")
+        try Data(contentsOf: link).write(to: worktree.appending(path: "library/.git"))
+        try FileManager.default.removeItem(at: link)
+        for _ in 1...2 {
+            await #expect(throws: AuditError.foreignRepository(path: "library/.git", isFixKept: true)) {
+                try await fixer.changes(of: fixed)
+            }
+        }
+    }
+
     /// The whole path is too long for macOS, and git goes there with a shorter one.
     @Test func aRepositoryOutOfReachIsForeign() async throws {
         let fixture = try await GitFixture()

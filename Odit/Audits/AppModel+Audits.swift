@@ -66,6 +66,7 @@ extension AppModel {
             MainActor.assumeIsolated {
                 self.stopAudit()
                 self.stopFix()
+                RunningCommands.shared.stopAll()
                 try? FileManager.default.removeItem(at: Self.auditFolder)
             }
         }
@@ -101,7 +102,7 @@ extension AppModel {
     private func audit(_ request: AuditRequest) async throws -> Int {
         let finder = ExecutableFinder.mac
         let auditor = Auditor(finder: finder, runner: MacCommandRunner(finder: finder), folder: Self.auditFolder)
-        let outcome = try await auditor.audit(request, token: gitHub.accessToken()) { [weak self] event in
+        let outcome = try await auditor.audit(request, token: gitHub.accessToken) { [weak self] event in
             await self?.follow(event)
         }
         return workspace.record(outcome, of: request, at: .now)

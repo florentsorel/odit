@@ -17,8 +17,8 @@ struct MacCommandRunnerTests {
     }
 
     @Test func aLongOutputIsReadCompletely() async throws {
-        let output = try await runner.output(of: "/usr/bin/seq", arguments: ["1", "50000"])
-        #expect(output?.split(separator: "\n").count == 50000)
+        let result = try await runner.run(Command(path: "/usr/bin/seq", arguments: ["1", "50000"]))
+        #expect(result.output.split(separator: "\n").count == 50000)
     }
 
     @Test(.timeLimit(.minutes(1))) func theOutputIsFollowedWhileTheCommandRuns() async throws {

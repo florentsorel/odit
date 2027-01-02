@@ -61,6 +61,13 @@ struct ReviewChanges: View {
                     .font(.callout)
                     .foregroundStyle(.secondary)
             }
+        } else if finding.localFix?.hasUnfinishedAnswer == true {
+            Label {
+                Text("The agent was interrupted while it answered the review. Its changes may be incomplete: check them, or discard them to start again.")
+            } icon: {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+            }
         } else {
             Label("These changes are not in the pull request yet.", systemImage: "info.circle")
         }

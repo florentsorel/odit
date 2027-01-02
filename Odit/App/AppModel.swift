@@ -21,12 +21,9 @@ final class AppModel {
     var workspace: Workspace {
         didSet {
             if workspace.choices != oldValue.choices {
-                defaults.save(workspace.choices, forKey: DefaultsKey.repositoryChoices)
                 sidebarSelection = workspace.reachable(sidebarSelection)
             }
-            if workspace.history != oldValue.history {
-                saveHistory()
-            }
+            saveWorkspace()
         }
     }
     var schedule: Schedule {
@@ -68,6 +65,7 @@ final class AppModel {
 
     @ObservationIgnored let gitHub: GitHubSession
     @ObservationIgnored var gitHubTask: Task<Void, Never>?
+    @ObservationIgnored var signOutTask: Task<Void, Never>?
     @ObservationIgnored var auditTask: Task<Void, Never>?
     @ObservationIgnored var pullRequestPace = PullRequestPace()
     @ObservationIgnored var reviewPace = ReviewPace()
@@ -75,7 +73,7 @@ final class AppModel {
     @ObservationIgnored var isCheckingPullRequests = false
     @ObservationIgnored var fixTask: Task<Void, Never>?
     @ObservationIgnored let fixFolders: FixFolders
-    @ObservationIgnored private let historyStore: (any AuditHistoryStore)?
+    @ObservationIgnored private var workspaceSaver: WorkspaceSaver
     @ObservationIgnored private let defaults: UserDefaults
     @ObservationIgnored private let logger = Logger(subsystem: "local.odit.Odit", category: "findings")
 
@@ -99,7 +97,9 @@ final class AppModel {
         self.workspace = workspace
         self.gitHub = gitHub
         self.gitHubSignIn = gitHubSignIn
-        self.historyStore = historyStore
+        self.workspaceSaver = WorkspaceSaver(saved: workspace, historyStore: historyStore) { choices in
+            defaults.save(choices, forKey: DefaultsKey.repositoryChoices)
+        }
         self.fixFolders = fixFolders
         self.defaults = defaults
         let savedSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
@@ -207,9 +207,9 @@ final class AppModel {
         workspace.deleteFindings(ids: ids)
     }
 
-    private func saveHistory() {
+    private func saveWorkspace() {
         do {
-            try historyStore?.save(workspace.history)
+            try workspaceSaver.save(workspace)
         } catch {
             logger.error("The findings were not saved: \(String(describing: error))")
             runError = .notSaved

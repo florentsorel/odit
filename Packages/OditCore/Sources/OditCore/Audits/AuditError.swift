@@ -5,6 +5,7 @@ public enum AuditError: Error, Equatable, Sendable {
     case agentNotSupported
     case agentFailed(details: String)
     case unreadableReport
+    case timeLimitReached(TimeLimit)
     case nothingChanged(details: String)
     case pullRequestFailed(details: String)
     case pushFailed(details: String)

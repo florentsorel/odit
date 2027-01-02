@@ -3011,6 +3011,96 @@
         }
       }
     },
+    "The agent was interrupted while it answered the review. Its changes may be incomplete: check them, or discard them to start again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’agent a été interrompu pendant qu’il répondait à la review. Ses changements sont peut-être incomplets : vérifiez-les, ou abandonnez-les pour recommencer."
+          }
+        }
+      }
+    },
+    "The audit was stopped: it was not finished after %lld minutes.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The audit was stopped: it was not finished after %lld minute."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The audit was stopped: it was not finished after %lld minutes."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "L’audit a été arrêté : il n’était pas terminé après %lld minute."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "L’audit a été arrêté : il n’était pas terminé après %lld minutes."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "The fix was stopped: it was not finished after %lld minutes.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The fix was stopped: it was not finished after %lld minute."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "The fix was stopped: it was not finished after %lld minutes."
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La correction a été arrêtée : elle n’était pas terminée après %lld minute."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "La correction a été arrêtée : elle n’était pas terminée après %lld minutes."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "The GitHub CLI is not signed in. Run gh auth login in Terminal, then try again.": {
       "localizations": {
         "fr": {

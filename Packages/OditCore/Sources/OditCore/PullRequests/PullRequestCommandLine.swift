@@ -44,9 +44,13 @@ struct PullRequestCommandLine: Sendable {
         guard let path = finder.path(of: InstalledGitHubCommandLine.command) else {
             throw GitHubError.commandLineNotFound
         }
-        return try await runner.run(
-            Command(path: path, arguments: arguments, environment: Self.environment, input: input)
-        )
+        return try await runner.run(Command(
+            path: path,
+            arguments: arguments,
+            environment: Self.environment,
+            input: input,
+            usesGitHubAccount: true
+        ))
     }
 
     private func failure(_ result: CommandResult) -> AuditError {

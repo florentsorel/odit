@@ -1,15 +1,18 @@
 import Foundation
 
 extension Fixer {
+    @concurrent
     public func fix(
         _ request: ReviewRequest,
-        token: String,
+        token: @escaping @Sendable () async throws -> String,
         onEvent: @escaping @Sendable (AuditEvent) async -> Void = { _ in }
     ) async throws -> ReviewFix {
         let finding = request.fix.finding
         guard try await !hasUnsentChanges(finding) else { throw AuditError.unexpected }
         do {
-            return try await write(request, token: token, onEvent: onEvent)
+            return try await TimeLimit.fix.applied(sleep: sleep) {
+                try await write(request, token: token(), onEvent: onEvent)
+            }
         } catch {
             await discardUnsentChanges(of: finding)
             throw error
@@ -17,6 +20,7 @@ extension Fixer {
     }
 
     /// The changes of an agent for a review, and what the person edited since the last push.
+    @concurrent
     public func unsentChanges(of finding: Finding) async throws -> [FileDiff] {
         try await workshop.changes(of: finding, since: "HEAD")
     }

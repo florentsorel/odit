@@ -14,7 +14,8 @@ struct GitCommandLine: Sendable {
         let result = try await runner.run(Command(
             path: finder.path(of: "git") ?? Self.systemGit,
             arguments: arguments,
-            environment: environment(token: token)
+            environment: environment(token: token),
+            usesGitHubAccount: true
         ))
         guard result.hasSucceeded else { throw AuditError.gitFailed(details: Self.reason(in: result.errors)) }
         return result.output
@@ -30,12 +31,14 @@ struct GitCommandLine: Sendable {
     }
 
     /// The token goes through the environment: an argument is visible to every program of the Mac, and a URL is kept in
-    /// the clone. The settings of the person are left out, because they can start hooks and filters.
+    /// the clone. The settings of the person are left out, because they can start hooks and filters. The maintenance of
+    /// git runs before the command ends: on its own, it would go on after a stop.
     private func environment(token: String?) -> [String: String] {
         let settings = authorization(token: token) + [
             ("core.hooksPath", "/dev/null"),
             ("core.symlinks", keepsLinks ? "true" : "false"),
             ("core.quotePath", "false"),
+            ("gc.autoDetach", "false"),
         ]
         var environment = [
             "GIT_CONFIG_NOSYSTEM": "1",

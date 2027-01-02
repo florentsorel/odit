@@ -1,10 +1,22 @@
 extension Workspace {
+    /// Saved before the agent writes anything: if the app quits, what the agent left must not pass for the work of the
+    /// person.
+    public mutating func startReviewFix(of id: Finding.ID) {
+        updateFix(of: id) { $0.isAnswerUnfinished = true }
+    }
+
     public mutating func finishReviewFix(of id: Finding.ID, with fix: ReviewFix) {
-        updateFix(of: id) { $0.reviewFix = fix }
+        updateFix(of: id) { localFix in
+            localFix.reviewFix = fix
+            localFix.isAnswerUnfinished = nil
+        }
     }
 
     public mutating func discardReviewFix(of id: Finding.ID) {
-        updateFix(of: id) { $0.reviewFix = nil }
+        updateFix(of: id) { fix in
+            fix.reviewFix = nil
+            fix.isAnswerUnfinished = nil
+        }
     }
 
     /// A remark stays open on GitHub until someone resolves it there, so Odit remembers the ones it answered.
@@ -12,6 +24,7 @@ extension Workspace {
         updateFix(of: id) { fix in
             fix.answeredThreadIDs = (fix.answeredThreadIDs ?? []).union(fix.reviewFix?.threadIDs ?? [])
             fix.reviewFix = nil
+            fix.isAnswerUnfinished = nil
         }
     }
 

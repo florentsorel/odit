@@ -12,7 +12,7 @@ struct AuditorTests {
 
     @Test func anAuditGivesWhatTheAgentFound() async throws {
         let runner = StubAuditRunner(files: ["src/client.go"], agent: ClaudeCodeAnswer.success(locations: ["src/client.go"]))
-        let outcome = try await auditor(runner).audit(request, token: "secret-token")
+        let outcome = try await auditor(runner).audit(request, token: { "secret-token" })
         #expect(outcome.commit == "abc123")
         #expect(outcome.answer.model == "claude-opus")
         #expect(outcome.answer.report.summary == "Looked at the client.")
@@ -22,7 +22,7 @@ struct AuditorTests {
 
     @Test func theAgentCanOnlyReadTheClone() async throws {
         let runner = StubAuditRunner(agent: ClaudeCodeAnswer.success())
-        _ = try await auditor(runner).audit(request, token: "secret-token")
+        _ = try await auditor(runner).audit(request, token: { "secret-token" })
         let agent = try #require(await runner.commands.last)
         #expect(agent.path == "/bin/claude")
         #expect(agent.folder == folder.appending(path: "repository"))
@@ -35,7 +35,7 @@ struct AuditorTests {
 
     @Test func theTokenIsNeverAnArgumentAndNeverReachesTheAgent() async throws {
         let runner = StubAuditRunner(agent: ClaudeCodeAnswer.success())
-        _ = try await auditor(runner).audit(request, token: "secret-token")
+        _ = try await auditor(runner).audit(request, token: { "secret-token" })
         let encoded = Data("x-access-token:secret-token".utf8).base64EncodedString()
         let commands = await runner.commands
         #expect(commands[0].environment.values.contains("Authorization: Basic \(encoded)"))
@@ -50,13 +50,13 @@ struct AuditorTests {
     @Test(arguments: ["missing.go", "../outside.go", "/etc/hosts"])
     func aLocationOutsideTheCloneIsDropped(path: String) async throws {
         let runner = StubAuditRunner(files: ["../outside.go", "main.go"], agent: ClaudeCodeAnswer.success(locations: [path, "main.go"]))
-        let outcome = try await auditor(runner).audit(request, token: "t")
+        let outcome = try await auditor(runner).audit(request, token: { "t" })
         #expect(outcome.answer.report.findings.first?.locations.map(\.path) == ["main.go"])
     }
 
     @Test func nothingIsLeftOnTheDisk() async throws {
         let runner = StubAuditRunner(files: ["main.go"], agent: ClaudeCodeAnswer.success())
-        _ = try await auditor(runner).audit(request, token: "t")
+        _ = try await auditor(runner).audit(request, token: { "t" })
         #expect(!FileManager.default.fileExists(atPath: folder.path()))
     }
 
@@ -74,7 +74,7 @@ struct AuditorTests {
         """
         let events = EventRecorder()
         _ = try await auditor(StubAuditRunner(files: ["main.go"], agent: CommandResult(output: output)))
-            .audit(request, token: "t") { await events.add($0) }
+            .audit(request, token: { "t" }) { await events.add($0) }
         #expect(await events.all == [
             .downloaded(commit: "abc123"),
             .said("I start with the client."),
@@ -84,10 +84,35 @@ struct AuditorTests {
         ])
     }
 
+    @Test func onlyGitUsesTheGitHubAccountOfTheApp() async throws {
+        let runner = StubAuditRunner(agent: ClaudeCodeAnswer.success())
+        _ = try await auditor(runner).audit(request, token: { "t" })
+        #expect(await runner.commands.map(\.usesGitHubAccount) == [true, true, false])
+    }
+
+    @Test func anAuditThatLastsTooLongIsStopped() async throws {
+        let runner = EndlessRunner()
+        let auditor = Auditor(finder: finder, runner: runner, folder: folder, sleep: { limit in
+            #expect(limit == .seconds(45 * 60))
+            await runner.waitForStart()
+        })
+        await #expect(throws: AuditError.timeLimitReached(.audit)) {
+            try await auditor.audit(request, token: { "t" })
+        }
+        #expect(await runner.isStopped)
+        #expect(!FileManager.default.fileExists(atPath: folder.path()))
+    }
+
+    @Test @MainActor func theWorkLeavesTheMainThread() async throws {
+        let runner = ThreadRecorder(runner: StubAuditRunner(agent: ClaudeCodeAnswer.success()))
+        _ = try await auditor(runner).audit(request, token: { "t" })
+        #expect(runner.mainThreadUses == [false, false, false])
+    }
+
     @Test func aFailedCloneStopsTheAudit() async throws {
         let runner = StubAuditRunner(clone: CommandResult(status: 128, errors: "fatal: not found\nmore"))
         await #expect(throws: AuditError.gitFailed(details: "fatal: not found")) {
-            try await auditor(runner).audit(request, token: "t")
+            try await auditor(runner).audit(request, token: { "t" })
         }
         #expect(await runner.commands.count == 1)
     }
@@ -100,7 +125,7 @@ struct AuditorTests {
     ])
     func aFailedAgentIsReported(answer: CommandResult, expected: AuditError) async throws {
         await #expect(throws: expected) {
-            try await auditor(StubAuditRunner(agent: answer)).audit(request, token: "t")
+            try await auditor(StubAuditRunner(agent: answer)).audit(request, token: { "t" })
         }
     }
 
@@ -109,12 +134,14 @@ struct AuditorTests {
         let runner = StubAuditRunner()
         let auditor = Auditor(finder: ExecutableFinder(folders: []) { _ in false }, runner: runner, folder: folder)
         await #expect(throws: expected) {
-            try await auditor.audit(AuditRequest(repositoryID: "acme/payments", agentID: agentID), token: "t")
+            try await auditor.audit(AuditRequest(repositoryID: "acme/payments", agentID: agentID), token: { "t" })
         }
         #expect(await runner.commands.isEmpty)
     }
 
-    private func auditor(_ runner: StubAuditRunner) -> Auditor {
-        Auditor(finder: ExecutableFinder(folders: ["/bin"]) { _ in true }, runner: runner, folder: folder)
+    private let finder = ExecutableFinder(folders: ["/bin"]) { _ in true }
+
+    private func auditor(_ runner: any CommandRunner) -> Auditor {
+        Auditor(finder: finder, runner: runner, folder: folder)
     }
 }

@@ -32,6 +32,7 @@ extension AppModel {
             do {
                 workspace.finishReviewFix(of: finding.id, with: try await fix(request))
             } catch {
+                await forgetAnswer(to: finding)
                 if !Task.isCancelled { reviewErrors[finding.id] = AuditError(error) }
             }
             busyFindingIDs.remove(finding.id)
@@ -69,8 +70,25 @@ extension AppModel {
     }
 
     private func fix(_ request: ReviewRequest) async throws -> ReviewFix {
-        try await fixer.fix(request, token: gitHub.accessToken()) { [weak self] event in
-            await self?.followFix(event)
+        try await fixer.fix(request, token: gitHub.accessToken) { [weak self] event in
+            await self?.followReviewFix(event, of: request.fix.finding.id)
         }
+    }
+
+    /// What could not be removed stays marked as unfinished. In a task of its own: in a stopped one, git would stop at
+    /// once.
+    private func forgetAnswer(to finding: Finding) async {
+        let changes = await Task { [fixer] in try? await fixer.unsentChanges(of: finding) }.value
+        if changes?.isEmpty == true {
+            workspace.discardReviewFix(of: finding.id)
+        }
+    }
+
+    /// The agent starts right after the download, once it is sure that the person has no change of their own there.
+    private func followReviewFix(_ event: AuditEvent, of id: Finding.ID) {
+        if case .downloaded = event {
+            workspace.startReviewFix(of: id)
+        }
+        followFix(event)
     }
 }

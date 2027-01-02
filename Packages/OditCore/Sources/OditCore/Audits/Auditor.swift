@@ -5,24 +5,39 @@ public struct Auditor: Sendable {
     private let runner: any CommandRunner
     private let folder: URL
     private let home: URL
+    private let sleep: @Sendable (Duration) async throws -> Void
 
     /// Everything in `folder` is deleted before and after each audit.
     public init(
         finder: ExecutableFinder,
         runner: any CommandRunner,
         folder: URL,
-        home: URL = URL(filePath: NSHomeDirectory())
+        home: URL = URL(filePath: NSHomeDirectory()),
+        sleep: @escaping @Sendable (Duration) async throws -> Void = TimeLimit.sleep
     ) {
         self.finder = finder
         self.runner = runner
         self.folder = folder
         self.home = home
+        self.sleep = sleep
     }
 
+    /// Asking for the token can take time too, so it counts in the limit.
+    @concurrent
     public func audit(
         _ request: AuditRequest,
-        token: String,
+        token: @escaping @Sendable () async throws -> String,
         onEvent: @escaping @Sendable (AuditEvent) async -> Void = { _ in }
+    ) async throws -> AuditOutcome {
+        try await TimeLimit.audit.applied(sleep: sleep) {
+            try await run(request, token: token(), onEvent: onEvent)
+        }
+    }
+
+    private func run(
+        _ request: AuditRequest,
+        token: String,
+        onEvent: @escaping @Sendable (AuditEvent) async -> Void
     ) async throws -> AuditOutcome {
         let run = try AgentRun(
             \.audit,

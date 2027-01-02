@@ -15,10 +15,13 @@ public struct InstalledGitHubCommandLine: GitHubCommandLine {
         guard let path = finder.path(of: Self.command) else {
             throw GitHubError.commandLineNotFound
         }
-        let output = try await runner.output(of: path, arguments: ["auth", "token", "--hostname", "github.com"])
-        guard let token = output?.trimmingCharacters(in: .whitespacesAndNewlines), !token.isEmpty else {
-            throw GitHubError.commandLineSignedOut
-        }
+        let result = try await runner.run(Command(
+            path: path,
+            arguments: ["auth", "token", "--hostname", "github.com"],
+            usesGitHubAccount: true
+        ))
+        let token = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard result.hasSucceeded, !token.isEmpty else { throw GitHubError.commandLineSignedOut }
         return token
     }
 }

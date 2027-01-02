@@ -19,6 +19,43 @@ struct WorkspaceAuditsTests {
         #expect(workspace.audits.first?.findingCount == 1)
     }
 
+    @Test(arguments: [
+        ([["a.go:1"], ["a.go:1"]], 1),
+        ([["a.go:1"], []], 1),
+        ([["a.go:1"], ["a.go:9"]], 2),
+        ([["a.go:1"], ["b.go:1"]], 2),
+    ])
+    mutating func aTitleGivenTwiceIsARepeatOnlyInTheSamePlace(places: [[String]], expected: Int) {
+        record(places.map { finding("No index", in: $0) })
+        #expect(workspace.findings.count == expected + 1)
+        #expect(Set(workspace.findings.map(\.id)).count == expected + 1)
+    }
+
+    /// The lines moved since the first audit.
+    @Test(arguments: [("a.go:5", 2), ("b.go:5", 2), ("c.go:5", 3)])
+    mutating func theNextAuditRecognizesEachPlace(place: String, expected: Int) {
+        workspace.deleteFindings(ids: ["AUD-0041"])
+        record([finding("No index", in: ["a.go:1"]), finding("No index", in: ["b.go:1"])])
+        record([finding("No index", in: [place])])
+        #expect(workspace.findings.count == expected)
+    }
+
+    @Test mutating func aFixThatDidNotWorkIsSeenNextToTheSameProblemElsewhere() throws {
+        workspace.deleteFindings(ids: ["AUD-0041"])
+        record([finding("No index", in: ["a.go:1"]), finding("No index", in: ["b.go:1"])])
+        try workspace.apply(.markAsFixed, toFinding: "AUD-0001")
+        record([finding("No index", in: ["a.go:1"]), finding("No index", in: ["b.go:1"])])
+        #expect(workspace.findings.map { $0.locations.map(\.path) } == [["a.go"], ["b.go"], ["a.go"]])
+    }
+
+    @Test mutating func aRejectedFindingDoesNotComeBackInAnotherFile() throws {
+        workspace.deleteFindings(ids: ["AUD-0041"])
+        record([finding("No index", in: ["a.go:1"])])
+        try workspace.apply(.reject, reason: "On purpose", toFinding: "AUD-0001")
+        record([finding("No index", in: ["b.go:1"])])
+        #expect(workspace.findings.count == 1)
+    }
+
     @Test(arguments: [(FindingAction.markAsFixed, 2), (.reject, 1)])
     mutating func onlyAFixedFindingCanComeBack(action: FindingAction, expected: Int) throws {
         try workspace.apply(action, reason: "On purpose", toFinding: "AUD-0041")
@@ -36,7 +73,7 @@ struct WorkspaceAuditsTests {
 
     @Test mutating func anAuditLeavesTheQueueAndIsRemembered() {
         workspace.toggleQueue(for: "acme/payments")
-        record([])
+        record([String]())
         #expect(workspace.queuedRepositories.isEmpty)
         #expect(workspace.repository(id: "acme/payments")?.lastAudit == date)
         #expect(workspace.audits(of: "acme/payments").map(\.summary) == ["summary"])
@@ -45,7 +82,7 @@ struct WorkspaceAuditsTests {
 
     @Test mutating func theNextAuditKnowsThePastOnes() {
         for number in 1...6 {
-            record([], summary: "part \(number)", at: date.addingTimeInterval(Double(number)))
+            record([String](), summary: "part \(number)", at: date.addingTimeInterval(Double(number)))
         }
         let request = request()
         #expect(request.pastSummaries == ["part 6", "part 5", "part 4", "part 3", "part 2"])
@@ -69,13 +106,22 @@ struct WorkspaceAuditsTests {
         effort: Int = 3,
         at date: Date? = nil
     ) {
-        let findings = titles.map {
-            ReportedFinding(
-                title: $0, category: .reliability, severity: .high, impact: impact, exposure: 3, confidence: 3,
-                effort: effort, proof: "proof", fix: "fix", locations: []
-            )
-        }
+        record(titles.map { finding($0, impact: impact, effort: effort) }, summary: summary, at: date)
+    }
+
+    private mutating func record(_ findings: [ReportedFinding], summary: String = "summary", at date: Date? = nil) {
         let answer = AgentAnswer(report: AuditReport(summary: summary, findings: findings), model: nil)
         workspace.record(AuditOutcome(commit: "abc123", answer: answer), of: request(), at: date ?? self.date)
+    }
+
+    private func finding(_ title: String, in places: [String] = [], impact: Int = 3, effort: Int = 3) -> ReportedFinding {
+        ReportedFinding(
+            title: title, category: .reliability, severity: .high, impact: impact, exposure: 3, confidence: 3,
+            effort: effort, proof: "proof", fix: "fix",
+            locations: places.map { place in
+                let parts = place.split(separator: ":")
+                return SourceLocation(path: String(parts[0]), line: Int(parts[1])!)
+            }
+        )
     }
 }

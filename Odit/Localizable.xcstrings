@@ -461,6 +461,16 @@
         }
       }
     },
+    "An audit only reads the code. It never changes it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un audit lit le code, sans jamais le modifier."
+          }
+        }
+      }
+    },
     "An organization is missing? GitHub hides it until it gives Odit access.": {
       "localizations": {
         "fr": {
@@ -1636,7 +1646,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "GitHub montre ce qu’Odit pourra lire avant que vous approuviez. Si une organisation restreint les apps tierces, l’un de ses propriétaires approuve Odit une fois."
+            "value": "GitHub montre ce à quoi Odit pourra accéder avant que vous approuviez. Si une organisation restreint les apps tierces, l’un de ses propriétaires approuve Odit une fois."
           }
         }
       }
@@ -1737,36 +1747,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Dans le code"
-          }
-        }
-      }
-    },
-    "It reads code and logs. It never writes to them.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il lit le code et les logs, sans jamais y écrire."
-          }
-        }
-      }
-    },
-    "It runs from the menu bar, at the pace you set.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il tourne depuis la barre des menus, au rythme que vous fixez."
-          }
-        }
-      }
-    },
-    "It works with the coding agent you already use.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il fonctionne avec l’agent de code que vous utilisez déjà."
           }
         }
       }
@@ -2121,12 +2101,12 @@
         }
       }
     },
-    "Odit audits your repositories and your production, and lists what could be improved. You decide what happens next.": {
+    "Odit audits your repositories and lists what could be improved. You decide what happens next.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odit audite vos repos et votre production, et liste ce qui peut être amélioré. Vous décidez de la suite."
+            "value": "Odit audite vos repos et liste ce qui peut être amélioré. Vous décidez de la suite."
           }
         }
       }
@@ -2151,12 +2131,22 @@
         }
       }
     },
-    "Odit lists your organizations and reads your repositories. It never pushes: your agent does, when you ask for a fix.": {
+    "Odit lists your organizations and reads your repositories. Nothing is pushed until you create the pull request of a fix.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odit liste vos organisations et lit vos repos. Il ne pousse jamais : c’est votre agent qui le fait, quand vous demandez un correctif."
+            "value": "Odit liste vos organisations et lit vos repos. Rien n’est poussé avant que vous ne créiez la pull request d’un correctif."
+          }
+        }
+      }
+    },
+    "Odit runs from the menu bar, at the pace you set.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit tourne depuis la barre des menus, au rythme que vous choisissez."
           }
         }
       }
@@ -2187,6 +2177,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Odit ne le signalera plus. La raison est gardée avec le constat."
+          }
+        }
+      }
+    },
+    "Odit works with the coding agent you already use, and uses its plan.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit travaille avec l’agent de code que vous utilisez déjà, et utilise son abonnement."
           }
         }
       }
@@ -3271,12 +3271,12 @@
         }
       }
     },
-    "The agent reads the code during audits and writes the fixes you ask for. Odit uses the account it is already signed in to.": {
+    "The agent reads the code during audits and writes the fixes you ask for. It sends what it reads to its provider, with the account it is already signed in to.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L’agent lit le code pendant les audits et écrit les correctifs que vous demandez. Odit utilise le compte auquel il est déjà connecté."
+            "value": "L’agent lit le code pendant les audits et écrit les correctifs que vous demandez. Il envoie ce qu’il lit à son fournisseur, avec le compte auquel il est déjà connecté."
           }
         }
       }
@@ -3401,12 +3401,12 @@
         }
       }
     },
-    "The daily limit keeps audits from using up the plan of your agent.": {
+    "The daily limit reduces how much of your agent's plan the audits use. It never blocks an audit you start yourself.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ce plafond évite que les audits épuisent l’abonnement de votre agent."
+            "value": "Ce plafond réduit ce que les audits consomment de l’abonnement de votre agent. Il ne bloque jamais un audit que vous lancez vous-même."
           }
         }
       }
@@ -3801,12 +3801,12 @@
         }
       }
     },
-    "You choose the repositories it audits.": {
+    "You choose the repositories Odit audits.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Vous choisissez les repos qu’il audite."
+            "value": "Vous choisissez les repos qu’Odit audite."
           }
         }
       }

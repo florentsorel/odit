@@ -49,6 +49,14 @@ final class AppModel {
     var namesAgentInCommits: Bool {
         didSet { defaults.set(namesAgentInCommits, forKey: DefaultsKey.namesAgentInCommits) }
     }
+    var sendsNotifications: Bool {
+        didSet {
+            notifier.isEnabled = sendsNotifications
+            defaults.set(sendsNotifications, forKey: DefaultsKey.sendsNotifications)
+        }
+    }
+    /// A window to open from outside of the views, such as after a click on a notification.
+    var windowRequest: AppWindow?
     var settingsTab = SettingsTab.general
     var findingPendingRejection: Finding?
     var findingsPendingDeletion: [Finding] = []
@@ -77,6 +85,8 @@ final class AppModel {
     var repositoryTab = RepositoryTab.findings
     var runError: AuditError?
 
+    @ObservationIgnored let notifier: Notifier
+    @ObservationIgnored var frontWindow: AppWindow?
     @ObservationIgnored let gitHub: GitHubSession
     @ObservationIgnored var gitHubTask: Task<Void, Never>?
     @ObservationIgnored var signOutTask: Task<Void, Never>?
@@ -101,8 +111,10 @@ final class AppModel {
         gitHubSignIn: GitHubSignIn = .signedOut,
         historyStore: (any AuditHistoryStore)? = nil,
         fixFolders: FixFolders,
+        noticeCenter: (any NoticeCenter)? = nil,
         defaults: UserDefaults = .standard
     ) {
+        let sendsNotifications = defaults.object(forKey: DefaultsKey.sendsNotifications) as? Bool ?? true
         self.agents = agents
         self.selectedAgentID = selectedAgentID
         self.agentTunings = defaults.value([Agent.ID: AgentTuning].self, forKey: DefaultsKey.agentTunings) ?? [:]
@@ -112,6 +124,8 @@ final class AppModel {
         self.isSetUp = defaults.bool(forKey: DefaultsKey.hasCompletedOnboarding)
         self.auditPace = defaults.value(AuditPace.self, forKey: DefaultsKey.auditPace) ?? AuditPace(audits: workspace.audits)
         self.namesAgentInCommits = defaults.object(forKey: DefaultsKey.namesAgentInCommits) as? Bool ?? true
+        self.sendsNotifications = sendsNotifications
+        self.notifier = Notifier(center: noticeCenter, isEnabled: sendsNotifications)
         self.workspace = workspace
         self.gitHub = gitHub
         self.gitHubSignIn = gitHubSignIn

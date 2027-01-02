@@ -83,7 +83,7 @@ public struct AuditPace: Codable, Equatable, Sendable {
         usageLimitEnd.flatMap { $0 > date && $0 <= date.addingTimeInterval(Self.longestUsageLimit) ? $0 : nil }
     }
 
-    private var hasFailedTooOften: Bool {
+    public var hasFailedTooOften: Bool {
         failureCount > Self.toleratedFailures
     }
 

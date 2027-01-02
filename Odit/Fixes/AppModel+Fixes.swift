@@ -14,16 +14,19 @@ extension AppModel {
         guard canStartFix, let finding = workspace.finding(id: id) else { return }
         apply(.fixLocally, toFinding: id)
         guard workspace.finding(id: id)?.status == .fixingLocally else { return }
+        askNotificationPermission()
         runError = nil
         currentFix = FixRun(finding: finding, start: .now)
         let request = request(for: finding)
         fixTask = Task {
             do {
                 workspace.finishFix(of: id, with: try await fix(request))
+                tell(.fixReady, of: id)
             } catch {
                 workspace.cancelFix(of: id)
                 if !Task.isCancelled {
                     runError = AuditError(error)
+                    tell(.fixFailed(AuditError(error)), of: id)
                     auditPace.followUsageLimit(in: AuditError(error), at: .now)
                 }
             }
@@ -37,8 +40,7 @@ extension AppModel {
 
     func showCurrentFix() {
         if let currentFix {
-            sidebarSelection = .repository(currentFix.finding.repositoryID)
-            selectedFindingIDs = [currentFix.finding.id]
+            show(currentFix.finding)
         }
     }
 

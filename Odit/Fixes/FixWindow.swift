@@ -12,6 +12,7 @@ struct FixWindow: View {
         ZStack {
             if let finding = currentFinding ?? lastFinding, let fix = finding.localFix {
                 FixReview(finding: finding, fix: fix)
+                    .followsFront(as: .fix(finding.id))
             }
         }
         .onChange(of: currentFinding, initial: true, rememberFinding)

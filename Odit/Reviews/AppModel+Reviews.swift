@@ -16,11 +16,17 @@ extension AppModel {
             if reviewThreads[id] != threads {
                 reviewThreads[id] = threads
             }
+            tellNewComments(threads, of: id)
         } catch {
             reviewPace.fail(with: GitHubError(error), at: .now)
             Logger(subsystem: "local.odit.Odit", category: "reviews")
                 .error("The reviews of \(id) were not read: \(String(describing: error))")
         }
+    }
+
+    private func tellNewComments(_ threads: [ReviewThread], of id: Finding.ID) {
+        guard workspace.learn(threads, of: id, login: gitHubSignIn.login), let finding = workspace.finding(id: id) else { return }
+        tell(.reviewComments(count: unansweredThreads(of: finding).count), of: id)
     }
 
     func unsentChanges(of finding: Finding) async throws(AuditError) -> [FileDiff] {
@@ -46,16 +52,19 @@ extension AppModel {
 
     func startReviewFix(of finding: Finding, for threads: [ReviewThread]) {
         guard canStartFix, !threads.isEmpty, busyFindingIDs.insert(finding.id).inserted else { return }
+        askNotificationPermission()
         reviewErrors[finding.id] = nil
         currentFix = FixRun(finding: finding, start: .now)
         let request = ReviewRequest(fix: request(for: finding), threads: threads)
         fixTask = Task {
             do {
                 workspace.finishReviewFix(of: finding.id, with: try await fix(request))
+                tell(.answerReady, of: finding.id)
             } catch {
                 await forgetAnswer(to: finding)
                 if !Task.isCancelled {
                     reviewErrors[finding.id] = AuditError(error)
+                    tell(.answerFailed(AuditError(error)), of: finding.id)
                     auditPace.followUsageLimit(in: AuditError(error), at: .now)
                 }
             }

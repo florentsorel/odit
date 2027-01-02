@@ -33,9 +33,9 @@ extension Workspace {
         )
     }
 
-    /// Returns the number of new findings.
+    /// Returns the new findings.
     @discardableResult
-    public mutating func record(_ outcome: AuditOutcome, of request: AuditRequest, at date: Date) -> Int {
+    public mutating func record(_ outcome: AuditOutcome, of request: AuditRequest, at date: Date) -> [Finding] {
         let newFindings = newFindings(in: outcome, of: request.repositoryID)
         findings += newFindings
         audits.append(AuditRecord(
@@ -50,7 +50,7 @@ extension Workspace {
         ))
         queuedRepositoryIDs.removeAll { $0 == request.repositoryID }
         updateRepository(id: request.repositoryID) { $0.lastAudit = date }
-        return newFindings.count
+        return newFindings
     }
 
     public mutating func recordFailure(_ error: AuditError, of request: AuditRequest, at date: Date) {

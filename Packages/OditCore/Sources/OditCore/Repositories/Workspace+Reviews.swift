@@ -33,6 +33,16 @@ extension Workspace {
         }
     }
 
+    /// Whether someone else than the person wrote a remark since the last reading. The first reading of a pull request
+    /// made by an older version tells nothing: its remarks can be old.
+    public mutating func learn(_ threads: [ReviewThread], of id: Finding.ID, login: String?) -> Bool {
+        let known = finding(id: id)?.localFix?.knownThreadIDs
+        let newThreads = threads.filter { known?.contains($0.id) != true }
+        guard known == nil || !newThreads.isEmpty else { return false }
+        updateFix(of: id) { $0.knownThreadIDs = (known ?? []).union(newThreads.map(\.id)) }
+        return known != nil && newThreads.contains { !$0.isWritten(by: login) }
+    }
+
     private mutating func updateFix(of id: Finding.ID, _ change: (inout LocalFix) -> Void) {
         guard let index = findings.firstIndex(where: { $0.id == id }), var fix = findings[index].localFix else { return }
         change(&fix)

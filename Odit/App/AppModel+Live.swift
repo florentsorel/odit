@@ -7,6 +7,7 @@ extension AppModel {
         let choices = defaults.value(RepositoryChoices.self, forKey: DefaultsKey.repositoryChoices)
         let historyStore = FileAuditHistoryStore(file: historyFile)
         let workspace = Workspace(choices: choices ?? RepositoryChoices(), history: history(from: historyStore))
+        let noticeCenter = MacNoticeCenter()
         let model = AppModel(
             agents: [],
             selectedAgentID: defaults.string(forKey: DefaultsKey.selectedAgentID) ?? "",
@@ -14,8 +15,10 @@ extension AppModel {
             gitHub: GitHubSession(store: KeychainGitHubAccountStore(service: "local.odit.Odit")),
             historyStore: historyStore,
             fixFolders: FixFolders(root: URL.homeDirectory.appending(path: ".odit")),
+            noticeCenter: noticeCenter,
             defaults: defaults
         )
+        model.followNotices(in: noticeCenter)
         model.workspace.cancelInterruptedFixes()
         model.keepAgentsUpToDate()
         model.restoreGitHubSignIn()

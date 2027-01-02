@@ -13,7 +13,6 @@ extension AuditSetback {
 
     private static func failure(_ audit: FailedAudit?) -> LocalizedStringResource {
         guard let audit else { return "The last audit failed." }
-        let name = audit.repositoryID.split(separator: "/").last.map(String.init) ?? audit.repositoryID
-        return "The audit of \(name) failed. \(String(localized: audit.error.message))"
+        return "The audit of \(Repository.name(of: audit.repositoryID)) failed. \(String(localized: audit.error.message))"
     }
 }

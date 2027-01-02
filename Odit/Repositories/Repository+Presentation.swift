@@ -8,6 +8,11 @@ extension Repository {
             .joined(separator: " · ")
     }
 
+    /// For one that may no longer be on GitHub.
+    static func name(of id: Repository.ID) -> String {
+        id.split(separator: "/").last.map(String.init) ?? id
+    }
+
     private static func queueText(position: Int) -> String {
         let formatter = NumberFormatter()
         formatter.numberStyle = .ordinal

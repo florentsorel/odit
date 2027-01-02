@@ -119,6 +119,13 @@ struct AuditorTests {
 
     @Test(arguments: [
         (ClaudeCodeAnswer.failure("Limit reached"), AuditError.agentFailed(details: "Limit reached")),
+        (ClaudeCodeAnswer.failure("You've hit your session limit · resets 3pm"), .usageLimitReached(until: nil)),
+        (
+            ClaudeCodeAnswer.failure("Stopped", rateLimit: #"{"status":"rejected","resetsAt":1800000000}"#),
+            .usageLimitReached(until: Date(timeIntervalSince1970: 1_800_000_000))
+        ),
+        (ClaudeCodeAnswer.failure("Stopped", rateLimit: #"{"status":"rejected"}"#), .usageLimitReached(until: nil)),
+        (ClaudeCodeAnswer.failure("Stopped", rateLimit: #"{"status":"allowed"}"#), .agentFailed(details: "Stopped")),
         (CommandResult(status: 1, errors: "error: unknown option\n"), .agentFailed(details: "error: unknown option")),
         (CommandResult(output: "not json"), .agentFailed(details: "")),
         (CommandResult(output: #"{"type":"result","is_error":false,"result":"Hello"}"#), .unreadableReport),

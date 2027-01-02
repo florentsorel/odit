@@ -1,6 +1,6 @@
 import Foundation
 
-public enum GitHubError: Error, Equatable, Sendable {
+public enum GitHubError: Error, Codable, Equatable, Sendable {
     case offline
     case approvalDenied
     case codeExpired

@@ -1,3 +1,4 @@
+import Foundation
 import OditCore
 import Testing
 
@@ -51,15 +52,45 @@ struct WorkspaceQueueTests {
         #expect(next(draws: 1).isEmpty)
     }
 
+    @Test mutating func theLastRepositoryIsTakenAgainOnlyWithoutAnother() {
+        #expect(next(draws: 20, after: "acme/b") == ["a": 20])
+        queue("a", "c")
+        #expect(next(draws: 20, after: "acme/a") == ["c": 20])
+        queue("c")
+        #expect(next(draws: 20, after: "acme/a") == ["b": 20])
+        workspace.updateRepository(id: "acme/b") { $0.mode = .manual }
+        #expect(next(draws: 20, after: "acme/a") == ["a": 20])
+        queue("a")
+        #expect(next(draws: 20, after: "acme/a") == ["a": 20])
+    }
+
+    @Test mutating func thereIsANextRepositoryInTheQueueOrTheDraw() {
+        #expect(workspace.hasNextRepository)
+        for id in ["acme/a", "acme/b"] {
+            workspace.updateRepository(id: id) { $0.mode = .manual }
+        }
+        #expect(!workspace.hasNextRepository)
+        queue("c")
+        #expect(workspace.hasNextRepository)
+    }
+
+    @Test(arguments: [("a", ["b", "c", "a"]), ("c", ["a", "b", "c"]), ("ignored", ["a", "b", "c"])])
+    mutating func aFailureGoesToTheEndOfTheQueue(name: String, expected: [String]) {
+        queue("a", "b", "c")
+        let request = AuditRequest(repositoryID: "acme/\(name)", agentID: "Claude Code")
+        workspace.recordFailure(.unreadableReport, of: request, at: .now)
+        #expect(workspace.queuedRepositories.map(\.name) == expected)
+    }
+
     private mutating func queue(_ names: String...) {
         for name in names {
             workspace.toggleQueue(for: "acme/\(name)")
         }
     }
 
-    private func next(draws: Int) -> [String: Int] {
+    private func next(draws: Int, after lastID: Repository.ID? = nil) -> [String: Int] {
         var generator = SeededGenerator()
-        let names = (0..<draws).compactMap { _ in workspace.nextRepository(using: &generator)?.name }
+        let names = (0..<draws).compactMap { _ in workspace.nextRepository(after: lastID, using: &generator)?.name }
         return Dictionary(names.map { ($0, 1) }, uniquingKeysWith: +)
     }
 }

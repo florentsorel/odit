@@ -6,12 +6,7 @@ struct AuditStatusBar: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Spacing.related) {
-            Label {
-                Text(model.statusTitle)
-            } icon: {
-                Image(systemName: model.status.symbolName)
-                    .foregroundStyle(model.status == .disconnected ? AnyShapeStyle(.orange) : AnyShapeStyle(.primary))
-            }
+            AuditStatusLabel()
             if model.status == .disconnected {
                 OpenSettingsButton(title: "Reconnect…", tab: .gitHub)
             }

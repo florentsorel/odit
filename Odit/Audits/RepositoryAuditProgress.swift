@@ -16,7 +16,7 @@ struct RepositoryAuditProgress: View {
                     .monospacedDigit()
                     .foregroundStyle(.secondary)
             }
-        } else if let audit = model.finishedAudit(of: repositoryID) {
+        } else if let audit = model.finishedAudits[repositoryID] {
             AuditProgressCard(progress: audit.run.progress) {
                 FinishedAuditLabel(audit: audit)
             } status: {
@@ -28,6 +28,6 @@ struct RepositoryAuditProgress: View {
     }
 
     private func close() {
-        model.finishedAudit = nil
+        model.finishedAudits[repositoryID] = nil
     }
 }

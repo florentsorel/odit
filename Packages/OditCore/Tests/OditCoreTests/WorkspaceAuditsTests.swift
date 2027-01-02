@@ -22,6 +22,10 @@ struct WorkspaceAuditsTests {
     @Test(arguments: [
         ([["a.go:1"], ["a.go:1"]], 1),
         ([["a.go:1"], []], 1),
+        ([[], ["a.go:1"]], 1),
+        ([[], []], 1),
+        ([[], ["a.go:1"], ["b.go:1"]], 2),
+        ([["a.go:1"], [], ["b.go:1"]], 2),
         ([["a.go:1"], ["a.go:9"]], 2),
         ([["a.go:1"], ["b.go:1"]], 2),
     ])
@@ -54,6 +58,31 @@ struct WorkspaceAuditsTests {
         try workspace.apply(.reject, reason: "On purpose", toFinding: "AUD-0001")
         record([finding("No index", in: ["b.go:1"])])
         #expect(workspace.findings.count == 1)
+    }
+
+    /// The first finding is in a.go and rejected, the second one in b.go and fixed.
+    @Test(arguments: [(["b.go:9"], 3), (["a.go:9"], 2), (["a.go:9", "b.go:9"], 2), (["c.go:1"], 2), ([], 2)])
+    mutating func aFixThatDidNotWorkIsSeenDespiteARejectionElsewhere(places: [String], expected: Int) throws {
+        workspace.deleteFindings(ids: ["AUD-0041"])
+        record([finding("No index", in: ["a.go:1"]), finding("No index", in: ["b.go:1"])])
+        try workspace.apply(.reject, reason: "On purpose", toFinding: "AUD-0001")
+        try workspace.apply(.markAsFixed, toFinding: "AUD-0002")
+        record([finding("No index", in: places)])
+        #expect(workspace.findings.count == expected)
+    }
+
+    @Test mutating func aFailureLeavesATraceThatIsNotASuccess() throws {
+        record([String](), summary: "first")
+        workspace.recordFailure(.timeLimitReached(.audit), of: request(), at: date.addingTimeInterval(60))
+        let past = workspace.pastAudits(of: "acme/payments")
+        #expect(past.map(\.date) == [date.addingTimeInterval(60), date])
+        guard case .failed(let failure) = past.first else { Issue.record("The failure is missing"); return }
+        #expect(failure.error == .timeLimitReached(.audit))
+        #expect(failure.agentID == "Claude Code")
+        #expect(workspace.repository(id: "acme/payments")?.lastAudit == date)
+        #expect(request().pastSummaries == ["first"])
+        #expect(workspace.pastAudits(of: "acme/tracker").isEmpty)
+        #expect(Workspace(choices: workspace.choices, history: workspace.history) == workspace)
     }
 
     @Test(arguments: [(FindingAction.markAsFixed, 2), (.reject, 1)])

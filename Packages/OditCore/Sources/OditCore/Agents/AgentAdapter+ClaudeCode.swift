@@ -44,7 +44,10 @@ enum ClaudeCode {
         }
         let end = messages.last { $0.type == "result" }
         guard let end, end.isError != true, result.hasSucceeded else {
-            throw .agentFailed(details: end?.result ?? result.errors.firstLine)
+            if let limit = messages.lazy.compactMap(\.rateLimitInfo).last, limit.status == "rejected" {
+                throw .usageLimitReached(until: limit.resetsAt.map(Date.init(timeIntervalSince1970:)))
+            }
+            throw .agentFailure(end?.result ?? result.errors.firstLine)
         }
         guard let report = end.structuredOutput else { throw .unreadableReport }
         return AgentAnswer(report: report, model: messages.lazy.compactMap(\.model).first)
@@ -52,9 +55,15 @@ enum ClaudeCode {
 }
 
 private struct ClaudeCodeMessage<Report: Decodable>: Decodable {
+    struct RateLimit: Decodable {
+        let status: String
+        let resetsAt: TimeInterval?
+    }
+
     let type: String
     let model: String?
     let isError: Bool?
     let result: String?
     let structuredOutput: Report?
+    let rateLimitInfo: RateLimit?
 }

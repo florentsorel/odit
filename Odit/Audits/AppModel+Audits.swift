@@ -18,6 +18,10 @@ extension AppModel {
         }
     }
 
+    var statusNote: LocalizedStringResource? {
+        status.note(lastFailure: workspace.failedAudits.last)
+    }
+
     func isAuditing(_ target: RepositoryTarget) -> Bool {
         currentAudit != nil && currentAudit?.repository.id == repository(for: target)?.id
     }
@@ -27,12 +31,12 @@ extension AppModel {
     }
 
     var canAuditNextRepository: Bool {
-        canStartAudit && nextRepository() != nil
+        canStartAudit && workspace.hasNextRepository
     }
 
     func auditNow(_ target: RepositoryTarget, model: AgentModel.ID? = nil) {
         if canAudit(target), let repository = repository(for: target) {
-            start(repository, model: model)
+            startByHand(repository, model: model)
         }
     }
 
@@ -43,13 +47,16 @@ extension AppModel {
         }
     }
 
-    func finishedAudit(of repositoryID: Repository.ID) -> FinishedAudit? {
-        finishedAudit?.run.repository.id == repositoryID ? finishedAudit : nil
-    }
-
     func auditNextRepository() {
         if canStartAudit, let repository = nextRepository() {
-            start(repository)
+            startByHand(repository)
+        }
+    }
+
+    /// Nobody asked for it now, so it changes nothing of what the person looks at.
+    func startAutomaticAudit() {
+        if canStartAudit, let repository = nextRepository() {
+            start(repository, isAutomatic: true)
         }
     }
 
@@ -58,17 +65,11 @@ extension AppModel {
     }
 
     func stopRunsWhenQuitting() {
-        NotificationCenter.default.addObserver(
-            forName: NSApplication.willTerminateNotification,
-            object: nil,
-            queue: nil
-        ) { _ in
-            MainActor.assumeIsolated {
-                self.stopAudit()
-                self.stopFix()
-                RunningCommands.shared.stopAll()
-                try? FileManager.default.removeItem(at: Self.auditFolder)
-            }
+        onSystemEvent(NSApplication.willTerminateNotification, from: .default) { model in
+            model.stopAudit()
+            model.stopFix()
+            RunningCommands.shared.stopAll()
+            try? FileManager.default.removeItem(at: Self.auditFolder)
         }
     }
 
@@ -78,25 +79,54 @@ extension AppModel {
 
     private func nextRepository() -> Repository? {
         var generator = SystemRandomNumberGenerator()
-        return workspace.nextRepository(using: &generator)
+        return workspace.nextRepository(after: auditPace.lastRepositoryID, using: &generator)
     }
 
-    private func start(_ repository: Repository, model: AgentModel.ID? = nil) {
-        let run = AuditRun(repository: repository, start: .now)
+    private func startByHand(_ repository: Repository, model: AgentModel.ID? = nil) {
         runError = nil
-        finishedAudit = nil
-        currentAudit = run
         repositoryTab = .findings
+        start(repository, model: model, isAutomatic: false)
+    }
+
+    private func start(_ repository: Repository, model: AgentModel.ID? = nil, isAutomatic: Bool) {
+        let run = AuditRun(repository: repository, start: .now, isAutomatic: isAutomatic)
+        finishedAudits[repository.id] = nil
+        currentAudit = run
+        auditPace.start(repository.id, isAutomatic: isAutomatic, at: run.start)
         let request = request(for: repository, model: model)
         auditTask = Task {
             do {
-                let findingCount = try await audit(request)
-                finishedAudit = FinishedAudit(run: currentAudit ?? run, end: .now, findingCount: findingCount)
+                finish(run, findingCount: try await withoutAppNap { try await self.audit(request) })
             } catch {
-                if !Task.isCancelled { runError = AuditError(error) }
+                if !Task.isCancelled { fail(run, of: request, with: AuditError(error)) }
             }
             currentAudit = nil
         }
+    }
+
+    private func finish(_ run: AuditRun, findingCount: Int) {
+        auditPace.succeed()
+        finishedAudits[run.repository.id] = FinishedAudit(
+            run: currentAudit ?? run,
+            end: .now,
+            findingCount: findingCount
+        )
+    }
+
+    private func fail(_ run: AuditRun, of request: AuditRequest, with error: AuditError) {
+        auditPace.fail(with: error, isAutomatic: run.isAutomatic, at: .now)
+        workspace.recordFailure(error, of: request, at: .now)
+        if !run.isAutomatic { runError = error }
+    }
+
+    /// The Mac can still sleep: only the app is kept from being slowed down.
+    private func withoutAppNap<Result>(_ work: () async throws -> Result) async rethrows -> Result {
+        let activity = ProcessInfo.processInfo.beginActivity(
+            options: .userInitiatedAllowingIdleSystemSleep,
+            reason: "Auditing a repository"
+        )
+        defer { ProcessInfo.processInfo.endActivity(activity) }
+        return try await work()
     }
 
     private func audit(_ request: AuditRequest) async throws -> Int {

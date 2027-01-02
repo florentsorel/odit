@@ -28,6 +28,21 @@ struct ProcessFamilyTests {
         #expect(family.members == [101])
     }
 
+    @Test func whatACommandLeftIsItsGroup() {
+        let left = SystemProcess(id: 101, parentID: 1, groupID: 100)
+        #expect(ProcessFamily.leftovers(of: 100, in: others + [left])?.members == [101])
+        #expect(ProcessFamily.leftovers(of: 100, in: others) == nil)
+    }
+
+    /// The command ended, so its number was given to another process.
+    @Test func aStrangerWithTheNumberOfTheCommandIsLeftAlone() {
+        let strangers = [
+            SystemProcess(id: 100, parentID: 1, groupID: 100),
+            SystemProcess(id: 101, parentID: 100, groupID: 100),
+        ]
+        #expect(ProcessFamily.leftovers(of: 100, in: others + strangers) == nil)
+    }
+
     @Test func aProcessThatLeftTheGroupIsRememberedOnceItsParentEnded() {
         var family = ProcessFamily(root: 100)
         family.update(from: others + [

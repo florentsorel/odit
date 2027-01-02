@@ -22,7 +22,10 @@ extension AppModel {
                 workspace.finishFix(of: id, with: try await fix(request))
             } catch {
                 workspace.cancelFix(of: id)
-                if !Task.isCancelled { runError = AuditError(error) }
+                if !Task.isCancelled {
+                    runError = AuditError(error)
+                    auditPace.followUsageLimit(in: AuditError(error), at: .now)
+                }
             }
             currentFix = nil
         }

@@ -2,7 +2,7 @@ import OditCore
 import SwiftUI
 
 struct PastAudits: View {
-    let audits: [AuditRecord]
+    let audits: [PastAudit]
 
     var body: some View {
         Section("Past Audits") {
@@ -11,7 +11,10 @@ struct PastAudits: View {
                     .foregroundStyle(.secondary)
             }
             ForEach(audits) { audit in
-                PastAuditRow(audit: audit)
+                switch audit {
+                case .finished(let audit): PastAuditRow(audit: audit)
+                case .failed(let audit): FailedAuditRow(audit: audit)
+                }
             }
         }
     }

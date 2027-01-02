@@ -51,7 +51,7 @@ struct ReviewsWindow: View {
     /// The worktree is left alone while the agent or git works in it.
     private func reload(_ finding: Finding) async {
         guard !isBusy(finding) else { return }
-        changes = (try? await model.fixer.unsentChanges(of: finding)) ?? []
+        changes = await model.unsentChanges(of: finding) ?? []
         await model.loadReviews(of: finding.id)
     }
 }

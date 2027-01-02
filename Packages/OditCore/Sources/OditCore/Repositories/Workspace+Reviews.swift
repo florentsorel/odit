@@ -19,6 +19,11 @@ extension Workspace {
         }
     }
 
+    /// For an answer that left no change, such as one the person undid: what they edit next is their own work.
+    public mutating func forgetUnfinishedAnswer(of id: Finding.ID) {
+        updateFix(of: id) { $0.isAnswerUnfinished = nil }
+    }
+
     /// A remark stays open on GitHub until someone resolves it there, so Odit remembers the ones it answered.
     public mutating func finishReviewPush(of id: Finding.ID) {
         updateFix(of: id) { fix in

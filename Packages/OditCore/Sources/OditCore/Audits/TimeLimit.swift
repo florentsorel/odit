@@ -1,6 +1,6 @@
 /// Nobody may be there to notice that an agent never ends. A deep audit with a slow model takes several minutes, far
 /// below these limits.
-public enum TimeLimit: Equatable, Sendable {
+public enum TimeLimit: Codable, Equatable, Sendable {
     case audit
     case fix
 

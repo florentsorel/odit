@@ -27,11 +27,31 @@ extension Workspace {
         queuedRepositoryIDs = repositoryIDs
     }
 
+    public var hasNextRepository: Bool {
+        !queuedRepositories.isEmpty || !automaticRepositories.isEmpty
+    }
+
     /// The queue goes first, in the order it was filled. Once it is empty, an automatic repository is drawn at random,
-    /// and a priority one counts several times in the draw.
-    public func nextRepository(using generator: inout some RandomNumberGenerator) -> Repository? {
-        queuedRepositories.first ?? auditedRepositories
-            .filter { $0.mode == .automatic }
+    /// and a priority one counts several times in the draw. The last one is taken again only if there is no other.
+    public func nextRepository(
+        after lastID: Repository.ID? = nil,
+        using generator: inout some RandomNumberGenerator
+    ) -> Repository? {
+        queuedRepositories.first { $0.id != lastID }
+            ?? draw(among: automaticRepositories.filter { $0.id != lastID }, using: &generator)
+            ?? queuedRepositories.first
+            ?? automaticRepositories.first
+    }
+
+    private var automaticRepositories: [Repository] {
+        auditedRepositories.filter { $0.mode == .automatic }
+    }
+
+    private func draw(
+        among repositories: [Repository],
+        using generator: inout some RandomNumberGenerator
+    ) -> Repository? {
+        repositories
             .flatMap { Array(repeating: $0, count: $0.isPriority ? Self.priorityWeight : 1) }
             .randomElement(using: &generator)
     }

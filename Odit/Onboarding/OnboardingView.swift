@@ -5,7 +5,6 @@ struct OnboardingView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openWindow) private var openWindow
     @Environment(\.dismissWindow) private var dismissWindow
-    @AppStorage(DefaultsKey.hasCompletedOnboarding) private var hasCompletedOnboarding = false
     @State private var step = OnboardingStep.welcome
 
     var body: some View {
@@ -37,7 +36,7 @@ struct OnboardingView: View {
     }
 
     private func finish() {
-        hasCompletedOnboarding = true
+        model.isSetUp = true
         step = .welcome
         openWindow(id: WindowID.main)
         dismissWindow(id: WindowID.onboarding)

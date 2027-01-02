@@ -9,6 +9,9 @@ struct MenuBarContent: View {
     var body: some View {
         @Bindable var model = model
         Text(model.statusTitle)
+        if let note = model.statusNote {
+            Text(note)
+        }
         Text("\(model.workspace.findings(matching: .toTriage).count) findings to triage")
         Divider()
         if model.currentAudit == nil {

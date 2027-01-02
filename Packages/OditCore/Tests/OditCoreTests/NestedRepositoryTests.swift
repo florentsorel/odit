@@ -19,7 +19,7 @@ struct NestedRepositoryTests {
             await #expect(throws: refusal) { try await fixer.changes(of: fixed) }
             await #expect(throws: refusal) { try await fixer.workshop.commit(finding, title: "a", author: author) }
             await #expect(throws: refusal) { try await fixer.workshop.push(finding, to: "a", token: "t") }
-            await fixer.discardUnsentChanges(of: fixed)
+            await #expect(throws: refusal) { try await fixer.discardUnsentChanges(of: fixed) }
         }
         #expect(await fixer.workshop.holdsUnsentWork(finding, missingFrom: merged, token: "t"))
         #expect(!hasStarted(fixture))
@@ -46,8 +46,7 @@ struct NestedRepositoryTests {
         let fixed = try await fixed(by: fixer)
         let worktree = fixture.folders.worktree(of: finding)
         let submodule = worktree.appending(path: "library")
-        let download = ["-c", "protocol.file.allow=always", "submodule", "--quiet", "update", "--init"]
-        try await git(fixture, worktree, download)
+        try await git(fixture, worktree, allowingFiles + ["update", "--init"])
         #expect(exists(submodule.appending(path: "file")))
         #expect(try await fixer.changes(of: fixed).map(\.path) == ["main.txt"])
         try await commit("two", in: submodule, fixture)
@@ -92,6 +91,75 @@ struct NestedRepositoryTests {
         guard case .foreign = worktree.nestedRepository(at: "new") else { throw AuditError.unexpected }
     }
 
+    /// The link names a submodule, whose settings name the folder where git goes: not the one that holds the link.
+    @Test func theLinkOfAnotherSubmoduleIsForeign() async throws {
+        let fixture = try await GitFixture()
+        let other = fixture.folder.appending(path: "other")
+        try await createRepository(in: other, fixture)
+        try await addSubmodule("library", to: fixture)
+        try await git(fixture, other, allowingFiles + ["add", fixture.folder.appending(path: "source").path(), "deep"])
+        try await commit("with deep", in: other, fixture)
+        try await git(fixture, fixture.origin, allowingFiles + ["add", other.path(), "other"])
+        try await fixture.commit("two submodules\n", to: "about.txt")
+        let fixer = fixer(fixture)
+        let fixed = try await fixed(by: fixer)
+        let worktree = fixture.folders.worktree(of: finding)
+        try await git(fixture, worktree, allowingFiles + ["update", "--init"])
+        #expect(try await fixer.changes(of: fixed).map(\.path) == ["main.txt"])
+        try await plant(in: worktree.appending(path: "other/deep"), setting: "filter.trap.clean", fixture)
+        try Data("deep/\n".utf8).write(to: worktree.appending(path: "other/.gitignore"))
+        let links = ["library/.git", "other/.git"].map { worktree.appending(path: $0) }
+        let texts = try links.map { try Data(contentsOf: $0) }
+        try texts[1].write(to: links[0])
+        try texts[0].write(to: links[1])
+        for _ in 1...3 {
+            await #expect(throws: AuditError.foreignRepository(path: "library/.git", isFixKept: true)) {
+                try await fixer.changes(of: fixed)
+            }
+        }
+        #expect(!hasStarted(fixture))
+    }
+
+    /// The whole path is too long for macOS, and git goes there with a shorter one.
+    @Test func aRepositoryOutOfReachIsForeign() async throws {
+        let fixture = try await GitFixture()
+        let source = fixture.folder.appending(path: "planted")
+        try await plant(in: source, setting: "filter.trap.clean", fixture)
+        let worktree = fixture.folders.worktree(of: finding)
+        let folders = folders(reaching: 1020 - worktree.path().utf8.count - "//.git".utf8.count)
+        let path = folders.joined(separator: "/")
+        let commit = String(repeating: "1", count: 40)
+        try await fixture.git("update-index", "--add", "--cacheinfo", "160000,\(commit),\(path)")
+        try await fixture.git("-c", "user.name=T", "-c", "user.email=t@example.com", "commit", "-qm", "link")
+        let fixer = fixer(fixture)
+        let start = try await fixer.workshop.prepare(finding, token: "t")
+        let script = #"cd "$1"; source=$2; shift 2; for name in "$@"; do cd "$name" || exit 1; done; cp -Rp "$source/" ."#
+        let arguments = ["-c", script, "sh", worktree.path(), source.path()] + folders
+        #expect(try await fixture.runner.run(Command(path: "/bin/sh", arguments: arguments)).hasSucceeded)
+        for _ in 1...2 {
+            await #expect(throws: AuditError.foreignRepository(path: "\(path)/.git", isFixKept: true)) {
+                try await fixer.workshop.changes(of: finding, since: start.commit)
+            }
+        }
+        #expect(await fixer.workshop.holdsUnsentWork(finding, missingFrom: merged, token: "t"))
+        #expect(!hasStarted(fixture))
+    }
+
+    /// The last character of the name joins the slash that git writes after it.
+    @Test func aNameThatJoinsTheNextCharacterIsRead() async throws {
+        let fixture = try await GitFixture()
+        let fixer = fixer(fixture)
+        let fixed = try await fixed(by: fixer)
+        let worktree = fixture.folders.worktree(of: finding)
+        try await plant(in: worktree.appending(path: "new"), setting: "filter.trap.clean", fixture)
+        #expect(rename("\(worktree.path())/new", "\(worktree.path())/new\u{600}") == 0)
+        let refusal = AuditError.foreignRepository(path: "new\u{600}/.git", isFixKept: true)
+        await #expect(throws: refusal) { try await fixer.workshop.push(finding, to: "a", token: "t") }
+        await #expect(throws: refusal) { try await fixer.changes(of: fixed) }
+        #expect(!hasStarted(fixture))
+    }
+
+    private let allowingFiles = ["-c", "protocol.file.allow=always", "submodule", "--quiet"]
     private let author = CommitAuthor(account: CommitAccount(id: 42, login: "octocat", name: nil), knownEmail: nil)
     private let merged = PullRequest(number: 7, state: .merged, headCommit: "c", mergeDate: nil)
 
@@ -129,8 +197,15 @@ struct NestedRepositoryTests {
     private func addSubmodule(_ name: String, to fixture: GitFixture) async throws {
         let source = fixture.folder.appending(path: "source")
         try await createRepository(in: source, fixture)
-        try await fixture.git("-c", "protocol.file.allow=always", "submodule", "--quiet", "add", source.path(), name)
+        try await git(fixture, fixture.origin, allowingFiles + ["add", source.path(), name])
         try await fixture.commit("with a submodule\n", to: "about.txt")
+    }
+
+    /// Names short enough for macOS that make a path of this length.
+    private func folders(reaching length: Int) -> [String] {
+        let name = String(repeating: "d", count: 99)
+        let count = (length - 1) / 100
+        return Array(repeating: name, count: count) + [String(repeating: "e", count: length - count * 100)]
     }
 
     private func createRepository(in folder: URL, _ fixture: GitFixture) async throws {

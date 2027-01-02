@@ -23,8 +23,7 @@ extension AppModel {
         }
     }
 
-    /// Nothing when git did not answer, which is not the same as no change.
-    func unsentChanges(of finding: Finding) async -> [FileDiff]? {
+    func unsentChanges(of finding: Finding) async throws(AuditError) -> [FileDiff] {
         do {
             let changes = try await fixer.unsentChanges(of: finding)
             if reviewErrors[finding.id]?.isForeignRepository == true {
@@ -35,16 +34,13 @@ extension AppModel {
             }
             return changes
         } catch {
-            if AuditError(error).isForeignRepository {
-                reviewErrors[finding.id] = AuditError(error)
-            }
-            return nil
+            throw AuditError(error)
         }
     }
 
     func forgetEmptyAnswers() {
         for finding in workspace.findings where finding.localFix?.hasUnfinishedAnswer == true {
-            Task { _ = await unsentChanges(of: finding) }
+            Task { _ = try? await unsentChanges(of: finding) }
         }
     }
 
@@ -84,9 +80,14 @@ extension AppModel {
 
     func discardReviewFix(of finding: Finding) {
         guard busyFindingIDs.insert(finding.id).inserted else { return }
+        reviewErrors[finding.id] = nil
         Task {
-            await fixer.discardUnsentChanges(of: finding)
-            workspace.discardReviewFix(of: finding.id)
+            do {
+                try await fixer.discardUnsentChanges(of: finding)
+                workspace.discardReviewFix(of: finding.id)
+            } catch {
+                reviewErrors[finding.id] = AuditError(error)
+            }
             busyFindingIDs.remove(finding.id)
         }
     }

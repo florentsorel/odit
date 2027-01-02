@@ -67,7 +67,7 @@ struct ReviewFixTests {
         let fixer = fixer(fixture, writing: ["main.txt": "three\n"])
         await #expect(throws: AuditError.unexpected) { try await fixer.fix(request(proposed), token: { "t" }) }
         #expect(fixture.text(of: edited) == "by hand\n")
-        await fixer.discardUnsentChanges(of: proposed)
+        try await fixer.discardUnsentChanges(of: proposed)
         #expect(fixture.text(of: edited) == "two\n")
     }
 
@@ -101,7 +101,7 @@ struct ReviewFixTests {
         try Data("by hand\n".utf8).write(to: file)
         _ = try? await fixer.fix(request(proposed), token: { "t" }) { await events.add($0) }
         #expect(await events.all.isEmpty)
-        await fixer.discardUnsentChanges(of: proposed)
+        try await fixer.discardUnsentChanges(of: proposed)
         _ = try await fixer.fix(request(proposed), token: { "t" }) { event in
             if case .downloaded = event { #expect((try? String(contentsOf: file, encoding: .utf8)) == "two\n") }
             await events.add(event)

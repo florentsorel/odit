@@ -14,7 +14,7 @@ extension Fixer {
                 try await write(request, token: token(), onEvent: onEvent)
             }
         } catch {
-            await discardUnsentChanges(of: finding)
+            try? await discardUnsentChanges(of: finding)
             throw error
         }
     }
@@ -26,8 +26,8 @@ extension Fixer {
     }
 
     /// In a task of its own: in a stopped one, every command would stop at once.
-    public func discardUnsentChanges(of finding: Finding) async {
-        await Task { try? await workshop.restore(finding) }.value
+    public func discardUnsentChanges(of finding: Finding) async throws {
+        try await Task { try await workshop.restore(finding) }.value
     }
 
     public func pushChanges(of finding: Finding, title: String, coAuthor: CoAuthor?) async throws {

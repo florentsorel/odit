@@ -105,6 +105,7 @@ public struct Fixer: Sendable {
         return try await run.start(
             in: AgentFolders(home: home, code: folders.worktree(of: request.finding), temporary: temporary),
             git: workshop.git,
+            worktree: workshop.worktree(of: request.finding),
             instructions: instructions,
             onEvent: onEvent
         )

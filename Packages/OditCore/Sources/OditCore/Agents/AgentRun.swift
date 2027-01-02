@@ -29,6 +29,7 @@ struct AgentRun<Report: Decodable & Sendable>: Sendable {
     func start(
         in folders: AgentFolders,
         git: GitCommandLine,
+        worktree: GitWorktree? = nil,
         instructions: (ToolInstructions?) -> String,
         onEvent: @escaping @Sendable (AuditEvent) async -> Void
     ) async throws -> AgentAnswer<Report> {
@@ -37,7 +38,7 @@ struct AgentRun<Report: Decodable & Sendable>: Sendable {
                 path: path,
                 arguments: adapter.arguments(schema) + profile.arguments(for: tuning),
                 folder: folders.code,
-                input: instructions(try await toolInstructions(in: folders.code, git: git))
+                input: instructions(try await toolInstructions(in: folders.code, git: git, worktree: worktree))
             ),
             in: folders
         )
@@ -49,9 +50,17 @@ struct AgentRun<Report: Decodable & Sendable>: Sendable {
         return try adapter.read(result)
     }
 
-    private func toolInstructions(in code: URL, git: GitCommandLine) async throws -> ToolInstructions? {
+    private func toolInstructions(
+        in code: URL,
+        git: GitCommandLine,
+        worktree: GitWorktree?
+    ) async throws -> ToolInstructions? {
         guard let text = adapter.toolInstructions else { return nil }
-        let files = try await git.output(["-C", code.path(percentEncoded: false), "ls-files"])
+        let files = if let worktree {
+            try await git.output(["ls-files"], in: worktree)
+        } else {
+            try await git.output(["-C", code.path(percentEncoded: false), "ls-files"])
+        }
         return ToolInstructions(text: text, files: files.split(separator: "\n").map(String.init))
     }
 

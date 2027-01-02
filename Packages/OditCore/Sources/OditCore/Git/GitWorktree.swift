@@ -13,7 +13,7 @@ struct GitWorktree: Sendable {
     /// The `.git` of the worktree itself, when it does not lead to the repository.
     var replacedLink: String? {
         let link = Self.link(in: files)
-        guard FileManager.default.fileExists(atPath: link) else { return nil }
+        guard Self.mayExist(link) else { return nil }
         return Self.target(ofLinkIn: files) == Self.realPath(repository) ? nil : link
     }
 
@@ -21,7 +21,7 @@ struct GitWorktree: Sendable {
     func nestedRepository(at path: String) -> Nested? {
         let folder = "\(files)/\(path)"
         let link = Self.link(in: folder)
-        guard FileManager.default.fileExists(atPath: link) else { return nil }
+        guard Self.mayExist(link) else { return nil }
         guard let target = Self.target(ofLinkIn: folder), let repository = Self.realPath(repository),
             target.hasPrefix("\(repository)/modules/")
         else { return .foreign(link: link) }
@@ -31,6 +31,13 @@ struct GitWorktree: Sendable {
     enum Nested {
         case submodule(GitWorktree)
         case foreign(link: String)
+    }
+
+    /// Git uses shorter paths than Odit, so it can open a file that is out of reach here: only a file that is known to
+    /// be missing is taken for missing.
+    private static func mayExist(_ path: String) -> Bool {
+        var info = stat()
+        return lstat(path, &info) == 0 || (errno != ENOENT && errno != ENOTDIR)
     }
 
     private static func link(in folder: String) -> String {
@@ -43,10 +50,10 @@ struct GitWorktree: Sendable {
         guard let text = try? String(contentsOfFile: link(in: folder), encoding: .utf8),
             let path = text.wholeMatch(of: /gitdir: (.+)\n/)?.1
         else { return nil }
-        return realPath(path.hasPrefix("/") ? String(path) : "\(folder)/\(path)")
+        return realPath(path.utf8.first == UInt8(ascii: "/") ? String(path) : "\(folder)/\(path)")
     }
 
-    private static func realPath(_ path: String) -> String? {
+    static func realPath(_ path: String) -> String? {
         guard let real = realpath(path, nil) else { return nil }
         defer { free(real) }
         return String(cString: real)

@@ -52,18 +52,7 @@ struct FixReview: View {
 
     @ViewBuilder private var changes: some View {
         if let failure {
-            Label {
-                VStack(alignment: .leading, spacing: Spacing.related) {
-                    Text("The changes of this fix cannot be read.")
-                    Text(failure.message)
-                    if let details = failure.details {
-                        Text(verbatim: details)
-                            .textSelection(.enabled)
-                    }
-                }
-            } icon: {
-                Image(systemName: "exclamationmark.triangle")
-            }
+            UnreadableChangesView(error: failure)
         } else if let files {
             ForEach(files) { file in
                 FileDiffView(file: file)

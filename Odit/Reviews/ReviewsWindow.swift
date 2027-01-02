@@ -6,6 +6,7 @@ struct ReviewsWindow: View {
     @Environment(AppModel.self) private var model
     let findingID: Finding.ID?
     @State private var changes: [FileDiff]?
+    @State private var failure: AuditError?
 
     var body: some View {
         if let findingID, let finding = model.workspace.finding(id: findingID), finding.localFix?.pullRequest != nil {
@@ -29,6 +30,12 @@ struct ReviewsWindow: View {
     @ViewBuilder private func content(for finding: Finding) -> some View {
         if let run = model.currentFix, run.finding.id == finding.id {
             ReviewProgressView(run: run)
+        } else if let failure {
+            ScrollView {
+                UnreadableChangesView(error: failure)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(Spacing.section)
+            }
         } else if let changes, !changes.isEmpty {
             ReviewChanges(finding: finding, changes: changes)
         } else if changes != nil {
@@ -51,7 +58,13 @@ struct ReviewsWindow: View {
     /// The worktree is left alone while the agent or git works in it.
     private func reload(_ finding: Finding) async {
         guard !isBusy(finding) else { return }
-        changes = await model.unsentChanges(of: finding) ?? []
+        do throws(AuditError) {
+            changes = try await model.unsentChanges(of: finding)
+            failure = nil
+        } catch {
+            guard !Task.isCancelled else { return }
+            failure = error
+        }
         await model.loadReviews(of: finding.id)
     }
 }

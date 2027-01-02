@@ -182,9 +182,12 @@ struct FixWorkshop: Sendable {
 
     @discardableResult
     private func inWorktree(of finding: Finding, _ arguments: [String], token: String? = nil) async throws -> String {
+        try await git.output(arguments, in: worktree(of: finding), token: token)
+    }
+
+    func worktree(of finding: Finding) -> GitWorktree {
         let gitFolder = folders.repository(finding.repositoryID).appending(path: ".git/worktrees/\(finding.id)")
-        let worktree = GitWorktree(files: path(folders.worktree(of: finding)), repository: path(gitFolder))
-        return try await git.output(arguments, in: worktree, token: token)
+        return GitWorktree(files: path(folders.worktree(of: finding)), repository: path(gitFolder))
     }
 
     private func path(_ url: URL) -> String {

@@ -8,7 +8,7 @@ struct AgentStep: View {
         VStack(alignment: .leading, spacing: Spacing.group) {
             OnboardingStepHeader(
                 title: "Choose your agent",
-                subtitle: "The agent reads the code during audits and writes the fixes you ask for. Odit uses the account it is already signed in to."
+                subtitle: "The agent reads the code during audits and writes the fixes you ask for. It sends what it reads to its provider, with the account it is already signed in to."
             )
             AgentPicker()
             Grid(alignment: .leading, horizontalSpacing: Spacing.group, verticalSpacing: Spacing.related) {

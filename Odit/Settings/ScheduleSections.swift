@@ -13,7 +13,7 @@ struct ScheduleSections: View {
             }
             Stepper("At most \(schedule.dailyLimit) audits a day", value: $schedule.dailyLimit, in: 1...72)
         } footer: {
-            Text("The daily limit keeps audits from using up the plan of your agent.")
+            Text("The daily limit reduces how much of your agent's plan the audits use. It never blocks an audit you start yourself.")
         }
         Section {
             Toggle("Keep auditing when the window is closed", isOn: $schedule.keepsRunningInMenuBar)

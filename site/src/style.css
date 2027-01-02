@@ -1,0 +1,92 @@
+@import "tailwindcss" source("./");
+
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ground: #121416;
+  --color-panel: #1a1d20;
+  --color-edge: #33393c;
+  --color-ink: #f0f2f1;
+  --color-soft: #bcc4c0;
+  --color-faint: #98a19d;
+  --color-mint: #58e6a6;
+  --color-removed: #3a1f22;
+  --color-removed-ink: #f2b8b5;
+  --color-added: #16382a;
+  --color-added-ink: #c5f7de;
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-mint);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-ground);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* One line of a diff: its sign, then its text. */
+  .line {
+    display: grid;
+    grid-template-columns: clamp(1.75rem, 4vw, 3.5rem) minmax(0, 1fr);
+    padding-right: 1.5rem;
+  }
+
+  .line::before {
+    content: var(--sign) / "";
+    text-align: center;
+  }
+
+  .line-removed {
+    --sign: "-";
+    background: var(--color-removed);
+    color: var(--color-removed-ink);
+  }
+
+  .line-added {
+    --sign: "+";
+    background: var(--color-added);
+    color: var(--color-added-ink);
+  }
+
+  .line-place {
+    --sign: "@";
+    color: var(--color-faint);
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}

@@ -21,5 +21,6 @@ struct ScheduleSections: View {
         } footer: {
             Text("Odit stays in the menu bar. Nothing runs while the Mac sleeps.")
         }
+        NotificationSection()
     }
 }

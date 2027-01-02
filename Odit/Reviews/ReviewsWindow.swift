@@ -11,6 +11,7 @@ struct ReviewsWindow: View {
     var body: some View {
         if let findingID, let finding = model.workspace.finding(id: findingID), finding.localFix?.pullRequest != nil {
             content(for: finding)
+                .followsFront(as: .reviews(finding.id))
                 .navigationTitle(Text(verbatim: finding.title))
                 .navigationSubtitle(Text(verbatim: subtitle(for: finding)))
                 .toolbar {

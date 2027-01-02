@@ -14,8 +14,7 @@ struct ScheduleStep: View {
                 ScheduleSections(schedule: $model.schedule)
             }
             .formStyle(.grouped)
-            .scrollDisabled(true)
-            .fixedSize(horizontal: false, vertical: true)
+            .scrollBounceBehavior(.basedOnSize)
             // Hack: a grouped form insets its sections and offers no way to remove that inset.
             // The negative padding lines the sections up with the header. Remove it if SwiftUI
             // ever lets a grouped form go edge to edge.

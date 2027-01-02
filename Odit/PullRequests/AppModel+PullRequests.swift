@@ -77,6 +77,9 @@ extension AppModel {
             if isMerged || finding.localFix?.pullRequestState != pullRequest.state {
                 workspace.follow(pullRequest.state, of: finding.id, at: pullRequest.mergeDate ?? .now)
             }
+            if isMerged, finding.status != .fixed {
+                tell(.merged, of: finding.id)
+            }
             if isMerged {
                 cleanUp(finding, mergedIn: pullRequest)
             }

@@ -291,6 +291,46 @@
         }
       }
     },
+    "%lld new findings in %@": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld new finding in %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld new findings in %2$@"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld nouveau constat dans %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld nouveaux constats dans %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld of %lld": {
       "localizations": {
         "fr": {
@@ -391,6 +431,46 @@
         }
       }
     },
+    "%lld review comments to answer in %@": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld review comment to answer in %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld review comments to answer in %2$@"
+                }
+              }
+            }
+          }
+        },
+        "fr": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld commentaire de review à traiter dans %2$@"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld commentaires de review à traiter dans %2$@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "A fix is ready on this Mac. It has no pull request yet.": {
       "localizations": {
         "fr": {
@@ -461,6 +541,16 @@
         }
       }
     },
+    "Allow Notifications…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autoriser les notifications…"
+          }
+        }
+      }
+    },
     "An audit only reads the code. It never changes it.": {
       "localizations": {
         "fr": {
@@ -487,6 +577,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Répondre à la review"
+          }
+        }
+      }
+    },
+    "Answer to the review ready in %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réponse à la review prête dans %@"
           }
         }
       }
@@ -647,6 +747,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Audits"
+          }
+        }
+      }
+    },
+    "Audits are on hold": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les audits sont suspendus"
           }
         }
       }
@@ -1431,6 +1541,16 @@
         }
       }
     },
+    "Fix ready to review in %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correctif prêt à relire dans %@"
+          }
+        }
+      }
+    },
     "Fix this comment": {
       "localizations": {
         "fr": {
@@ -1527,6 +1647,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Suit les nouvelles versions"
+          }
+        }
+      }
+    },
+    "For new findings, fixes that are ready or failed, review comments, merged pull requests and audits that stop. Without a sound, and never for what you already have in front of you.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pour les nouveaux constats, les correctifs prêts ou en échec, les commentaires de review, les pull requests mergées et les audits qui s’arrêtent. Sans son, et jamais pour ce que vous avez déjà sous les yeux."
           }
         }
       }
@@ -1637,6 +1767,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "GitHub est déconnecté. Les audits sont suspendus."
+          }
+        }
+      }
+    },
+    "GitHub is disconnected. Sign in again in the settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GitHub est déconnecté. Reconnectez-vous dans les réglages."
           }
         }
       }
@@ -2481,6 +2621,16 @@
         }
       }
     },
+    "Pull request merged in %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pull request mergée dans %@"
+          }
+        }
+      }
+    },
     "Push to Pull Request": {
       "localizations": {
         "fr": {
@@ -2911,6 +3061,16 @@
         }
       }
     },
+    "Send notifications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Envoyer des notifications"
+          }
+        }
+      }
+    },
     "Set Up Odit": {
       "localizations": {
         "fr": {
@@ -2937,6 +3097,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Réglages…"
+          }
+        }
+      }
+    },
+    "Several audits failed in a row": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs audits de suite ont échoué"
           }
         }
       }
@@ -3321,6 +3491,16 @@
         }
       }
     },
+    "The answer to the review failed in %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La réponse à la review a échoué dans %@"
+          }
+        }
+      }
+    },
     "The audit of %@ failed. %@": {
       "localizations": {
         "fr": {
@@ -3447,6 +3627,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Les constats corrigés ou rejetés sont gardés ici."
+          }
+        }
+      }
+    },
+    "The fix failed in %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le correctif a échoué dans %@"
           }
         }
       }
@@ -3976,6 +4166,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "macOS demande d’abord votre accord."
+          }
+        }
+      }
+    },
+    "macOS does not let Odit send notifications.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS ne laisse pas Odit envoyer de notifications."
           }
         }
       }

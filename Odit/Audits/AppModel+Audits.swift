@@ -95,10 +95,11 @@ extension AppModel {
         finishedAudits[repository.id] = nil
         currentAudit = run
         auditPace.start(repository.id, isAutomatic: isAutomatic, at: run.start)
+        Task { await notifier.auditStarts(isAutomatic: isAutomatic) }
         let request = request(for: repository, model: model)
         auditTask = Task {
             do {
-                finish(run, findingCount: try await withoutAppNap { try await self.audit(request) })
+                finish(run, with: try await withoutAppNap { try await self.audit(request) })
             } catch {
                 if !Task.isCancelled { fail(run, of: request, with: AuditError(error)) }
             }
@@ -106,18 +107,23 @@ extension AppModel {
         }
     }
 
-    private func finish(_ run: AuditRun, findingCount: Int) {
+    private func finish(_ run: AuditRun, with newFindings: [Finding]) {
         auditPace.succeed()
+        notifier.withdraw(AuditsStop.failuresNoticeID)
         finishedAudits[run.repository.id] = FinishedAudit(
             run: currentAudit ?? run,
             end: .now,
-            findingCount: findingCount
+            findingCount: newFindings.count
         )
+        if run.isAutomatic { tell(.newFindings(newFindings, in: run.repository.id)) }
     }
 
     private func fail(_ run: AuditRun, of request: AuditRequest, with error: AuditError) {
-        auditPace.fail(with: error, isAutomatic: run.isAutomatic, at: .now)
+        let startsFailingTooOften = auditPace.fail(with: error, isAutomatic: run.isAutomatic, at: .now)
         workspace.recordFailure(error, of: request, at: .now)
+        if startsFailingTooOften, let failure = workspace.failedAudits.last {
+            tell(.auditsStopped(.repeatedFailures(last: failure)))
+        }
         if !run.isAutomatic { runError = error }
         if case .gitHub(let error) = error, error.endsSignIn { handleFailure(error) }
     }
@@ -132,7 +138,7 @@ extension AppModel {
         return try await work()
     }
 
-    private func audit(_ request: AuditRequest) async throws -> Int {
+    private func audit(_ request: AuditRequest) async throws -> [Finding] {
         let finder = ExecutableFinder.mac
         let auditor = Auditor(finder: finder, runner: MacCommandRunner(finder: finder), folder: Self.auditFolder)
         let outcome = try await auditor.audit(request, token: gitHub.accessToken) { [weak self] event in

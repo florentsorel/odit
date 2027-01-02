@@ -37,6 +37,7 @@ struct OnboardingView: View {
 
     private func finish() {
         model.isSetUp = true
+        model.askNotificationPermission()
         step = .welcome
         openWindow(id: WindowID.main)
         dismissWindow(id: WindowID.onboarding)

@@ -14,6 +14,8 @@ public struct LocalFix: Codable, Equatable, Sendable {
     public internal(set) var pullRequestState: PullRequestState?
     public internal(set) var reviewFix: ReviewFix?
     var answeredThreadIDs: Set<ReviewThread.ID>?
+    /// Missing from the pull requests of the versions that did not tell about new comments.
+    var knownThreadIDs: Set<ReviewThread.ID>?
     var isAnswerUnfinished: Bool?
 
     /// An agent started to answer a review and was interrupted by the end of the app.

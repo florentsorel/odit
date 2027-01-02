@@ -26,7 +26,7 @@ struct FindingInspectorModifier: ViewModifier {
                     }
             }
             .onGeometryChange(for: Double.self) { Double($0.size.width) } action: { windowWidth = $0 }
-            .onChange(of: findings.isEmpty, followSelection)
+            .onChange(of: findings.isEmpty, initial: true, followSelection)
             .onChange(of: isPresented, reopenIfNeeded)
     }
 

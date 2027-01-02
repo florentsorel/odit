@@ -32,6 +32,17 @@ struct AuditPaceTests {
         #expect(pace.setback(at: start) == expected)
     }
 
+    @Test mutating func theFailureThatSlowsThePaceIsReportedOnce() throws {
+        let first = (1...4).map { _ in pace.fail(with: .unreadableReport, isAutomatic: true, at: start) }
+        #expect(first == [false, false, true, false])
+        pace = try JSONDecoder().decode(AuditPace.self, from: JSONEncoder().encode(pace))
+        let afterRelaunch = pace.fail(with: .unreadableReport, isAutomatic: true, at: start)
+        #expect(!afterRelaunch)
+        pace.succeed()
+        let second = (1...3).map { _ in pace.fail(with: .unreadableReport, isAutomatic: true, at: start) }
+        #expect(second == [false, false, true])
+    }
+
     @Test mutating func aSlowPaceIsSlowedToo() {
         fail(times: 3)
         #expect(due(every: 3 * hour) == start.addingTimeInterval(6 * hour))

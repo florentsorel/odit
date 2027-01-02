@@ -39,6 +39,7 @@ Then you decide. Reject a finding and say why, and the next audits are told not 
 - **Reviews**: when reviewers comment on the pull request, pick the comments worth fixing. The agent does them, and you read the result before it is pushed.
 - **Your choice of model**: one for the audits, another for the fixes, and a different one for a repository or for the fix of a single finding.
 - **A menu bar item**: Odit keeps auditing with its window closed. Nothing runs while the Mac sleeps.
+- **Notifications**: for new findings, fixes that are ready, review comments, merged pull requests and audits that stop. No sound, and nothing for what is already on screen.
 - **English and French**.
 
 <p align="center">

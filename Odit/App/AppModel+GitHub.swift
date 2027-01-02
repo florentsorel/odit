@@ -2,7 +2,14 @@ import OditCore
 
 extension AppModel {
     func restoreGitHubSignIn() {
-        connect { model in try await model.gitHub.restore() }
+        connect { model in
+            do {
+                return try await model.gitHub.restore()
+            } catch {
+                model.tellDisconnection()
+                throw error
+            }
+        }
     }
 
     func signInWithBrowser() {
@@ -65,6 +72,7 @@ extension AppModel {
             return
         }
         gitHubSignIn = .signedIn(login: account.login, method: account.credential.method)
+        notifier.withdraw(AuditsStop.disconnectedNoticeID)
         checkPullRequestsNow()
         await loadRepositories()
     }
@@ -86,6 +94,7 @@ extension AppModel {
     func handleFailure(_ error: GitHubError) {
         gitHubError = error
         if error.endsSignIn {
+            tellDisconnection()
             forgetGitHubAccount()
         }
     }

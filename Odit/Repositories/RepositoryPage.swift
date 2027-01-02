@@ -16,7 +16,6 @@ struct RepositoryPage: View {
                     RepositoryAuditMenu(target: .repository(repository.id))
                 }
             }
-            .onChange(of: model.repositoryTab, clearSelection)
             .navigationTitle(Text(verbatim: repository.name))
             .navigationSubtitle(Text(verbatim: subtitle))
     }
@@ -41,9 +40,5 @@ struct RepositoryPage: View {
 
     private var openFindingCount: Int {
         model.workspace.findings(in: repository.id, scope: .open).count
-    }
-
-    private func clearSelection() {
-        model.selectedFindingIDs = []
     }
 }

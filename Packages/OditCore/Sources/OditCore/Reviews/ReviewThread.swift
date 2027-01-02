@@ -44,6 +44,10 @@ public struct ReviewThread: Identifiable, Equatable, Sendable {
         return lines.count == 1 ? "\(path):\(lines.lowerBound)" : "\(path):\(lines.lowerBound)-\(lines.upperBound)"
     }
 
+    func isWritten(by login: String?) -> Bool {
+        login != nil && comments.first?.author == login
+    }
+
     /// GitHub gives the code from the start of its block to the last line of the remark. The lines of the remark are
     /// all kept, up to a limit.
     public func excerpt(atLeast minimum: Int, atMost maximum: Int) -> FileDiff.Hunk? {

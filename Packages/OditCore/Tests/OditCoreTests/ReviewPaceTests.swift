@@ -12,8 +12,8 @@ struct ReviewPaceTests {
         #expect(pace.isDue(page, isWindowVisible: isVisible, at: start))
     }
 
-    @Test(arguments: [(119.0, true, false), (120, true, true), (3600, false, false)])
-    mutating func theyAreReadAgainWhileThePersonCanSeeThem(wait: TimeInterval, isVisible: Bool, expected: Bool) {
+    @Test(arguments: [(119.0, true, false), (120, true, true), (899, false, false), (900, false, true)])
+    mutating func theyAreReadLessOftenWithoutAWindow(wait: TimeInterval, isVisible: Bool, expected: Bool) {
         pace.start(page, at: start)
         #expect(pace.isDue(page, isWindowVisible: isVisible, at: start.addingTimeInterval(wait)) == expected)
     }

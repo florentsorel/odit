@@ -39,13 +39,16 @@ public struct AuditPace: Codable, Equatable, Sendable {
     }
 
     /// A usage limit is not a failure of the audits: they work again once it is over. Neither is the end of the sign-in,
-    /// which stops them until the person signs in again.
-    public mutating func fail(with error: AuditError, isAutomatic: Bool, at date: Date) {
+    /// which stops them until the person signs in again. Returns whether this failure is the one that slows the pace.
+    @discardableResult
+    public mutating func fail(with error: AuditError, isAutomatic: Bool, at date: Date) -> Bool {
+        let hadFailedTooOften = hasFailedTooOften
         switch error {
         case .usageLimitReached: followUsageLimit(in: error, at: date)
         case .gitHub(let error) where error.endsSignIn: break
         default: failureCount += isAutomatic ? 1 : 0
         }
+        return hasFailedTooOften && !hadFailedTooOften
     }
 
     /// The fixes use the same plan as the audits.

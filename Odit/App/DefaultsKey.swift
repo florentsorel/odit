@@ -8,6 +8,7 @@ enum DefaultsKey {
     static let agentTunings = "agentTunings"
     static let fixTunings = "fixTunings"
     static let namesAgentInCommits = "namesAgentInCommits"
+    static let sendsNotifications = "sendsNotifications"
     static let repositoryChoices = "repositoryChoices"
     static let showsAuditDetails = "showsAuditDetails"
     static let organizationColumnWidth = "organizationColumnWidth"

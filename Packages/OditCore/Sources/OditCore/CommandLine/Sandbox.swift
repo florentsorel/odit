@@ -22,7 +22,8 @@ struct Sandbox: Equatable, Sendable {
     }
 
     /// The last rule that matches wins, so each refusal comes before its exceptions. Opening an app or sending it an
-    /// event is refused because the app would work outside of the sandbox.
+    /// event is refused because the app would work outside of the sandbox. A `.git` is refused in the temporary folder too:
+    /// a folder that holds one could be moved to the code, and git starts the programs named in its settings.
     private func profile(for program: String) -> String {
         """
         (version 1)
@@ -32,6 +33,7 @@ struct Sandbox: Equatable, Sendable {
         (deny file-write*)
         (allow file-write* (literal "/dev/null") \(Self.folders(writable)))
         (deny file-write* \(Self.folders(protected)))
+        (deny file-write* (regex #"/\\.[gG][iI][tT](/|$)"))
         (deny file-read-data \(Self.folders(Self.privateFolders)))
         (allow file-read* file-read-data \(Self.folders([program] + readable + writable)))
         (deny appleevent-send)

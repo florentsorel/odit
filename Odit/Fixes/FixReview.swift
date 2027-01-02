@@ -7,7 +7,7 @@ struct FixReview: View {
     let finding: Finding
     let fix: LocalFix
     @State private var files: [FileDiff]?
-    @State private var hasFailed = false
+    @State private var failure: AuditError?
     /// An alert of its own: the one of the main window would open there.
     @State private var pendingDiscard: Finding?
     @State private var pendingPullRequest: Finding?
@@ -51,8 +51,8 @@ struct FixReview: View {
     }
 
     @ViewBuilder private var changes: some View {
-        if hasFailed {
-            Label("The changes of this fix cannot be read.", systemImage: "exclamationmark.triangle")
+        if let failure {
+            UnreadableChangesView(error: failure)
         } else if let files {
             ForEach(files) { file in
                 FileDiffView(file: file)
@@ -66,9 +66,9 @@ struct FixReview: View {
     private func loadChanges() async {
         do {
             files = try await model.changes(of: finding)
-            hasFailed = false
+            failure = nil
         } catch {
-            hasFailed = !Task.isCancelled
+            failure = Task.isCancelled ? nil : AuditError(error)
         }
     }
 

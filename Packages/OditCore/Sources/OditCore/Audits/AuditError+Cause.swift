@@ -1,10 +1,14 @@
 extension AuditError {
-    /// Any repository would have failed the same way, at once.
+    /// Any repository would have failed the same way, at once, or it is about a fix and not about an audit.
     var canComeFromRepository: Bool {
         switch self {
-        case .gitHub, .usageLimitReached, .agentNotFound, .agentNotSupported, .notSaved: false
+        case .gitHub, .usageLimitReached, .agentNotFound, .agentNotSupported, .foreignRepository, .notSaved: false
         default: true
         }
+    }
+
+    public var isForeignRepository: Bool {
+        if case .foreignRepository = self { true } else { false }
     }
 
     /// Most often the connection of the Mac, but a repository can also lose it every time.

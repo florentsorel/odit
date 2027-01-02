@@ -180,16 +180,14 @@ struct FixWorkshop: Sendable {
         try await git.output(["-C", path(folders.repository(finding.repositoryID))] + arguments, token: token)
     }
 
-    /// The agent can write in the worktree, so the link to the repository that git keeps there is not trusted: another
-    /// one could bring settings that start a program.
     @discardableResult
     private func inWorktree(of finding: Finding, _ arguments: [String], token: String? = nil) async throws -> String {
+        try await git.output(arguments, in: worktree(of: finding), token: token)
+    }
+
+    func worktree(of finding: Finding) -> GitWorktree {
         let gitFolder = folders.repository(finding.repositoryID).appending(path: ".git/worktrees/\(finding.id)")
-        let worktree = path(folders.worktree(of: finding))
-        return try await git.output(
-            ["-C", worktree, "--git-dir", path(gitFolder), "--work-tree", worktree] + arguments,
-            token: token
-        )
+        return GitWorktree(files: path(folders.worktree(of: finding)), repository: path(gitFolder))
     }
 
     private func path(_ url: URL) -> String {

@@ -78,7 +78,7 @@ struct WorkspaceQueueTests {
         AuditError.usageLimitReached(until: nil), .gitHub(.offline), .agentNotFound,
         .gitFailed(details: "fatal: unable to access 'https://github.com/acme/a/': Could not resolve host: github.com"),
         .agentFailed(details: "Unable to connect to API. Check your internet connection"),
-        .agentFailed(details: "Connection lost mid-response"),
+        .agentFailed(details: "Connection lost mid-response"), .foreignRepository(path: "a/.git", isFixKept: true),
     ])
     mutating func whatComesFromOutsideLeavesTheQueueAsItIs(error: AuditError) {
         queue("a", "b")

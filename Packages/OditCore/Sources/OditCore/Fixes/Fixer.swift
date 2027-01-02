@@ -41,6 +41,9 @@ public struct Fixer: Sendable {
             }
         } catch {
             await discard(request.finding)
+            if case AuditError.foreignRepository(let path, _) = error {
+                throw AuditError.foreignRepository(path: path, isFixKept: false)
+            }
             throw error
         }
     }
@@ -102,6 +105,7 @@ public struct Fixer: Sendable {
         return try await run.start(
             in: AgentFolders(home: home, code: folders.worktree(of: request.finding), temporary: temporary),
             git: workshop.git,
+            worktree: workshop.worktree(of: request.finding),
             instructions: instructions,
             onEvent: onEvent
         )

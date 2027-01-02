@@ -24,20 +24,20 @@
 
 ## Overview
 
-Odit goes through your repositories one at a time, with the coding agent you already have on your Mac. Each audit looks at a part of the code that the last ones did not, and brings back five findings at most: performance, cost, reliability, errors and security. Every finding comes with its proof, its lines of code and a score.
+Odit goes through your repositories one at a time, with the coding agent you already have on your Mac. Each audit is asked to look at a part of the code that the last ones did not, and to bring back its five best findings at most: performance, cost, reliability and security. Every finding comes with its proof, a score and, when it has them, its lines of code.
 
-Then you decide. Reject a finding and say why, and it does not come back. Or ask for a fix, read it, and let Odit open the pull request.
+Then you decide. Reject a finding and say why, and the next audits are told not to report it again. Or ask for a fix, read it, and let Odit open the pull request.
 
 ---
 
 ## Features
 
-- **Automatic audits**: one repository at the pace you choose, with a limit per day. A queue decides what goes first, and a repository can be picked more often than the others.
+- **Automatic audits**: one repository at the pace you choose, with a limit per day. A queue decides what goes first, and a repository can be picked more often than the others. They use the plan of your agent, so start with a low limit.
 - **Findings worth reading**: each one has a proof, a severity, and a score made of its impact, its reach, its confidence and the effort it takes.
 - **Fixes you review**: the agent writes the change in a branch and a folder of its own. You read the diff, open it in your editor, change what you want, or throw it away.
 - **Pull requests**: Odit commits, pushes and opens the pull request with the GitHub CLI, then closes the finding once it is merged.
 - **Reviews**: when reviewers comment on the pull request, pick the comments worth fixing. The agent does them, and you read the result before it is pushed.
-- **Your choice of model**: one for the audits, another for the fixes, and a different one for a repository or a single finding.
+- **Your choice of model**: one for the audits, another for the fixes, and a different one for a repository or for the fix of a single finding.
 - **A menu bar item**: Odit keeps auditing with its window closed. Nothing runs while the Mac sleeps.
 - **English and French**.
 
@@ -56,9 +56,10 @@ Then you decide. Reject a finding and say why, and it does not come back. Or ask
 | Agent | Audits | Fixes |
 | :--- | :---: | :---: |
 | [Claude Code](https://code.claude.com/docs) | Yes | Yes |
-| [Antigravity](https://antigravity.google) | Yes | Yes |
-| Codex, Gemini CLI, Cursor | Not yet | Not yet |
+| [Antigravity](https://antigravity.google) (its `agy` command) | Yes | Yes |
+| Codex, Cursor | Not yet | Not yet |
 
+- Git, which comes with the command line tools of Apple (`xcode-select --install`).
 - The [GitHub CLI](https://cli.github.com), signed in, to open pull requests.
 
 ---
@@ -67,16 +68,17 @@ Then you decide. Reject a finding and say why, and it does not come back. Or ask
 
 There is no release yet. Until the first one, [build Odit from the sources](#build).
 
-Odit is not signed with an Apple developer certificate. macOS blocks the first launch of a downloaded copy: open **System Settings**, then **Privacy & Security**, and choose **Open Anyway**.
+Odit is not signed with an Apple developer certificate. macOS blocks the first launch of a downloaded copy: open **System Settings**, then **Privacy & Security**, and choose **Open Anyway**. A copy you build yourself is not blocked.
 
 ---
 
 ## Your code and your accounts
 
-- **No server.** The code goes from GitHub to your Mac, then to the agent you chose. Odit has no account of its own and collects nothing.
-- **An audit only reads.** The agent has no shell, cannot write, and cannot open a file outside of the repository. What a repository brings with it, such as hooks or settings, is not run.
-- **Your GitHub token stays with Odit.** It is kept in the Keychain and never given to the agent. Odit itself only reads GitHub with it: everything it writes there goes through the GitHub CLI.
-- **Nothing leaves by itself.** A fix stays on your Mac until you have read it. Your own clones are never touched: Odit works in `~/.odit`.
+- **No server of ours.** The code goes from GitHub to your Mac. The agent you chose then sends what it reads to its provider (Anthropic for Claude Code, Google for Antigravity), under the terms of your account there. This includes the automatic audits. Odit has no account of its own and collects nothing.
+- **An audit only reads.** The agent gets no shell and no tool that writes, and its file tools are limited to a copy of the repository. The hooks and settings that a repository brings with it are not run.
+- **A fix only edits files.** The agent changes the files of its own copy and still has no shell, so nothing is built or tested: check the change before you merge it.
+- **Your GitHub token stays with Odit.** It is kept in the Keychain, or asked from the GitHub CLI each time if you sign in with it, and never given to the agent. GitHub has no read-only access to private repositories for this kind of sign-in, so the token could write, but Odit only reads with it. Pushes and pull requests use the account of the GitHub CLI.
+- **Nothing is pushed by itself.** A fix stays on your Mac until you create its pull request. Your own clones are never touched: an audit works in a temporary copy that is deleted afterwards, and the fixes are in `~/.odit`.
 
 ---
 

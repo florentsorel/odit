@@ -37,7 +37,8 @@ struct ReviewThreadList: View {
             ToolbarItem {
                 AgentTuningMenu(
                     tuning: $model[fixTuningOf: finding.id],
-                    inherited: model.inheritedFixTuning(of: finding)
+                    inherited: model.inheritedFixTuning(of: finding),
+                    isInToolbar: true
                 )
             }
             ToolbarSpacer(.fixed)

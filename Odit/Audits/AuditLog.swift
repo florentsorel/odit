@@ -3,7 +3,8 @@ import SwiftUI
 
 struct AuditLog: View {
     let entries: [AuditProgress.Entry]
-    var height = Layout.auditLogHeight
+    /// Without one, the log takes the space it is given.
+    var height: CGFloat? = Layout.auditLogHeight
 
     var body: some View {
         VStack(spacing: 0) {

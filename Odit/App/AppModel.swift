@@ -11,7 +11,10 @@ final class AppModel {
     var selectedAgentID: Agent.ID {
         didSet {
             defaults.set(selectedAgentID, forKey: DefaultsKey.selectedAgentID)
-            if selectedAgentID != oldValue { auditPace.forgetFailures() }
+            if selectedAgentID != oldValue {
+                auditPace.forgetFailures()
+                notifier.withdraw(AuditsStop.failuresNoticeID)
+            }
         }
     }
     var agentTunings: [Agent.ID: AgentTuning] {
@@ -69,6 +72,7 @@ final class AppModel {
             selectedFindingIDs = []
             repositoryTab = .findings
             defaults.set(sidebarSelection?.rawValue, forKey: DefaultsKey.sidebarSelection)
+            forgetSeenFindings()
         }
     }
     var gitHubSignIn: GitHubSignIn
@@ -82,7 +86,13 @@ final class AppModel {
     /// The remarks of the open pull requests, as GitHub gave them last.
     var reviewThreads: [Finding.ID: [ReviewThread]] = [:]
     var reviewErrors: [Finding.ID: AuditError] = [:]
-    var repositoryTab = RepositoryTab.findings
+    var repositoryTab = RepositoryTab.findings {
+        didSet {
+            guard repositoryTab != oldValue else { return }
+            selectedFindingIDs = []
+            forgetSeenFindings()
+        }
+    }
     var runError: AuditError?
 
     @ObservationIgnored let notifier: Notifier

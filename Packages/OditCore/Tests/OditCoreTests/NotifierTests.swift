@@ -1,4 +1,5 @@
-import OditCore
+import Foundation
+@testable import OditCore
 import Testing
 
 @MainActor
@@ -46,6 +47,43 @@ struct NotifierTests {
             .newFindings([critical, low], in: "acme/payments"),
             .newFindings([low], in: "acme/payments"),
         ])
+    }
+
+    @Test(arguments: [
+        (Screen.main(page: .repository("acme/payments"), tab: .findings, selection: []), 1),
+        (.main(page: .findings(.toTriage), tab: .findings, selection: []), 1),
+        (.main(page: .repository("acme/payments"), tab: .audits, selection: []), 2),
+        (.main(page: .repository("acme/tracker"), tab: .findings, selection: []), 2),
+        (.fix("AUD-0001"), 2),
+    ])
+    func theFindingsThePersonSawAreNotToldAgain(screen: Screen, expectedCount: Int) async {
+        let notifier = notifier()
+        let second = Fixtures.finding("AUD-0002")
+        await notifier.tell(.newFindings([finding], in: "acme/payments"), on: nil)
+        notifier.personSees(screen)
+        await notifier.tell(.newFindings([second], in: "acme/payments"), on: nil)
+        #expect(center.shown.last == .newFindings([finding, second].suffix(expectedCount), in: "acme/payments"))
+    }
+
+    @Test func onlyAnAuditStartedByHandAsksForThePermission() async {
+        await notifier().auditStarts(isAutomatic: true)
+        #expect(center.askCount == 0)
+        await notifier().auditStarts(isAutomatic: false)
+        #expect(center.askCount == 1)
+    }
+
+    /// Turning the notifications off must not leave an old one behind.
+    @Test(arguments: [true, false])
+    func aStopThatIsOverIsWithdrawn(isStillEnabled: Bool) async {
+        let notifier = notifier()
+        let failure = FailedAudit(repositoryID: "acme/tool", date: .distantPast, agentID: "a", error: .unexpected)
+        await notifier.tell(.auditsStopped(.disconnected), on: nil)
+        await notifier.tell(.auditsStopped(.repeatedFailures(last: failure)), on: nil)
+        notifier.isEnabled = isStillEnabled
+        notifier.withdraw(AuditsStop.disconnectedNoticeID)
+        #expect(center.withdrawn == [center.shown[0].id])
+        notifier.withdraw(AuditsStop.failuresNoticeID)
+        #expect(center.withdrawn == center.shown.map(\.id))
     }
 
     private func notifier(isEnabled: Bool = true) -> Notifier {

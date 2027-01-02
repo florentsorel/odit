@@ -1,3 +1,4 @@
+import OditCore
 import SwiftUI
 
 struct RepositoryTabPicker: View {

@@ -85,7 +85,6 @@ extension AppModel {
     }
 
     private func startByHand(_ repository: Repository, model: AgentModel.ID? = nil) {
-        askNotificationPermission()
         runError = nil
         repositoryTab = .findings
         start(repository, model: model, isAutomatic: false)
@@ -96,6 +95,7 @@ extension AppModel {
         finishedAudits[repository.id] = nil
         currentAudit = run
         auditPace.start(repository.id, isAutomatic: isAutomatic, at: run.start)
+        Task { await notifier.auditStarts(isAutomatic: isAutomatic) }
         let request = request(for: repository, model: model)
         auditTask = Task {
             do {
@@ -119,10 +119,9 @@ extension AppModel {
     }
 
     private func fail(_ run: AuditRun, of request: AuditRequest, with error: AuditError) {
-        let hadFailedTooOften = auditPace.hasFailedTooOften
-        auditPace.fail(with: error, isAutomatic: run.isAutomatic, at: .now)
+        let startsFailingTooOften = auditPace.fail(with: error, isAutomatic: run.isAutomatic, at: .now)
         workspace.recordFailure(error, of: request, at: .now)
-        if auditPace.hasFailedTooOften, !hadFailedTooOften, let failure = workspace.failedAudits.last {
+        if startsFailingTooOften, let failure = workspace.failedAudits.last {
             tell(.auditsStopped(.repeatedFailures(last: failure)))
         }
         if !run.isAutomatic { runError = error }

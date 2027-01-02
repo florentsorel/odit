@@ -27,8 +27,11 @@ struct NewReviewCommentsTests {
         #expect(learn([thread("T1", by: "me"), thread("T2")]))
     }
 
-    @Test mutating func theRemarksOfAnOlderVersionCanBeOld() {
-        workspace.findings[0].localFix?.knownThreadIDs = nil
+    @Test mutating func theRemarksOfAnOlderVersionCanBeOld() throws {
+        workspace.findings = [try readFromOlderVersion(workspace.findings[0])]
+        #expect(workspace.findings[0].localFix?.pullRequest != nil)
+        #expect(!learn([thread("T1")]))
+        workspace.findings = try JSONDecoder().decode([Finding].self, from: JSONEncoder().encode(workspace.findings))
         #expect(!learn([thread("T1")]))
         #expect(learn([thread("T1"), thread("T2")]))
     }
@@ -36,6 +39,14 @@ struct NewReviewCommentsTests {
     @Test mutating func aFindingWithoutAFixHasNoRemark() {
         workspace.findings[0].localFix = nil
         #expect(!learn([thread("T1")]))
+    }
+
+    private func readFromOlderVersion(_ finding: Finding) throws -> Finding {
+        var saved = try #require(try JSONSerialization.jsonObject(with: JSONEncoder().encode(finding)) as? [String: Any])
+        var fix = try #require(saved["localFix"] as? [String: Any])
+        #expect(fix.removeValue(forKey: "knownThreadIDs") != nil)
+        saved["localFix"] = fix
+        return try JSONDecoder().decode(Finding.self, from: JSONSerialization.data(withJSONObject: saved))
     }
 
     private mutating func learn(_ threads: [ReviewThread]) -> Bool {

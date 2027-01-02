@@ -33,8 +33,15 @@ extension AppModel {
     func windowDidChange(_ window: AppWindow, isInFront: Bool) {
         if isInFront {
             frontWindow = window
+            forgetSeenFindings()
         } else if frontWindow == window {
             frontWindow = nil
+        }
+    }
+
+    func forgetSeenFindings() {
+        if let screen {
+            notifier.personSees(screen)
         }
     }
 
@@ -42,10 +49,12 @@ extension AppModel {
         sidebarSelection = finding.status.isClosed
             ? .findings(.closed)
             : workspace.reachable(.repository(finding.repositoryID))
+        repositoryTab = .findings
         selectedFindingIDs = [finding.id]
     }
 
     private func open(_ place: NoticePlace) {
+        notifier.personCameBack()
         switch place.current(in: workspace) {
         case .finding(let id):
             workspace.finding(id: id).map(show)
@@ -67,7 +76,7 @@ extension AppModel {
 
     private var screen: Screen? {
         switch frontWindow {
-        case .main: .main(page: sidebarSelection, selection: selectedFindingIDs)
+        case .main: .main(page: sidebarSelection, tab: repositoryTab, selection: selectedFindingIDs)
         case .fix(let id): .fix(id)
         case .reviews(let id): .reviews(id)
         case .gitHubSettings, nil: nil

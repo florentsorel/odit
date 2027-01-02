@@ -22,6 +22,12 @@ public final class Notifier {
         }
     }
 
+    public func auditStarts(isAutomatic: Bool) async {
+        if !isAutomatic {
+            await askPermission()
+        }
+    }
+
     public func permission() async -> NoticePermission? {
         await center?.permission()
     }
@@ -32,5 +38,9 @@ public final class Notifier {
 
     public func personCameBack() {
         rule.forgetUnseenFindings()
+    }
+
+    public func personSees(_ screen: Screen) {
+        rule.forgetFindings(seenOn: screen)
     }
 }

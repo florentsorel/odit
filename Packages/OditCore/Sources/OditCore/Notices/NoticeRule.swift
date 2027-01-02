@@ -4,6 +4,7 @@ struct NoticeRule: Equatable, Sendable {
 
     /// Nothing when there is no news, or when the person already has it in front of them.
     mutating func notice(for notice: Notice, on screen: Screen?) -> Notice? {
+        if let screen { forgetFindings(seenOn: screen) }
         guard screen?.shows(notice) != true else { return nil }
         guard case .newFindings(let findings, let repositoryID) = notice else { return notice }
         return findings.isEmpty ? nil : .newFindings(addUnseen(findings, in: repositoryID), in: repositoryID)
@@ -11,6 +12,10 @@ struct NoticeRule: Equatable, Sendable {
 
     mutating func forgetUnseenFindings() {
         unseenFindings = [:]
+    }
+
+    mutating func forgetFindings(seenOn screen: Screen) {
+        unseenFindings = unseenFindings.filter { !screen.showsNewFindings(of: $0.key) }
     }
 
     /// The notice of a second audit replaces the one of the first, and would hide a worse finding.

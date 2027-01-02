@@ -26,7 +26,7 @@ extension Workspace {
     }
 
     public mutating func reorderQueue(_ repositoryIDs: [Repository.ID]) {
-        queuedRepositoryIDs = repositoryIDs
+        queuedRepositoryIDs = repositoryIDs + queuedRepositoryIDs.filter { !repositoryIDs.contains($0) }
     }
 
     public var hasNextRepository: Bool {

@@ -16,6 +16,10 @@ public struct Repository: Identifiable, Codable, Equatable, Sendable {
         privacy ?? false
     }
 
+    var hasChoices: Bool {
+        isIncluded || mode != .automatic || isPriority || tunings != nil
+    }
+
     public init(
         organizationID: Organization.ID,
         name: String,

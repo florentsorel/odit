@@ -10,8 +10,7 @@ struct DeleteFindingButton: View {
     }
 
     private var isAvailable: Bool {
-        let ids = model.findingIDs(for: target)
-        return !ids.isEmpty && ids.isDisjoint(with: model.busyFindingIDs)
+        model.canDelete(model.findingIDs(for: target))
     }
 
     private func requestDeletion() {

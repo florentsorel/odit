@@ -49,6 +49,29 @@ struct WorkspaceCatalogTests {
         #expect(workspace.repositoryCount(in: "other") == 0)
     }
 
+    @Test func whatComesBackOnGitHubKeepsItsChoices() throws {
+        var workspace = Fixtures.workspace()
+        workspace.updateRepository(id: "acme/payments") {
+            $0.isPriority = true
+            $0.setTuning(AgentTuning(model: "opus"), of: "Claude Code")
+        }
+        workspace.toggleQueue(for: "acme/payments")
+        for _ in 1...2 {
+            workspace.update(from: GitHubCatalog(organizationIDs: [], repositories: []))
+            #expect(workspace.repositories.isEmpty)
+            #expect(!workspace.hasNextRepository)
+            let data = try JSONEncoder().encode(workspace.choices)
+            workspace = try Workspace(choices: JSONDecoder().decode(RepositoryChoices.self, from: data), history: AuditHistory())
+        }
+        workspace.update(from: catalog)
+        let repository = workspace.repository(id: "acme/payments")
+        #expect(repository?.isIncluded == true)
+        #expect(repository?.isPriority == true)
+        #expect(repository?.tuning(of: "Claude Code").model == "opus")
+        #expect(workspace.isQueued("acme/payments"))
+        #expect(workspace.auditedRepositories.map(\.id) == ["acme/payments"])
+    }
+
     @Test func choicesSurviveARoundTrip() throws {
         var workspace = Fixtures.workspace()
         workspace.toggleQueue(for: "acme/payments")
@@ -65,6 +88,8 @@ struct WorkspaceCatalogTests {
 
     @Test func choicesSavedBeforeTheQueueStillLoad() throws {
         let saved = Data(#"{"organizations":[],"repositories":[]}"#.utf8)
-        #expect(try JSONDecoder().decode(RepositoryChoices.self, from: saved).queuedRepositoryIDs.isEmpty)
+        let choices = try JSONDecoder().decode(RepositoryChoices.self, from: saved)
+        #expect(choices.queuedRepositoryIDs.isEmpty)
+        #expect(choices.hiddenRepositories.isEmpty)
     }
 }

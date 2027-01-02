@@ -7,6 +7,8 @@ public struct Workspace: Equatable, Sendable {
     public internal(set) var audits: [AuditRecord] = []
     public internal(set) var failedAudits: [FailedAudit] = []
     var queuedRepositoryIDs: [Repository.ID] = []
+    /// The audited repositories that GitHub does not show now, for the day they come back.
+    var hiddenRepositories: [Repository] = []
 
     public init(organizations: [Organization], repositories: [Repository], findings: [Finding]) {
         self.organizations = organizations
@@ -19,6 +21,7 @@ public struct Workspace: Equatable, Sendable {
         audits = history.audits
         failedAudits = history.failedAudits
         queuedRepositoryIDs = choices.queuedRepositoryIDs
+        hiddenRepositories = choices.hiddenRepositories
     }
 
     public var auditedRepositories: [Repository] {

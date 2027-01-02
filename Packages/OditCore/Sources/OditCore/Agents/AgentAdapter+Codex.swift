@@ -30,13 +30,15 @@ enum Codex {
 
     private static let profile = "odit"
 
+    /// With `--strict-config`, a version of Codex that no longer knows one of these limits stops instead of ignoring it.
+    ///
     /// Without the settings of the person, Codex trusts no repository: it ignores the hooks, servers and settings that
     /// the repository could bring.
     static func arguments(codeAccess: String, folders: AgentFolders) -> [String] {
         let temporary = folders.temporary.path(percentEncoded: false)
         return [
             "exec", "--json", "--ephemeral", "--skip-git-repo-check",
-            "--ignore-user-config", "--ignore-rules",
+            "--strict-config", "--ignore-user-config", "--ignore-rules",
             "--web-search", "disabled", "--no-subagents",
             "--disable", "hooks", "--disable", "plugins", "--disable", "apps",
             "--output-schema", folders.schemaFile.path(percentEncoded: false),

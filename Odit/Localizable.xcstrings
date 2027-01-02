@@ -2956,7 +2956,7 @@
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lancement de %@"
+            "value": "Exécution de %@"
           }
         }
       }

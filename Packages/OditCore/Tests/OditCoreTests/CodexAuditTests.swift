@@ -42,6 +42,12 @@ struct CodexAuditTests {
         #expect(!arguments.contains { $0.contains("network") || $0.contains("dangerously") || $0 == "--trust" })
     }
 
+    @Test func aVersionThatDoesNotKnowALimitStops() async throws {
+        let runner = StubAuditRunner(files: ["main.go"], agent: success)
+        _ = try await audit(runner)
+        #expect(try #require(await runner.commands.last).arguments.contains("--strict-config"))
+    }
+
     @Test(arguments: ["--ignore-user-config", "--ignore-rules", "--ephemeral", "hooks", "plugins", "apps"])
     func nothingOfTheRepositoryIsStarted(argument: String) async throws {
         let runner = StubAuditRunner(files: ["main.go"], agent: success)

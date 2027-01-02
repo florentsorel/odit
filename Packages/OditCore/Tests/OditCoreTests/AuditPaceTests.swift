@@ -106,11 +106,16 @@ struct AuditPaceTests {
         #expect(pace.startCount(onDayOf: start, in: .utc) == 1)
     }
 
-    @Test mutating func theEndOfTheSignInDoesNotSlowThePace() {
+    /// `gh` can fail for a moment, and only GitHub can refuse a sign-in.
+    @Test(arguments: [
+        (GitHubError.signInExpired, true), (.unauthorized, true), (.commandLineSignedOut, false), (.commandLineNotFound, false),
+    ])
+    mutating func onlyTheEndOfTheSignInDoesNotSlowThePace(error: GitHubError, endsSignIn: Bool) {
         for _ in 1...3 {
-            pace.fail(with: .gitHub(.signInExpired), isAutomatic: true, at: start)
+            pace.fail(with: .gitHub(error), isAutomatic: true, at: start)
         }
-        #expect(pace.setback(at: start) == nil)
+        #expect(error.endsSignIn == endsSignIn)
+        #expect(pace.setback(at: start) == (endsSignIn ? nil : .repeatedFailures))
     }
 
     @Test mutating func everyStartOfTheDayCounts() {

@@ -34,18 +34,27 @@ extension Workspace {
     }
 
     /// The queue goes first, in the order it was filled. Once it is empty, an automatic repository is drawn at random,
-    /// and a priority one counts several times in the draw. The last one is taken again only if there is no other, and
-    /// one that keeps failing is left out of the draw for a while.
+    /// and a priority one counts several times in the draw. The last one is taken again only if there is no other, and so
+    /// are the ones that failed since the last success. One that keeps failing is left out of the draw for a while.
     public func nextRepository(
         after lastID: Repository.ID? = nil,
         at date: Date,
         using generator: inout some RandomNumberGenerator
     ) -> Repository? {
-        let drawn = drawnRepositories(at: date)
-        return queuedRepositories.first { $0.id != lastID }
-            ?? draw(among: drawn.filter { $0.id != lastID }, using: &generator)
-            ?? queuedRepositories.first
-            ?? drawn.first
+        let last = Set([lastID].compactMap(\.self))
+        let failed = failedSinceLastSuccess(at: date)
+        return nextRepository(avoiding: last.union(failed), at: date, using: &generator)
+            ?? nextRepository(avoiding: last, at: date, using: &generator)
+            ?? nextRepository(avoiding: [], at: date, using: &generator)
+    }
+
+    private func nextRepository(
+        avoiding avoidedIDs: Set<Repository.ID>,
+        at date: Date,
+        using generator: inout some RandomNumberGenerator
+    ) -> Repository? {
+        queuedRepositories.first { !avoidedIDs.contains($0.id) }
+            ?? draw(among: drawnRepositories(at: date).filter { !avoidedIDs.contains($0.id) }, using: &generator)
     }
 
     var automaticRepositories: [Repository] {

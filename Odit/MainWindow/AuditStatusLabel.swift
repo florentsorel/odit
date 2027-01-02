@@ -12,7 +12,6 @@ struct AuditStatusLabel: View {
                     Text(note)
                         .font(.callout)
                         .foregroundStyle(.secondary)
-                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         } icon: {

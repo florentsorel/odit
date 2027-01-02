@@ -109,6 +109,7 @@ Everything else is noise: no comment that restates a name, describes a type, exp
 - An onboarding step starts at the top of its window, so the title stays at the same place from one step to the next. Only the welcome step is centered.
 - A button is as wide as its title and has no icon in a window. One action is prominent, the others are plain or in a menu. Buttons as wide as the window are for iPhone.
 - The smallest width of the main window comes from its columns (`navigationSplitViewColumnWidth`), never from a `frame(minWidth:)` around them: with one, opening the inspector pushes the sidebar out of the window during the animation.
+- No `fixedSize(vertical: true)` in the status area at the bottom of the sidebar: macOS measures it at a very small width, finds it taller than the window, and pushes the whole content under the toolbar.
 - Every action exists as a menu item and in the context menu of what it acts on.
 - Plurals go through the String Catalog (`one` and `other` in both languages), never through a hand-built string.
 - No em dashes in UI copy, comments or docs.

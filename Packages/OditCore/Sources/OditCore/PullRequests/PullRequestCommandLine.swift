@@ -11,10 +11,17 @@ struct PullRequestCommandLine: Sendable {
         try await InstalledGitHubCommandLine(finder: finder, runner: runner).token()
     }
 
-    func author() async throws -> CommitAuthor {
+    func author(in repositoryID: Repository.ID) async throws -> CommitAuthor {
         let result = try await run(["api", "user"])
         guard result.hasSucceeded else { throw failure(result) }
-        return try JSONDecoder().decode(CommitAuthor.self, from: Data(result.output.utf8))
+        let account = try JSONDecoder().decode(CommitAccount.self, from: Data(result.output.utf8))
+        return CommitAuthor(account: account, knownEmail: try await lastEmail(of: account, in: repositoryID))
+    }
+
+    private func lastEmail(of account: CommitAccount, in repositoryID: Repository.ID) async throws -> String? {
+        let result = try await run(["api", "repos/\(repositoryID)/commits?author=\(account.login)&per_page=1"])
+        let commits = try? JSONDecoder().decode([PastCommit].self, from: Data(result.output.utf8))
+        return commits?.first?.commit.author.email
     }
 
     func create(_ draft: PullRequestDraft, from branch: String, in repositoryID: Repository.ID) async throws -> URL {

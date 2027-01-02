@@ -9,7 +9,7 @@ extension Fixer {
     ) async throws -> URL {
         guard let fix = finding.localFix else { throw AuditError.unexpected }
         let token = try await pullRequests.token()
-        let author = try await pullRequests.author()
+        let author = try await pullRequests.author(in: finding.repositoryID)
         do {
             try await workshop.commit(finding, title: draft.commitTitle, author: author, coAuthor: coAuthor)
             try await workshop.push(finding, to: fix.branch, token: token)

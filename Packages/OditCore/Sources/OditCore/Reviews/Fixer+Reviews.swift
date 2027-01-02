@@ -29,7 +29,7 @@ extension Fixer {
     public func pushChanges(of finding: Finding, title: String, coAuthor: CoAuthor?) async throws {
         guard let fix = finding.localFix else { throw AuditError.unexpected }
         let token = try await pullRequests.token()
-        let author = try await pullRequests.author()
+        let author = try await pullRequests.author(in: finding.repositoryID)
         do {
             try await workshop.commit(finding, title: title, author: author, coAuthor: coAuthor)
             try await workshop.push(finding, to: fix.branch, token: token)

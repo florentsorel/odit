@@ -14,6 +14,9 @@
   </a>
   <img src="https://img.shields.io/badge/macOS-26%2B-black?logo=apple" alt="macOS 26 or later" />
   <img src="https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white" alt="Swift 6" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-green.svg" alt="License: MIT" />
+  </a>
 </p>
 
 <p align="center">
@@ -106,3 +109,9 @@ swift test --package-path Packages/OditCore
 ```
 
 To work on Odit, read [AGENTS.md](AGENTS.md). It explains the architecture, the decisions and the style, for people as much as for agents.
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).

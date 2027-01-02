@@ -84,10 +84,7 @@ final class RunningCommand: Sendable {
     /// A command can end before the processes it started. Its own number is free by then, so only what a list shows is
     /// stopped.
     private func stopLeftovers() -> Task<Void, Never> {
-        guard let processes = processes() else { return Task {} }
-        var family = ProcessFamily(root: process.processIdentifier)
-        family.update(from: processes)
-        return family.members.isEmpty ? Task {} : stop(family)
+        processes().flatMap { ProcessFamily.leftovers(of: process.processIdentifier, in: $0) }.map(stop) ?? Task {}
     }
 
     /// In a task of its own: in the one that is stopped, every wait would end at once.

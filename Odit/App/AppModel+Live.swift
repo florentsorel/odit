@@ -21,6 +21,8 @@ extension AppModel {
         model.restoreGitHubSignIn()
         model.stopRunsWhenQuitting()
         model.followPullRequests()
+        model.startAutomaticAudits()
+        model.forgetEmptyAnswers()
         return model
     }
 

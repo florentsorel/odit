@@ -12,7 +12,8 @@ enum ClaudeCodeAnswer {
         """)
     }
 
-    static func failure(_ message: String) -> CommandResult {
-        CommandResult(status: 1, output: #"{"type":"result","is_error":true,"result":"\#(message)"}"#)
+    static func failure(_ message: String, rateLimit: String? = nil) -> CommandResult {
+        let event = rateLimit.map { #"{"type":"rate_limit_event","rate_limit_info":\#($0)}"# + "\n" } ?? ""
+        return CommandResult(status: 1, output: event + #"{"type":"result","is_error":true,"result":"\#(message)"}"#)
     }
 }

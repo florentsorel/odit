@@ -9,6 +9,7 @@ extension AuditError {
         case .agentNotFound: "The agent was not found on this Mac."
         case .agentNotSupported: "This agent cannot audit yet."
         case .agentFailed: "The agent stopped before the end."
+        case .usageLimitReached: "The usage limit of the agent is reached."
         case .nothingChanged: "The agent changed nothing."
         case .unreadableReport: "The agent finished without a report Odit can read."
         case .timeLimitReached(.audit):

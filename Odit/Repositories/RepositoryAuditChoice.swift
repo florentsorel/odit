@@ -16,6 +16,14 @@ struct RepositoryAuditChoice: View {
                     Text("Three times more likely to be picked than the others.")
                 }
             }
+            if let date = model.workspace.skippedUntil(repository.id, at: model.auditStatusDate) {
+                Label {
+                    Text("Skipped until \(date.relativeText), because its last audits failed. You can still audit it now.")
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                }
+            }
         } footer: {
             Text(repository.mode.explanation)
         }

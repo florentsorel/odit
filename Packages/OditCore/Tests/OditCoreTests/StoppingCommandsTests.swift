@@ -36,13 +36,17 @@ struct StoppingCommandsTests {
     @Test func aStubbornCommandIsKilledWithoutAList() async throws {
         let process = Process()
         process.executableURL = URL(filePath: "/bin/sh")
-        process.arguments = ["-c", "trap '' TERM; while :; do sleep 1; done"]
+        process.arguments = ["-c", Self.stubborn]
+        let output = Pipe()
+        process.standardOutput = output
         let command = RunningCommand(process, gracePeriod: .milliseconds(100)) { nil }
         let task = Task { try await command.run() }
-        while !process.isRunning { await Task.yield() }
+        var lines = output.fileHandleForReading.bytes.lines.makeAsyncIterator()
+        #expect(try await lines.next() == "\(process.processIdentifier)")
         task.cancel()
         await #expect(throws: CancellationError.self) { try await task.value }
-        #expect(!process.isRunning)
+        #expect(process.terminationReason == .uncaughtSignal)
+        #expect(process.terminationStatus == SIGKILL)
     }
 
     @Test func aCommandCanPutItsFilesInOrder() async throws {

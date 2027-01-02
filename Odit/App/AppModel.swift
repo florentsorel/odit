@@ -9,7 +9,10 @@ final class AppModel {
     var agentModels: [Agent.ID: [AgentModel]] = [:]
     var isGitHubCommandLineInstalled = false
     var selectedAgentID: Agent.ID {
-        didSet { defaults.set(selectedAgentID, forKey: DefaultsKey.selectedAgentID) }
+        didSet {
+            defaults.set(selectedAgentID, forKey: DefaultsKey.selectedAgentID)
+            if selectedAgentID != oldValue { auditPace.forgetFailures() }
+        }
     }
     var agentTunings: [Agent.ID: AgentTuning] {
         didSet { defaults.save(agentTunings, forKey: DefaultsKey.agentTunings) }
@@ -32,6 +35,17 @@ final class AppModel {
     var isPaused: Bool {
         didSet { defaults.set(isPaused, forKey: DefaultsKey.isPaused) }
     }
+    var isSetUp: Bool {
+        didSet { defaults.set(isSetUp, forKey: DefaultsKey.hasCompletedOnboarding) }
+    }
+    var auditPace: AuditPace {
+        didSet { defaults.save(auditPace, forKey: DefaultsKey.auditPace) }
+    }
+    var isLowPowerModeEnabled = ProcessInfo.processInfo.isLowPowerModeEnabled
+    /// The last launch, wake or change of what decides the next audit.
+    var auditConditionsDate = Date.now
+    /// The status depends on the time, and a view does not know that it passes.
+    var auditStatusDate = Date.now
     var namesAgentInCommits: Bool {
         didSet { defaults.set(namesAgentInCommits, forKey: DefaultsKey.namesAgentInCommits) }
     }
@@ -53,7 +67,7 @@ final class AppModel {
     var gitHubError: GitHubError?
     var isLoadingRepositories = false
     var currentAudit: AuditRun?
-    var finishedAudit: FinishedAudit?
+    var finishedAudits: [Repository.ID: FinishedAudit] = [:]
     var currentFix: FixRun?
     /// The files of their fix are being deleted or sent: no other action can start on them.
     var busyFindingIDs: Set<Finding.ID> = []
@@ -67,6 +81,8 @@ final class AppModel {
     @ObservationIgnored var gitHubTask: Task<Void, Never>?
     @ObservationIgnored var signOutTask: Task<Void, Never>?
     @ObservationIgnored var auditTask: Task<Void, Never>?
+    @ObservationIgnored var nextAuditTask: Task<Void, Never>?
+    @ObservationIgnored var isMacAsleep = false
     @ObservationIgnored var pullRequestPace = PullRequestPace()
     @ObservationIgnored var reviewPace = ReviewPace()
     @ObservationIgnored var pullRequestTask: Task<Void, Never>?
@@ -93,6 +109,8 @@ final class AppModel {
         self.fixTunings = defaults.value([Agent.ID: AgentTuning].self, forKey: DefaultsKey.fixTunings) ?? [:]
         self.schedule = defaults.value(Schedule.self, forKey: DefaultsKey.schedule) ?? Schedule()
         self.isPaused = defaults.bool(forKey: DefaultsKey.isPaused)
+        self.isSetUp = defaults.bool(forKey: DefaultsKey.hasCompletedOnboarding)
+        self.auditPace = defaults.value(AuditPace.self, forKey: DefaultsKey.auditPace) ?? AuditPace(audits: workspace.audits)
         self.namesAgentInCommits = defaults.object(forKey: DefaultsKey.namesAgentInCommits) as? Bool ?? true
         self.workspace = workspace
         self.gitHub = gitHub
@@ -104,15 +122,6 @@ final class AppModel {
         self.defaults = defaults
         let savedSelection = defaults.string(forKey: DefaultsKey.sidebarSelection).flatMap(SidebarItem.init(rawValue:))
         self.sidebarSelection = workspace.reachable(savedSelection ?? .findings(.toTriage))
-    }
-
-    var status: AuditStatus {
-        .resolve(
-            isSignedIn: gitHubSignIn.isSignedIn || gitHubSignIn == .connecting,
-            isAuditing: currentAudit != nil,
-            isPaused: isPaused,
-            frequency: schedule.frequency
-        )
     }
 
     /// An action other than a deletion is about one finding only.

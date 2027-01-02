@@ -23,6 +23,21 @@ extension AppModel {
         }
     }
 
+    /// Nothing when git did not answer, which is not the same as no change.
+    func unsentChanges(of finding: Finding) async -> [FileDiff]? {
+        let changes = try? await fixer.unsentChanges(of: finding)
+        if changes?.isEmpty == true, !busyFindingIDs.contains(finding.id) {
+            workspace.forgetUnfinishedAnswer(of: finding.id)
+        }
+        return changes
+    }
+
+    func forgetEmptyAnswers() {
+        for finding in workspace.findings where finding.localFix?.hasUnfinishedAnswer == true {
+            Task { _ = await unsentChanges(of: finding) }
+        }
+    }
+
     func startReviewFix(of finding: Finding, for threads: [ReviewThread]) {
         guard canStartFix, !threads.isEmpty, busyFindingIDs.insert(finding.id).inserted else { return }
         reviewErrors[finding.id] = nil
@@ -33,7 +48,10 @@ extension AppModel {
                 workspace.finishReviewFix(of: finding.id, with: try await fix(request))
             } catch {
                 await forgetAnswer(to: finding)
-                if !Task.isCancelled { reviewErrors[finding.id] = AuditError(error) }
+                if !Task.isCancelled {
+                    reviewErrors[finding.id] = AuditError(error)
+                    auditPace.followUsageLimit(in: AuditError(error), at: .now)
+                }
             }
             busyFindingIDs.remove(finding.id)
             currentFix = nil

@@ -82,7 +82,7 @@ enum Antigravity {
         }
         let end = messages.lazy.compactMap(\.result).last
         guard let end, end.status == "SUCCESS", result.hasSucceeded else {
-            throw .agentFailed(details: end?.error ?? result.errors.firstLine)
+            throw .agentFailure(end?.error ?? result.errors.firstLine)
         }
         guard let report = end.structuredOutput else { throw .unreadableReport }
         return AgentAnswer(report: report, model: messages.lazy.compactMap(\.`init`?.model).first)

@@ -661,6 +661,16 @@
         }
       }
     },
+    "Audits wait for the end of Low Power Mode": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les audits attendent la fin du mode économie d’énergie"
+          }
+        }
+      }
+    },
     "Automatic": {
       "localizations": {
         "fr": {
@@ -671,12 +681,12 @@
         }
       }
     },
-    "Automatic audits are not available yet": {
+    "Automatic audits start after the setup": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Les audits automatiques ne sont pas encore disponibles"
+            "value": "Les audits automatiques commencent après la configuration"
           }
         }
       }
@@ -1771,6 +1781,16 @@
         }
       }
     },
+    "Limit of the day reached": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plafond du jour atteint"
+          }
+        }
+      }
+    },
     "Loading your repositories…": {
       "localizations": {
         "fr": {
@@ -1787,6 +1807,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Basse"
+          }
+        }
+      }
+    },
+    "Make a repository automatic, or add one to the queue.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passez un repo en automatique, ou ajoutez-en un à la file."
           }
         }
       }
@@ -1901,6 +1931,36 @@
         }
       }
     },
+    "Next audit after the current work": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochain audit après le travail en cours"
+          }
+        }
+      }
+    },
+    "Next audit at %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochain audit à %@"
+          }
+        }
+      }
+    },
+    "Next audit: %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochain audit : %@"
+          }
+        }
+      }
+    },
     "No Closed Findings": {
       "localizations": {
         "fr": {
@@ -1977,6 +2037,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun repo"
+          }
+        }
+      }
+    },
+    "No automatic repository": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun repo automatique"
+          }
+        }
+      }
+    },
+    "Not finished": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non terminé"
           }
         }
       }
@@ -2841,6 +2921,16 @@
         }
       }
     },
+    "Several audits failed in a row, so Odit waits longer. %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plusieurs audits de suite ont échoué, Odit attend donc plus longtemps. %@"
+          }
+        }
+      }
+    },
     "Show Finding": {
       "localizations": {
         "fr": {
@@ -2917,6 +3007,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connecté en tant que %@"
+          }
+        }
+      }
+    },
+    "Skipped until %@, because its last audits failed. You can still audit it now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignoré jusqu’à %@, car ses derniers audits ont échoué. Vous pouvez toujours l’auditer maintenant."
           }
         }
       }
@@ -3201,6 +3301,16 @@
         }
       }
     },
+    "The audit of %@ failed. %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’audit de %1$@ a échoué. %2$@"
+          }
+        }
+      }
+    },
     "The changes are sent to %@ with the account of the GitHub CLI. Everyone who can see this repository can read them.": {
       "localizations": {
         "fr": {
@@ -3321,6 +3431,16 @@
         }
       }
     },
+    "The last audit failed.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le dernier audit a échoué."
+          }
+        }
+      }
+    },
     "The next audits and fixes use this agent. A repository can have its own model and effort, on its page.": {
       "localizations": {
         "fr": {
@@ -3377,6 +3497,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "La demande a été refusée sur GitHub."
+          }
+        }
+      }
+    },
+    "The usage limit of the agent is reached.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La limite d’utilisation de l’agent est atteinte."
           }
         }
       }

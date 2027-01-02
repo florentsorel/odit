@@ -57,6 +57,17 @@ struct AntigravityAuditTests {
         }
     }
 
+    @Test(arguments: [
+        "5-hour usage limit reached", "You have exhausted your quota on this model.", "individual quota reached",
+        "RESOURCE_EXHAUSTED",
+    ])
+    func aUsageLimitIsRecognized(message: String) async throws {
+        let output = #"{"event":"result","result":{"status":"ERROR","error":"\#(message)"}}"#
+        await #expect(throws: AuditError.usageLimitReached(until: nil)) {
+            try await audit(StubAuditRunner(agent: CommandResult(status: 1, output: output)))
+        }
+    }
+
     private var success: CommandResult {
         let file = folder.appending(path: "repository/main.go").path()
         return CommandResult(output: """

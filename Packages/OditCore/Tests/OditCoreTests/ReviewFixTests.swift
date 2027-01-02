@@ -115,6 +115,7 @@ struct ReviewFixTests {
             { $0.finishReviewFix(of: "AUD-0012", with: answer) },
             { $0.discardReviewFix(of: "AUD-0012") },
             { $0.finishReviewPush(of: "AUD-0012") },
+            { $0.forgetUnfinishedAnswer(of: "AUD-0012") },
         ]
         for end in ends {
             var workspace = Fixtures.workspace(findings: [finding])

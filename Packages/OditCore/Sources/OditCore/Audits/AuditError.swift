@@ -1,9 +1,12 @@
-public enum AuditError: Error, Equatable, Sendable {
+import Foundation
+
+public enum AuditError: Error, Codable, Equatable, Sendable {
     case gitHub(GitHubError)
     case gitFailed(details: String)
     case agentNotFound
     case agentNotSupported
     case agentFailed(details: String)
+    case usageLimitReached(until: Date?)
     case unreadableReport
     case timeLimitReached(TimeLimit)
     case nothingChanged(details: String)

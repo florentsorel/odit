@@ -34,14 +34,6 @@ extension AppModel {
         }
     }
 
-    private func onEach(_ name: Notification.Name, _ action: @escaping (AppModel) -> Void) {
-        Task {
-            for await _ in NotificationCenter.default.notifications(named: name).map({ _ in }) {
-                action(self)
-            }
-        }
-    }
-
     /// The item of the menu bar has windows too, and they show no finding. They have no title bar.
     private func updateWindowVisibility() {
         pullRequestPace.isWindowVisible = NSApp.windows.contains {

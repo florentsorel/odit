@@ -15,7 +15,7 @@ struct RepositoryAudits: View {
             } footer: {
                 Text(agentExplanation)
             }
-            PastAudits(audits: model.workspace.audits(of: repository.id))
+            PastAudits(audits: model.workspace.pastAudits(of: repository.id))
         }
         .formStyle(.grouped)
         .modelNameAlert(isPresented: $isNamingModel, tuning: tuning, inherited: .settings(model.tuning))

@@ -93,6 +93,26 @@ struct AuditPaceTests {
         #expect(due() == .distantPast)
     }
 
+    @Test mutating func aUsageLimitOfAClockThatWasWrongIsIgnored() {
+        pace.fail(with: .usageLimitReached(until: nil), isAutomatic: true, at: start.addingTimeInterval(86400 * 365))
+        #expect(due() == .distantPast)
+        #expect(pace.setback(at: start) == nil)
+    }
+
+    @Test mutating func theNextAuditWaitsAfterAStop() {
+        pace.start("acme/a", isAutomatic: true, at: start.addingTimeInterval(-3 * hour))
+        pace.stop(at: start)
+        #expect(due() == start.addingTimeInterval(hour))
+        #expect(pace.startCount(onDayOf: start, in: .utc) == 1)
+    }
+
+    @Test mutating func theEndOfTheSignInDoesNotSlowThePace() {
+        for _ in 1...3 {
+            pace.fail(with: .gitHub(.signInExpired), isAutomatic: true, at: start)
+        }
+        #expect(pace.setback(at: start) == nil)
+    }
+
     @Test mutating func everyStartOfTheDayCounts() {
         let calendar = Calendar.utc
         pace.start("acme/a", isAutomatic: true, at: start)

@@ -55,16 +55,7 @@ extension AuditStatus {
         if Calendar.current.isDateInToday(date) {
             "Next audit at \(date.formatted(date: .omitted, time: .shortened))"
         } else {
-            "Next audit: \(relativeFormatter.string(from: date))"
+            "Next audit: \(date.relativeText)"
         }
-    }
-
-    private static var relativeFormatter: DateFormatter {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        formatter.doesRelativeDateFormatting = true
-        formatter.formattingContext = .middleOfSentence
-        return formatter
     }
 }

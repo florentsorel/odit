@@ -43,12 +43,13 @@ public struct AuditConditions: Equatable, Sendable {
         self.pace = pace
     }
 
-    /// `lastChange` is the last launch, wake or change of these conditions.
+    /// `lastChange` is the last launch, wake or change of these conditions. One in the future comes from a clock that was
+    /// wrong.
     public func status(at date: Date, lastChange: Date, calendar: Calendar = .current) -> AuditStatus {
         if let obstacle { return obstacle }
         guard let interval = schedule.frequency.interval else { return .onlyOnRequest }
         let due = pace.dueDate(every: interval, at: date)
-        let start = max(due, lastChange.addingTimeInterval(Self.calmPeriod))
+        let start = lastChange <= date ? max(due, lastChange.addingTimeInterval(Self.calmPeriod)) : due
         if isDailyLimitReached(at: date, in: calendar), calendar.isDate(max(start, date), inSameDayAs: date) {
             return .dailyLimitReached(until: Self.nextDay(after: date, in: calendar))
         }

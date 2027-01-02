@@ -78,12 +78,12 @@ extension AppModel {
             workspace.update(from: catalog)
         } catch {
             guard !Task.isCancelled else { return }
-            handleLoadingFailure(GitHubError(error))
+            handleFailure(GitHubError(error))
         }
         isLoadingRepositories = false
     }
 
-    private func handleLoadingFailure(_ error: GitHubError) {
+    func handleFailure(_ error: GitHubError) {
         gitHubError = error
         if error.endsSignIn {
             forgetGitHubAccount()

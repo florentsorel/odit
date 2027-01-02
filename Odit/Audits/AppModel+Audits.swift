@@ -61,12 +61,14 @@ extension AppModel {
     }
 
     func stopAudit() {
+        guard currentAudit != nil else { return }
+        auditPace.stop(at: .now)
         auditTask?.cancel()
     }
 
     func stopRunsWhenQuitting() {
         onSystemEvent(NSApplication.willTerminateNotification, from: .default) { model in
-            model.stopAudit()
+            model.auditTask?.cancel()
             model.stopFix()
             RunningCommands.shared.stopAll()
             try? FileManager.default.removeItem(at: Self.auditFolder)
@@ -79,7 +81,7 @@ extension AppModel {
 
     private func nextRepository() -> Repository? {
         var generator = SystemRandomNumberGenerator()
-        return workspace.nextRepository(after: auditPace.lastRepositoryID, using: &generator)
+        return workspace.nextRepository(after: auditPace.lastRepositoryID, at: .now, using: &generator)
     }
 
     private func startByHand(_ repository: Repository, model: AgentModel.ID? = nil) {
@@ -117,6 +119,7 @@ extension AppModel {
         auditPace.fail(with: error, isAutomatic: run.isAutomatic, at: .now)
         workspace.recordFailure(error, of: request, at: .now)
         if !run.isAutomatic { runError = error }
+        if case .gitHub(let error) = error, error.endsSignIn { handleFailure(error) }
     }
 
     /// The Mac can still sleep: only the app is kept from being slowed down.

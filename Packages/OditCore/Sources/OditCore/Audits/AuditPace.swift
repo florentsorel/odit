@@ -11,6 +11,7 @@ public struct AuditPace: Codable, Equatable, Sendable {
 
     public private(set) var lastRepositoryID: Repository.ID?
     private var lastAutomaticStart: Date?
+    private var lastStop: Date?
     private var starts: [Date]
     private var failureCount = 0
     private var usageLimitEnd: Date?
@@ -28,16 +29,22 @@ public struct AuditPace: Codable, Equatable, Sendable {
         }
     }
 
+    /// Someone who stops an audit does not want the next one right away, even if it was due long ago.
+    public mutating func stop(at date: Date) {
+        lastStop = date
+    }
+
     public mutating func succeed() {
         forgetFailures()
     }
 
-    /// A usage limit is not a failure of the audits: they work again once it is over.
+    /// A usage limit is not a failure of the audits: they work again once it is over. Neither is the end of the sign-in,
+    /// which stops them until the person signs in again.
     public mutating func fail(with error: AuditError, isAutomatic: Bool, at date: Date) {
-        if case .usageLimitReached = error {
-            followUsageLimit(in: error, at: date)
-        } else if isAutomatic {
-            failureCount += 1
+        switch error {
+        case .usageLimitReached: followUsageLimit(in: error, at: date)
+        case .gitHub(let error) where error.endsSignIn: break
+        default: failureCount += isAutomatic ? 1 : 0
         }
     }
 
@@ -55,12 +62,11 @@ public struct AuditPace: Codable, Equatable, Sendable {
         usageLimitEnd = nil
     }
 
-    /// A start in the future comes from a clock that was wrong, and would block the audits until then.
+    /// A date in the future comes from a clock that was wrong, and would block the audits until then.
     func dueDate(every interval: TimeInterval, at date: Date) -> Date {
-        let planned = lastAutomaticStart.flatMap { start in
-            start <= date ? start.addingTimeInterval(slowed(interval)) : nil
-        }
-        return max(planned ?? .distantPast, usageLimitEnd ?? .distantPast)
+        let last = [lastAutomaticStart, lastStop].compactMap(\.self).filter { $0 <= date }.max()
+        let planned = last?.addingTimeInterval(slowed(interval))
+        return max(planned ?? .distantPast, currentUsageLimitEnd(at: date) ?? .distantPast)
     }
 
     func startCount(onDayOf date: Date, in calendar: Calendar) -> Int {
@@ -68,9 +74,13 @@ public struct AuditPace: Codable, Equatable, Sendable {
     }
 
     func setback(at date: Date) -> AuditSetback? {
-        if let usageLimitEnd, usageLimitEnd > date { return .usageLimit }
+        if currentUsageLimitEnd(at: date) != nil { return .usageLimit }
         if hasFailedTooOften { return .repeatedFailures }
         return failureCount > 0 ? .failure : nil
+    }
+
+    private func currentUsageLimitEnd(at date: Date) -> Date? {
+        usageLimitEnd.flatMap { $0 > date && $0 <= date.addingTimeInterval(Self.longestUsageLimit) ? $0 : nil }
     }
 
     private var hasFailedTooOften: Bool {

@@ -53,7 +53,8 @@ extension Workspace {
         return newFindings.count
     }
 
-    /// The repository goes to the end of the queue, where it does not block the others.
+    /// A repository that fails goes to the end of the queue, where it does not block the others, and leaves it when it
+    /// fails again.
     public mutating func recordFailure(_ error: AuditError, of request: AuditRequest, at date: Date) {
         failedAudits.append(FailedAudit(
             repositoryID: request.repositoryID,
@@ -61,8 +62,10 @@ extension Workspace {
             agentID: request.agentID,
             error: error
         ))
-        if let index = queuedRepositoryIDs.firstIndex(of: request.repositoryID) {
-            queuedRepositoryIDs.append(queuedRepositoryIDs.remove(at: index))
+        guard !error.isFromOutside, let index = queuedRepositoryIDs.firstIndex(of: request.repositoryID) else { return }
+        queuedRepositoryIDs.remove(at: index)
+        if !keepsFailing(request.repositoryID, at: date) {
+            queuedRepositoryIDs.append(request.repositoryID)
         }
     }
 

@@ -74,6 +74,21 @@ struct WorkspaceQueueTests {
         #expect(workspace.hasNextRepository)
     }
 
+    @Test(arguments: [
+        AuditError.usageLimitReached(until: nil), .gitHub(.offline), .agentNotFound,
+        .gitFailed(details: "fatal: unable to access 'https://github.com/acme/a/': Could not resolve host: github.com"),
+        .agentFailed(details: "Unable to connect to API. Check your internet connection"),
+        .agentFailed(details: "Connection lost mid-response"),
+    ])
+    mutating func whatComesFromOutsideLeavesTheQueueAsItIs(error: AuditError) {
+        queue("a", "b")
+        for _ in 1...3 {
+            workspace.recordFailure(error, of: AuditRequest(repositoryID: "acme/a", agentID: "Claude Code"), at: .now)
+        }
+        #expect(workspace.queuedRepositories.map(\.name) == ["a", "b"])
+        #expect(workspace.failedAudits.count == 3)
+    }
+
     @Test(arguments: [("a", ["b", "c", "a"]), ("c", ["a", "b", "c"]), ("ignored", ["a", "b", "c"])])
     mutating func aFailureGoesToTheEndOfTheQueue(name: String, expected: [String]) {
         queue("a", "b", "c")
@@ -90,7 +105,7 @@ struct WorkspaceQueueTests {
 
     private func next(draws: Int, after lastID: Repository.ID? = nil) -> [String: Int] {
         var generator = SeededGenerator()
-        let names = (0..<draws).compactMap { _ in workspace.nextRepository(after: lastID, using: &generator)?.name }
+        let names = (0..<draws).compactMap { _ in workspace.nextRepository(after: lastID, at: .now, using: &generator)?.name }
         return Dictionary(names.map { ($0, 1) }, uniquingKeysWith: +)
     }
 }

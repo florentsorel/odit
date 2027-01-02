@@ -74,6 +74,11 @@ struct AuditConditionsTests {
         #expect(status(at: launch, lastChange: launch) == .planned(now.addingTimeInterval(hour), after: nil))
     }
 
+    @Test mutating func aClockPutBackDoesNotDelayTheNextAudit() {
+        startAudit(at: now)
+        #expect(status(lastChange: now.addingTimeInterval(24 * hour)) == .planned(now.addingTimeInterval(hour), after: nil))
+    }
+
     @Test mutating func aNightAsleepIsCaughtUpWithOneAudit() {
         startAudit(at: now)
         let wake = now.addingTimeInterval(9 * hour)

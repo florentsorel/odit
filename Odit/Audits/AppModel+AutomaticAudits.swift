@@ -19,9 +19,9 @@ extension AppModel {
         onEach(.NSProcessInfoPowerStateDidChange) {
             $0.isLowPowerModeEnabled = ProcessInfo.processInfo.isLowPowerModeEnabled
         }
-        for name in [Notification.Name.NSCalendarDayChanged, .NSSystemClockDidChange, .NSSystemTimeZoneDidChange] {
-            onEach(name) { $0.planNextAudit() }
-        }
+        onEach(.NSSystemClockDidChange) { $0.planNextAuditAfterChange() }
+        onEach(.NSCalendarDayChanged) { $0.planNextAudit() }
+        onEach(.NSSystemTimeZoneDidChange) { $0.planNextAudit() }
         followAuditConditions()
     }
 

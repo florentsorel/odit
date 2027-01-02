@@ -3011,6 +3011,16 @@
         }
       }
     },
+    "Skipped until %@, because its last audits failed. You can still audit it now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignoré jusqu’à %@, car ses derniers audits ont échoué. Vous pouvez toujours l’auditer maintenant."
+          }
+        }
+      }
+    },
     "Something unexpected went wrong. Try again.": {
       "localizations": {
         "fr": {

@@ -1,3 +1,5 @@
+import Foundation
+
 extension Workspace {
     private static let priorityWeight = 3
 
@@ -32,18 +34,21 @@ extension Workspace {
     }
 
     /// The queue goes first, in the order it was filled. Once it is empty, an automatic repository is drawn at random,
-    /// and a priority one counts several times in the draw. The last one is taken again only if there is no other.
+    /// and a priority one counts several times in the draw. The last one is taken again only if there is no other, and
+    /// one that keeps failing is left out of the draw for a while.
     public func nextRepository(
         after lastID: Repository.ID? = nil,
+        at date: Date,
         using generator: inout some RandomNumberGenerator
     ) -> Repository? {
-        queuedRepositories.first { $0.id != lastID }
-            ?? draw(among: automaticRepositories.filter { $0.id != lastID }, using: &generator)
+        let drawn = drawnRepositories(at: date)
+        return queuedRepositories.first { $0.id != lastID }
+            ?? draw(among: drawn.filter { $0.id != lastID }, using: &generator)
             ?? queuedRepositories.first
-            ?? automaticRepositories.first
+            ?? drawn.first
     }
 
-    private var automaticRepositories: [Repository] {
+    var automaticRepositories: [Repository] {
         auditedRepositories.filter { $0.mode == .automatic }
     }
 

@@ -6,8 +6,10 @@ extension GitCommandLine {
     /// is one that git did not put there itself.
     func output(_ arguments: [String], in worktree: GitWorktree, token: String? = nil) async throws -> String {
         if let link = try await foreignRepository(in: worktree) {
-            let path = link.dropFirst(worktree.files.count + 1)
-            throw AuditError.gitFailed(details: "refusing to open the git repository '\(path)'")
+            throw AuditError.foreignRepository(
+                path: String(link.dropFirst(worktree.files.count + 1)),
+                isFixKept: true
+            )
         }
         return try await output(worktree.options + arguments, token: token)
     }

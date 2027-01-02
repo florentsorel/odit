@@ -2151,6 +2151,26 @@
         }
       }
     },
+    "Odit ran nothing from “%@”, and deleted the fix.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit n’a rien exécuté depuis « %@ », et a supprimé le correctif."
+          }
+        }
+      }
+    },
+    "Odit ran nothing from “%@”. Move it out of the folder of the fix, or discard the fix.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Odit n’a rien exécuté depuis « %@ ». Déplacez-le hors du dossier du correctif, ou abandonnez le correctif."
+          }
+        }
+      }
+    },
     "Odit stays in the menu bar. Nothing runs while the Mac sleeps.": {
       "localizations": {
         "fr": {
@@ -3547,6 +3567,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ce fichier n’est pas du texte."
+          }
+        }
+      }
+    },
+    "This fix contains another Git repository.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce correctif contient un autre repo Git."
           }
         }
       }

@@ -55,6 +55,7 @@ struct FixReview: View {
             Label {
                 VStack(alignment: .leading, spacing: Spacing.related) {
                     Text("The changes of this fix cannot be read.")
+                    Text(failure.message)
                     if let details = failure.details {
                         Text(verbatim: details)
                             .textSelection(.enabled)

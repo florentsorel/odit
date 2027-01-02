@@ -25,11 +25,21 @@ extension AppModel {
 
     /// Nothing when git did not answer, which is not the same as no change.
     func unsentChanges(of finding: Finding) async -> [FileDiff]? {
-        let changes = try? await fixer.unsentChanges(of: finding)
-        if changes?.isEmpty == true, !busyFindingIDs.contains(finding.id) {
-            workspace.forgetUnfinishedAnswer(of: finding.id)
+        do {
+            let changes = try await fixer.unsentChanges(of: finding)
+            if reviewErrors[finding.id]?.isForeignRepository == true {
+                reviewErrors[finding.id] = nil
+            }
+            if changes.isEmpty, !busyFindingIDs.contains(finding.id) {
+                workspace.forgetUnfinishedAnswer(of: finding.id)
+            }
+            return changes
+        } catch {
+            if AuditError(error).isForeignRepository {
+                reviewErrors[finding.id] = AuditError(error)
+            }
+            return nil
         }
-        return changes
     }
 
     func forgetEmptyAnswers() {

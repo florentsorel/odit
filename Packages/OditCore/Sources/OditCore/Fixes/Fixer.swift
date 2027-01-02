@@ -41,6 +41,9 @@ public struct Fixer: Sendable {
             }
         } catch {
             await discard(request.finding)
+            if case AuditError.foreignRepository(let path, _) = error {
+                throw AuditError.foreignRepository(path: path, isFixKept: false)
+            }
             throw error
         }
     }

@@ -12,6 +12,7 @@ public enum AuditError: Error, Codable, Equatable, Sendable {
     case nothingChanged(details: String)
     case pullRequestFailed(details: String)
     case pushFailed(details: String)
+    case foreignRepository(path: String, isFixKept: Bool)
     case notSaved
     case unexpected
 

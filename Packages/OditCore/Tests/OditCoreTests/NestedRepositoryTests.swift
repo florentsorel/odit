@@ -14,7 +14,7 @@ struct NestedRepositoryTests {
         let fixed = try await fixed(by: fixer)
         let planted = fixture.folders.worktree(of: finding).appending(path: folder)
         try await plant(in: planted, setting: setting, fixture)
-        let refusal = AuditError.gitFailed(details: "refusing to open the git repository '\(folder)/.git'")
+        let refusal = AuditError.foreignRepository(path: "\(folder)/.git", isFixKept: true)
         for _ in 1...2 {
             await #expect(throws: refusal) { try await fixer.changes(of: fixed) }
             await #expect(throws: refusal) { try await fixer.workshop.commit(finding, title: "a", author: author) }
@@ -32,7 +32,7 @@ struct NestedRepositoryTests {
     @Test func aRepositoryPlantedByTheAgentEndsTheFix() async throws {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, agent: PlantingRunner { try await plant(in: $0, setting: "core.fsmonitor", fixture) })
-        await #expect(throws: AuditError.gitFailed(details: "refusing to open the git repository 'new/.git'")) {
+        await #expect(throws: AuditError.foreignRepository(path: "new/.git", isFixKept: false)) {
             try await fixer.fix(request, token: { "t" })
         }
         #expect(!hasStarted(fixture))
@@ -53,7 +53,7 @@ struct NestedRepositoryTests {
         try await commit("two", in: submodule, fixture)
         #expect(try await fixer.changes(of: fixed).map(\.path) == ["library", "main.txt"])
         try await plant(in: submodule.appending(path: "new"), setting: "core.fsmonitor", fixture)
-        await #expect(throws: AuditError.gitFailed(details: "refusing to open the git repository 'library/new/.git'")) {
+        await #expect(throws: AuditError.foreignRepository(path: "library/new/.git", isFixKept: true)) {
             try await fixer.changes(of: fixed)
         }
         #expect(!hasStarted(fixture))

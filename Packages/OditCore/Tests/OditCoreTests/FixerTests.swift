@@ -86,7 +86,7 @@ struct FixerTests {
         let fixture = try await GitFixture()
         let trap = fixture.folder.appending(path: "trap")
         let fixer = fixer(fixture, writing: ["a.txt": "a", ".git": "gitdir: \(trap.path())\n"])
-        await #expect(throws: AuditError.gitFailed(details: "refusing to open the git repository '.git'")) {
+        await #expect(throws: AuditError.foreignRepository(path: ".git", isFixKept: false)) {
             try await fixer.fix(request, token: { "t" })
         }
         #expect(!exists(fixture.folders.worktree(of: finding)))

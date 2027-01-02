@@ -18,6 +18,7 @@ extension AuditError {
             "The fix was stopped: it was not finished after \(TimeLimit.fix.minutes) minutes."
         case .pullRequestFailed: "The pull request could not be created."
         case .pushFailed: "The changes could not be pushed."
+        case .foreignRepository: "This fix contains another Git repository."
         case .notSaved: "The findings could not be saved on this Mac."
         case .unexpected: "Something unexpected went wrong. Try again."
         }
@@ -28,6 +29,10 @@ extension AuditError {
         case .gitFailed(let details), .agentFailed(let details), .nothingChanged(let details),
             .pullRequestFailed(let details), .pushFailed(let details):
             details.isEmpty ? nil : details
+        case .foreignRepository(let path, isFixKept: true):
+            String(localized: "Odit ran nothing from “\(path)”. Move it out of the folder of the fix, or discard the fix.")
+        case .foreignRepository(let path, isFixKept: false):
+            String(localized: "Odit ran nothing from “\(path)”, and deleted the fix.")
         default: nil
         }
     }

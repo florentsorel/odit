@@ -32,7 +32,7 @@ Then you decide. Reject a finding and say why, and the next audits are told not 
 
 ## Features
 
-- **Automatic audits**: one repository at the pace you choose, with a limit per day. A queue decides what goes first, and a repository can be picked more often than the others. They use the plan of your agent, so start with a low limit.
+- **Automatic audits**: one repository at the pace you choose, with a limit per day. A queue decides what goes first, and a repository can be picked more often than the others. Each audit counts toward the usage limits of your Claude or Google subscription, as if you had run the agent yourself, so start with a few a day.
 - **Findings worth reading**: each one has a proof, a severity, and a score made of its impact, its reach, its confidence and the effort it takes.
 - **Fixes you review**: the agent writes the change in a branch and a folder of its own. You read the diff, open it in your editor, change what you want, or throw it away.
 - **Pull requests**: Odit commits, pushes and opens the pull request with the GitHub CLI, then closes the finding once it is merged.
@@ -58,7 +58,9 @@ Then you decide. Reject a finding and say why, and the next audits are told not 
 | :--- | :---: | :---: |
 | [Claude Code](https://code.claude.com/docs) | Yes | Yes |
 | [Antigravity](https://antigravity.google) (its `agy` command) | Yes | Yes |
-| Codex, Cursor | Not yet | Not yet |
+| Codex, Gemini CLI, Cursor | Not yet | Not yet |
+
+Odit finds the last three on your Mac and lists them, but it cannot audit or write a fix with them yet.
 
 - Git, which comes with the command line tools of Apple (`xcode-select --install`).
 - The [GitHub CLI](https://cli.github.com), signed in, to open pull requests.

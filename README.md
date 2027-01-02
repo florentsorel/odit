@@ -32,7 +32,7 @@ Then you decide. Reject a finding and say why, and the next audits are told not 
 
 ## Features
 
-- **Automatic audits**: one repository at the pace you choose, with a limit per day. A queue decides what goes first, and a repository can be picked more often than the others. They use the plan of your agent, so start with a low limit.
+- **Automatic audits**: one repository at the pace you choose, with a limit per day. A queue decides what goes first, and a repository can be picked more often than the others. Each audit counts toward the usage limits of your Claude or Google subscription, as if you had run the agent yourself, so start with a few a day.
 - **Findings worth reading**: each one has a proof, a severity, and a score made of its impact, its reach, its confidence and the effort it takes.
 - **Fixes you review**: the agent writes the change in a branch and a folder of its own. You read the diff, open it in your editor, change what you want, or throw it away.
 - **Pull requests**: Odit commits, pushes and opens the pull request with the GitHub CLI, then closes the finding once it is merged.

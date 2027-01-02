@@ -2,7 +2,9 @@ import Foundation
 
 extension AuditAdapter {
     static let claudeCode = AuditAdapter(
-        arguments: { ClaudeCode.arguments(tools: "Read,Grep,Glob", permissions: "dontAsk", schema: $0) },
+        arguments: { schema, _ in
+            ClaudeCode.arguments(tools: "Read,Grep,Glob", permissions: "dontAsk", schema: schema)
+        },
         events: ClaudeCode.events,
         read: ClaudeCode.read
     )
@@ -10,7 +12,9 @@ extension AuditAdapter {
 
 extension FixAdapter {
     static let claudeCode = FixAdapter(
-        arguments: { ClaudeCode.arguments(tools: "Read,Grep,Glob,Edit,Write", permissions: "acceptEdits", schema: $0) },
+        arguments: { schema, _ in
+            ClaudeCode.arguments(tools: "Read,Grep,Glob,Edit,Write", permissions: "acceptEdits", schema: schema)
+        },
         events: ClaudeCode.events,
         read: ClaudeCode.read
     )

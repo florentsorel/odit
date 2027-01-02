@@ -33,10 +33,11 @@ struct AgentRun<Report: Decodable & Sendable>: Sendable {
         instructions: (ToolInstructions?) -> String,
         onEvent: @escaping @Sendable (AuditEvent) async -> Void
     ) async throws -> AgentAnswer<Report> {
-        let command = try confined(
+        try prepare(folders.temporary, schemaFile: folders.schemaFile)
+        let command = confined(
             Command(
                 path: path,
-                arguments: adapter.arguments(schema) + profile.arguments(for: tuning),
+                arguments: adapter.arguments(schema, folders) + profile.arguments(for: tuning),
                 folder: folders.code,
                 input: instructions(try await toolInstructions(in: folders.code, git: git, worktree: worktree))
             ),
@@ -47,7 +48,8 @@ struct AgentRun<Report: Decodable & Sendable>: Sendable {
                 await onEvent(event.relative(to: folders.code))
             }
         }
-        return try adapter.read(result)
+        let answer = try adapter.read(result)
+        return AgentAnswer(report: answer.report, model: answer.model ?? tuning.model)
     }
 
     private func toolInstructions(
@@ -64,9 +66,14 @@ struct AgentRun<Report: Decodable & Sendable>: Sendable {
         return ToolInstructions(text: text, files: files.split(separator: "\n").map(String.init))
     }
 
-    private func confined(_ command: Command, in folders: AgentFolders) throws -> Command {
+    private func prepare(_ temporary: URL, schemaFile: URL) throws {
+        guard adapter.sandbox != nil || adapter.readsSchemaFile else { return }
+        try FileManager.default.createDirectory(at: temporary, withIntermediateDirectories: true)
+        if adapter.readsSchemaFile { try Data(schema.utf8).write(to: schemaFile) }
+    }
+
+    private func confined(_ command: Command, in folders: AgentFolders) -> Command {
         guard let sandbox = adapter.sandbox?(folders) else { return command }
-        try FileManager.default.createDirectory(at: folders.temporary, withIntermediateDirectories: true)
         return sandbox.confine(command.adding(["TMPDIR": folders.temporary.path(percentEncoded: false)]))
     }
 }

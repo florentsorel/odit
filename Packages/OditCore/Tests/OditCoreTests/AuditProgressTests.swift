@@ -40,6 +40,11 @@ struct AuditProgressTests {
         #expect(edits.entries.map(\.content) == [.edited(paths: ["a", "b"])])
     }
 
+    @Test func commandsInARowAreOneEntry() {
+        let commands = progress(.ran(command: "ls"), .ran(command: "rg a"), .said("Found."), .ran(command: "ls"))
+        #expect(commands.entries.map(\.content) == [.ran(commands: ["ls", "rg a"]), .said("Found."), .ran(commands: ["ls"])])
+    }
+
     @Test func aFileReadTwiceCountsOnce() {
         #expect(progress(.read(path: "a"), .said("Again."), .read(path: "a")).readFileCount == 1)
     }

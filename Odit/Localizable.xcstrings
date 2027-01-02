@@ -2681,6 +2681,16 @@
         }
       }
     },
+    "Ran": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Commandes lancées"
+          }
+        }
+      }
+    },
     "Reach": {
       "localizations": {
         "fr": {
@@ -2937,6 +2947,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Relancer la configuration…"
+          }
+        }
+      }
+    },
+    "Running %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lancement de %@"
           }
         }
       }

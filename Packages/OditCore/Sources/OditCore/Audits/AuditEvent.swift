@@ -6,5 +6,7 @@ public enum AuditEvent: Equatable, Sendable {
     case read(path: String)
     case searched(pattern: String)
     case edited(path: String)
+    /// What an agent that reads with commands asked for. The command may have been refused.
+    case ran(command: String)
     case startedReport
 }

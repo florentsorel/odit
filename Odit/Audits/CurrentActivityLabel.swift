@@ -24,6 +24,7 @@ struct CurrentActivityLabel: View {
         case .read(let paths): Text("Reading \(paths.last ?? "")")
         case .edited(let paths): Text("Editing \(paths.last ?? "")")
         case .searched(let patterns): Text("Searching \(patterns.last ?? "")")
+        case .ran(let commands): Text("Running \(commands.last ?? "")")
         case .downloaded, nil: Text("Starting the agent…")
         }
     }

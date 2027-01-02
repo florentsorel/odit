@@ -58,7 +58,9 @@ Then you decide. Reject a finding and say why, and the next audits are told not 
 | :--- | :---: | :---: |
 | [Claude Code](https://code.claude.com/docs) | Yes | Yes |
 | [Antigravity](https://antigravity.google) (its `agy` command) | Yes | Yes |
-| Codex, Cursor | Not yet | Not yet |
+| Codex, Gemini CLI, Cursor | Not yet | Not yet |
+
+Odit finds the last three on your Mac and lists them, but it cannot audit or write a fix with them yet.
 
 - Git, which comes with the command line tools of Apple (`xcode-select --install`).
 - The [GitHub CLI](https://cli.github.com), signed in, to open pull requests.

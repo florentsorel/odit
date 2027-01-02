@@ -461,6 +461,16 @@
         }
       }
     },
+    "An audit only reads the code. It never changes it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un audit lit le code, sans jamais le modifier."
+          }
+        }
+      }
+    },
     "An organization is missing? GitHub hides it until it gives Odit access.": {
       "localizations": {
         "fr": {
@@ -1741,16 +1751,6 @@
         }
       }
     },
-    "It reads code and logs. It never writes to them.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Il lit le code et les logs, sans jamais y écrire."
-          }
-        }
-      }
-    },
     "It runs from the menu bar, at the pace you set.": {
       "localizations": {
         "fr": {
@@ -1761,12 +1761,12 @@
         }
       }
     },
-    "It works with the coding agent you already use.": {
+    "It works with the coding agent you already use, and on its plan.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Il fonctionne avec l’agent de code que vous utilisez déjà."
+            "value": "Il travaille avec l’agent de code que vous utilisez déjà, et sur son abonnement."
           }
         }
       }
@@ -2121,12 +2121,12 @@
         }
       }
     },
-    "Odit audits your repositories and your production, and lists what could be improved. You decide what happens next.": {
+    "Odit audits your repositories and lists what could be improved. You decide what happens next.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odit audite vos repos et votre production, et liste ce qui peut être amélioré. Vous décidez de la suite."
+            "value": "Odit audite vos repos et liste ce qui peut être amélioré. Vous décidez de la suite."
           }
         }
       }
@@ -2151,12 +2151,12 @@
         }
       }
     },
-    "Odit lists your organizations and reads your repositories. It never pushes: your agent does, when you ask for a fix.": {
+    "Odit lists your organizations and reads your repositories. Nothing is pushed until you create the pull request of a fix.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Odit liste vos organisations et lit vos repos. Il ne pousse jamais : c’est votre agent qui le fait, quand vous demandez un correctif."
+            "value": "Odit liste vos organisations et lit vos repos. Rien n’est poussé avant que vous ne créiez la pull request d’un correctif."
           }
         }
       }

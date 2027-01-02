@@ -2,7 +2,7 @@ import Foundation
 @testable import OditCore
 
 /// A real repository in a temporary folder, in place of GitHub.
-final class GitFixture {
+final class GitFixture: Sendable {
     let folder = FileManager.default.temporaryDirectory.appending(path: "odit-git-\(UUID().uuidString)")
     let runner = MacCommandRunner(finder: ExecutableFinder(folders: []) { _ in false })
 

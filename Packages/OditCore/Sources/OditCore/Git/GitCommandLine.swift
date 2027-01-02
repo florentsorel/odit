@@ -36,6 +36,7 @@ struct GitCommandLine: Sendable {
     private func environment(token: String?) -> [String: String] {
         let settings = authorization(token: token) + [
             ("core.hooksPath", "/dev/null"),
+            ("core.fsmonitor", "false"),
             ("core.symlinks", keepsLinks ? "true" : "false"),
             ("core.quotePath", "false"),
             ("gc.autoDetach", "false"),

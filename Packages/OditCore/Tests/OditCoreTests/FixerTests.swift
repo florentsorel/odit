@@ -81,13 +81,15 @@ struct FixerTests {
         #expect(branches.isEmpty)
     }
 
-    /// The agent can replace the file that links the worktree to its repository.
-    @Test func aReplacedLinkToTheRepositoryIsIgnored() async throws {
+    /// The person opens the folder with their own git, which would follow the link.
+    @Test func aReplacedLinkToTheRepositoryEndsTheFix() async throws {
         let fixture = try await GitFixture()
         let trap = fixture.folder.appending(path: "trap")
         let fixer = fixer(fixture, writing: ["a.txt": "a", ".git": "gitdir: \(trap.path())\n"])
-        let fix = try await fixer.fix(request, token: { "t" })
-        #expect(try await fixer.changes(of: fixed(fix)).map(\.path) == ["a.txt"])
+        await #expect(throws: AuditError.gitFailed(details: "refusing to open the git repository '.git'")) {
+            try await fixer.fix(request, token: { "t" })
+        }
+        #expect(!exists(fixture.folders.worktree(of: finding)))
     }
 
     @Test func theAgentCanEditButHasNoShell() {

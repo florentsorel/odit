@@ -1,0 +1,95 @@
+@import "tailwindcss" source("./");
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --color-ground: #f3f1e7;
+  --color-ink: #0b251f;
+  --color-soft: #55655c;
+  --color-yes: #0b251f;
+  --color-yes-ink: #f3f1e7;
+  --color-yes-soft: #cfdbd0;
+  --color-no: #dfe5d3;
+  --color-no-soft: #2c423a;
+  --color-mint: #58e6a6;
+  --color-pine: #0b251f;
+  --color-pine-soft: #0b3328;
+  --color-cream: #f3f1e7;
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    --window-shadow: drop-shadow(0 0 1px #0b251f59) drop-shadow(0 28px 36px #0b251f38);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-ground: #0c1714;
+      --color-ink: #f3f1e7;
+      --color-soft: #a5b4ab;
+      --color-yes: #1c4537;
+      --color-yes-ink: #f3f1e7;
+      --color-yes-soft: #cfe0d5;
+      --color-no: #182823;
+      --color-no-soft: #b9c8bf;
+      --window-shadow: drop-shadow(0 0 1px #f3f1e773) drop-shadow(0 28px 36px #00000080);
+    }
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-mint);
+    color: var(--color-pine);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: 77.5rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* A capture of a window: its rounded corners are transparent, so the shadow follows them. */
+@utility window {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--window-shadow);
+}

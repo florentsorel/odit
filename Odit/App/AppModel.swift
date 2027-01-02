@@ -226,15 +226,22 @@ final class AppModel {
         apply(.reject, reason: reason, toFinding: id)
     }
 
+    /// The Delete key does not go through the button, and the agent or git can start while the person confirms.
+    func canDelete(_ ids: Set<Finding.ID>) -> Bool {
+        !ids.isEmpty && ids.isDisjoint(with: busyFindingIDs)
+    }
+
     func requestDeletion(of target: FindingTarget) {
         let ids = findingIDs(for: target)
+        guard canDelete(ids) else { return }
         findingsPendingDeletion = workspace.findings.filter { ids.contains($0.id) }
     }
 
     func delete(_ findings: [Finding]) {
         let ids = Set(findings.map(\.id))
+        guard canDelete(ids) else { return }
         selectedFindingIDs.subtract(ids)
-        for finding in findings {
+        for finding in workspace.findings where ids.contains(finding.id) {
             deleteFix(of: finding)
         }
         workspace.deleteFindings(ids: ids)

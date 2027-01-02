@@ -1,10 +1,10 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 
 const fonts = {
-  "inter.woff2": "node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
-  "inter-license.txt": "node_modules/@fontsource-variable/inter/LICENSE",
-  "jetbrains-mono.woff2": "node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2",
-  "jetbrains-mono-license.txt": "node_modules/@fontsource-variable/jetbrains-mono/LICENSE",
+  "bricolage-grotesque.woff2": "node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2",
+  "bricolage-grotesque-license.txt": "node_modules/@fontsource-variable/bricolage-grotesque/LICENSE",
+  "instrument-sans.woff2": "node_modules/@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2",
+  "instrument-sans-license.txt": "node_modules/@fontsource-variable/instrument-sans/LICENSE",
 };
 
 await rm("dist", { recursive: true, force: true });

@@ -4,106 +4,100 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
-  <title>Odit: your repositories, audited while you sleep</title>
+  <title>Odit: an auditor for code nobody has time to reread</title>
   <meta name="description" content="A free Mac app that has your coding agent audit your GitHub repositories, prove what it finds, and write the fixes you choose.">
-  <meta name="theme-color" content="#121416">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f3f1e7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0c1714" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Odit: your repositories, audited while you sleep">
+  <meta property="og:title" content="Odit: an auditor for code nobody has time to reread">
   <meta property="og:description" content="A free Mac app that has your coding agent audit your GitHub repositories, prove what it finds, and write the fixes you choose.">
   <meta property="og:url" content="https://florentsorel.github.io/odit/">
+  <meta property="og:image" content="https://florentsorel.github.io/odit/assets/main-light-1920.webp">
   <meta property="og:image:alt" content="The main window of Odit: the findings of a repository and the proof of the selected one">
   <meta name="twitter:card" content="summary_large_image">
-  <meta property="og:image" content="https://florentsorel.github.io/odit/assets/main.webp">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
-  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-ground font-sans text-[17px] leading-relaxed text-ink antialiased">
-  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded focus:bg-mint focus:px-4 focus:py-2 focus:text-ground">Skip to the content</a>
+  <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2.5 focus:text-ground">Skip to the content</a>
 
-  <header class="page flex min-h-19 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
-    <a href="#main" class="flex items-center gap-3 font-mono text-[19px] font-bold"><img src="assets/logo.svg" alt="" width="34" height="34">odit</a>
-    <nav aria-label="Main" class="flex items-center gap-x-5 sm:gap-x-7">
-      <a href="#changes" class="hidden py-3 hover:text-mint sm:block">How it works</a>
-      <a href="#code" class="hidden py-3 hover:text-mint sm:block">Your code</a>
-      <a href="https://github.com/florentsorel/odit" class="py-3 hover:text-mint">GitHub</a>
-      <a href="#install" class="rounded-md bg-ink px-4.5 py-2.5 font-semibold text-ground hover:bg-mint">Install</a>
+  <header class="page flex min-h-21 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+    <a href="#main" class="flex items-center gap-3 font-display text-2xl font-bold"><img src="assets/logo.svg" alt="" width="40" height="40">Odit</a>
+    <nav aria-label="Main" class="flex items-center gap-x-5 font-medium sm:gap-x-7.5">
+      <a href="#decide" class="hidden py-3 underline-offset-4 hover:underline md:block">What you decide</a>
+      <a href="#code" class="hidden py-3 underline-offset-4 hover:underline md:block">Your code</a>
+      <a href="https://github.com/florentsorel/odit" class="py-3 underline-offset-4 hover:underline">GitHub</a>
+      <a href="#install" class="rounded-full bg-ink px-5 py-3 leading-none text-ground hover:opacity-85">Install</a>
     </nav>
   </header>
 
   <main id="main">
-    <section class="page pt-10 sm:pt-18">
-      <h1 class="overflow-hidden rounded-[10px] font-mono text-[clamp(1.45rem,4.3vw,3.9rem)] leading-[1.24] font-bold tracking-[-0.035em]">
-        <span class="line line-removed py-1">Someone should look at that code one day.</span>
-        <span class="line line-added pt-1">Odit looked at it last night.</span>
-        <span class="line line-added pb-1">You choose what gets fixed.</span>
-      </h1>
-      <div class="mt-11 flex flex-wrap items-center justify-between gap-x-14 gap-y-7">
-        <p class="max-w-[54ch] flex-[1_1_26rem] text-xl text-soft">A free Mac app that has your coding agent audit your GitHub repositories, prove what it finds, and write the fixes you choose.</p>
-        <a href="#install" class="rounded-lg bg-mint px-6.5 py-4 text-lg font-semibold text-ground hover:bg-ink">Install Odit</a>
+    <section class="page grid items-end gap-x-16 gap-y-10 pt-12 sm:pt-20 lg:grid-cols-[1.35fr_1fr]">
+      <h1 class="heading text-[clamp(2.75rem,6.4vw,5.5rem)] leading-[0.98]">An auditor for code nobody has time to reread.</h1>
+      <div>
+        <p class="max-w-[46ch] text-xl">Odit is a free Mac app. The coding agent you already use reads your GitHub repositories one by one, and hands you a short list of problems, each with its proof.</p>
+        <a href="#install" class="mt-7 inline-block rounded-full bg-ink px-7 py-4 text-lg font-semibold text-ground hover:opacity-85">Install Odit</a>
       </div>
     </section>
 
-    <figure class="page pt-16 sm:pt-20">
-      <img src="assets/review.webp" srcset="assets/review-960.webp 960w, assets/review.webp 1920w" sizes="(min-width: 1280px) 1216px, 94vw" width="1920" height="1440" alt="The window where a fix is read: what changed and why, then the lines that were added and removed" class="h-auto w-full rounded-[14px] ring-1 ring-edge">
+    <figure class="page pt-16 sm:pt-22">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/main-dark-960.webp 960w, assets/main-dark-1920.webp 1920w" sizes="(min-width: 1240px) 1176px, 94vw">
+        <img src="assets/main-light-1920.webp" srcset="assets/main-light-960.webp 960w, assets/main-light-1920.webp 1920w" sizes="(min-width: 1240px) 1176px, 94vw" width="1920" height="1110" alt="The main window: the findings of a repository with their score and severity, and the proof of the selected one" class="window">
+      </picture>
+      <figcaption class="mt-7 max-w-[65ch] text-soft">The score is the impact, times the reach, times the confidence, divided by the effort. The highest ones are worth fixing first.</figcaption>
     </figure>
 
-    <section id="changes" class="page pt-28 sm:pt-34">
-      <h2 class="text-[clamp(2rem,4vw,3.1rem)] leading-tight font-semibold tracking-[-0.03em]">What changes for you</h2>
-      <div class="mt-10 overflow-hidden rounded-[10px] bg-panel font-mono text-[clamp(0.95rem,1.5vw,1.2rem)] leading-[1.75]">
-        <p class="line line-place pt-4 pb-1.5">looking</p>
-        <p class="line line-removed">A review when something breaks</p>
-        <p class="line line-added">An audit at the pace you choose, asked to look at a new part</p>
-        <p class="line line-place pt-5 pb-1.5">believing it</p>
-        <p class="line line-removed">Two hundred warnings nobody opens</p>
-        <p class="line line-added">Five findings at most, each with its proof and a score</p>
-        <p class="line line-place pt-5 pb-1.5">fixing it</p>
-        <p class="line line-removed">A note for later</p>
-        <p class="line line-added">A change you read, edit and send as a pull request</p>
-        <p class="line line-place pt-5 pb-1.5">answering the review</p>
-        <p class="line line-removed">Ten comments on a Friday evening</p>
-        <p class="line line-added">You pick the ones worth fixing, the agent does them</p>
-        <p class="line line-place pt-5 pb-1.5">saying no</p>
-        <p class="line line-removed">The same remark every month</p>
-        <p class="line line-added pb-4">One reason, and the next audits are told</p>
+    <section id="decide" class="page pt-28 sm:pt-34">
+      <h2 class="heading max-w-[18ch] text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.04]">You say yes or no. It does the rest.</h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-2">
+        <div class="rounded-[20px] bg-yes p-7 text-yes-ink sm:p-9">
+          <h3 class="heading text-[26px] leading-tight">Yes, fix it</h3>
+          <p class="mt-3 text-yes-soft">The agent writes the change in a folder of its own. You read it, edit it if you like, and Odit opens the pull request. When a review comes in, you pick the comments worth fixing and the agent does them. The finding closes once the pull request is merged.</p>
+        </div>
+        <div class="rounded-[20px] bg-no p-7 sm:p-9">
+          <h3 class="heading text-[26px] leading-tight">No, and here is why</h3>
+          <p class="mt-3 text-no-soft">You give a reason. The next audits are told it was a choice, so they can look somewhere else.</p>
+        </div>
       </div>
     </section>
 
-    <figure class="page pt-20 sm:pt-28">
-      <img src="assets/main.webp" srcset="assets/main-960.webp 960w, assets/main.webp 1920w" sizes="(min-width: 1280px) 1216px, 94vw" width="1920" height="1110" loading="lazy" alt="The main window: the findings of a repository with their score and severity, and the proof of the selected one" class="h-auto w-full rounded-[14px] ring-1 ring-edge">
-      <figcaption class="mt-5 max-w-[65ch] text-soft">The score is the impact, times the reach, times the confidence, divided by the effort. The highest ones are worth fixing first.</figcaption>
+    <figure class="page pt-20 sm:pt-26">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="assets/review-dark-960.webp 960w, assets/review-dark-1920.webp 1920w" sizes="(min-width: 1110px) 1040px, 94vw">
+        <img src="assets/review-light-1920.webp" srcset="assets/review-light-960.webp 960w, assets/review-light-1920.webp 1920w" sizes="(min-width: 1110px) 1040px, 94vw" width="1920" height="1440" loading="lazy" alt="The window where a fix is read: what changed and why, then the lines that were added and removed" class="window mx-auto max-w-[1040px]">
+      </picture>
     </figure>
 
-    <section id="code" class="page grid gap-x-14 gap-y-8 pt-28 sm:pt-34 md:grid-cols-3">
-      <h2 class="text-[clamp(1.9rem,3.6vw,2.75rem)] leading-tight font-semibold tracking-[-0.03em]">No server of ours in between.</h2>
-      <div class="space-y-5 text-soft">
-        <p>The code goes from GitHub to your Mac. The agent you already use, Claude Code or Antigravity, then sends what it reads to its provider, under the terms of your account there.</p>
-        <p>Odit has no account of its own and collects nothing.</p>
-      </div>
-      <div class="space-y-5 text-soft">
+    <section id="code" class="page grid gap-x-16 gap-y-8 pt-28 sm:pt-34 md:grid-cols-2">
+      <h2 class="heading text-[clamp(2.1rem,4vw,3.25rem)] leading-[1.05]">Your code stays between GitHub, your Mac and your agent.</h2>
+      <div class="space-y-4.5 text-lg">
+        <p>There is no Odit server and no Odit account. The Claude Code or Antigravity you already have sends what it reads to its provider, under the terms of your account there.</p>
         <p>During an audit the agent only reads, in a copy of the repository. It has no shell, and it never gets your GitHub token.</p>
         <p>Your own clones are never touched, and nothing is pushed until you create the pull request. A fix is not built or tested: check it before you merge it.</p>
       </div>
     </section>
 
-    <section id="install" class="page pt-28 pb-28 sm:pt-34">
-      <h2 class="overflow-hidden rounded-[10px] font-mono text-[clamp(1.45rem,4vw,3.5rem)] leading-tight font-bold tracking-[-0.035em]"><span class="line line-added py-3 [--spoken:'']">Start with one repository.</span></h2>
-      <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a href="https://github.com/florentsorel/odit#build" class="rounded-lg bg-mint px-6.5 py-4 text-lg font-semibold text-ground hover:bg-ink">Build it from the sources</a>
-        <a href="https://github.com/florentsorel/odit/releases" class="py-3 underline decoration-faint underline-offset-4 hover:text-mint">See the releases</a>
-      </div>
-      <div class="mt-9 grid max-w-5xl gap-x-14 gap-y-4 text-soft md:grid-cols-2">
-        <p>You need macOS 26 or later, a GitHub account, Git, and Claude Code or Antigravity, installed and signed in. The GitHub CLI, signed in, is needed to open pull requests. Odit works while your Mac is awake: nothing runs while it sleeps. Audits use the plan of your agent, so start with a low limit.</p>
-        <p>There is no release yet: for now, you build Odit yourself. It is not signed with an Apple developer certificate, so macOS will block the first launch of a downloaded copy: open System Settings, then Privacy &amp; Security, and choose Open Anyway. A copy you build yourself is not blocked.</p>
+    <section id="install" class="page pt-28 pb-24 sm:pt-34 sm:pb-30">
+      <div class="rounded-[28px] bg-mint p-[clamp(1.75rem,6vw,5rem)] text-pine [--color-ink:var(--color-pine)]">
+        <h2 class="heading text-[clamp(2.5rem,5.6vw,4.75rem)] leading-none">Start with one repository.</h2>
+        <div class="mt-8.5 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href="https://github.com/florentsorel/odit#build" class="rounded-full bg-pine px-7 py-4 text-lg font-semibold text-cream hover:opacity-85">Build it from the sources</a>
+          <a href="https://github.com/florentsorel/odit/releases" class="py-3 font-medium underline underline-offset-4 hover:no-underline">See the releases</a>
+        </div>
+        <div class="mt-9 grid gap-x-14 gap-y-4 text-pine-soft md:grid-cols-2">
+          <p>You need macOS 26 or later, a GitHub account, Git, and Claude Code or Antigravity, installed and signed in. The GitHub CLI, signed in, is needed to open pull requests. Odit works while your Mac is awake: nothing runs while it sleeps. Audits use the plan of your agent, so start with a low limit.</p>
+          <p>There is no release yet: for now, you build Odit yourself. It is not signed with an Apple developer certificate, so macOS will block the first launch of a downloaded copy: open System Settings, then Privacy &amp; Security, and choose Open Anyway. A copy you build yourself is not blocked.</p>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-edge">
-    <div class="page flex flex-wrap justify-between gap-x-6 gap-y-2 py-7 text-[15px] text-faint">
-      <p>Odit, by Florent Sorel</p>
-      <a href="https://github.com/florentsorel/odit/issues" class="text-ink hover:text-mint">Report a problem</a>
-    </div>
+  <footer class="page flex flex-wrap justify-between gap-x-6 gap-y-2 pb-11 text-[15px] text-soft">
+    <p>Odit, by Florent Sorel</p>
+    <a href="https://github.com/florentsorel/odit/issues" class="text-ink underline-offset-4 hover:underline">Report a problem</a>
   </footer>
 </body>
 </html>

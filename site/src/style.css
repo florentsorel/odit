@@ -1,49 +1,70 @@
 @import "tailwindcss" source("./");
 
 @font-face {
-  font-family: "Inter";
-  src: url("fonts/inter.woff2") format("woff2");
-  font-weight: 100 900;
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque.woff2") format("woff2");
+  font-weight: 200 800;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "JetBrains Mono";
-  src: url("fonts/jetbrains-mono.woff2") format("woff2");
-  font-weight: 100 800;
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans.woff2") format("woff2");
+  font-weight: 400 700;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: "Inter", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-  --color-ground: #121416;
-  --color-panel: #1a1d20;
-  --color-edge: #33393c;
-  --color-ink: #f0f2f1;
-  --color-soft: #bcc4c0;
-  --color-faint: #98a19d;
+  --font-sans: "Instrument Sans", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --color-ground: #f3f1e7;
+  --color-ink: #0b251f;
+  --color-soft: #55655c;
+  --color-edge: #c9c8b8;
+  --color-yes: #0b251f;
+  --color-yes-ink: #f3f1e7;
+  --color-yes-soft: #cfdbd0;
+  --color-no: #dfe5d3;
+  --color-no-soft: #2c423a;
   --color-mint: #58e6a6;
-  --color-removed: #3a1f22;
-  --color-removed-ink: #f2b8b5;
-  --color-added: #16382a;
-  --color-added-ink: #c5f7de;
+  --color-pine: #0b251f;
+  --color-pine-soft: #0b3328;
+  --color-cream: #f3f1e7;
 }
 
 @layer base {
+  :root {
+    color-scheme: light dark;
+    --window-shadow: drop-shadow(0 0 1px #0b251f59) drop-shadow(0 28px 36px #0b251f38);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-ground: #0c1714;
+      --color-ink: #f3f1e7;
+      --color-soft: #a5b4ab;
+      --color-edge: #2b3d36;
+      --color-yes: #1c4537;
+      --color-yes-ink: #f3f1e7;
+      --color-yes-soft: #cfe0d5;
+      --color-no: #182823;
+      --color-no-soft: #b9c8bf;
+      --window-shadow: drop-shadow(0 0 1px #f3f1e773) drop-shadow(0 28px 36px #00000080);
+    }
+  }
+
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
   }
 
   :focus-visible {
-    outline: 3px solid var(--color-mint);
+    outline: 3px solid var(--color-ink);
     outline-offset: 3px;
   }
 
   ::selection {
     background: var(--color-mint);
-    color: var(--color-ground);
+    color: var(--color-pine);
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -53,43 +74,24 @@
   }
 }
 
-@layer components {
-  /* One line of a diff: its sign, then its text. */
-  .line {
-    display: grid;
-    grid-template-columns: clamp(1.75rem, 4vw, 3.5rem) minmax(0, 1fr);
-    padding-right: 1.5rem;
-  }
-
-  .line::before {
-    content: var(--sign) / var(--spoken);
-    text-align: center;
-  }
-
-  .line-removed {
-    --sign: "-";
-    --spoken: "Before: ";
-    background: var(--color-removed);
-    color: var(--color-removed-ink);
-  }
-
-  .line-added {
-    --sign: "+";
-    --spoken: "After: ";
-    background: var(--color-added);
-    color: var(--color-added-ink);
-  }
-
-  .line-place {
-    --sign: "@";
-    --spoken: "";
-    color: var(--color-faint);
-  }
-}
-
 @utility page {
   width: 100%;
-  max-width: 80rem;
+  max-width: 77.5rem;
   margin-inline: auto;
   padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+/* A capture of a window: its rounded corners are transparent, so the shadow follows them. */
+@utility window {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: var(--window-shadow);
 }

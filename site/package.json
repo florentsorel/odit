@@ -7,8 +7,8 @@
     "build": "node build.mjs && tailwindcss -i src/style.css -o dist/style.css --minify && node check.mjs"
   },
   "devDependencies": {
-    "@fontsource-variable/inter": "6.0.3",
-    "@fontsource-variable/jetbrains-mono": "6.0.3",
+    "@fontsource-variable/bricolage-grotesque": "6.0.3",
+    "@fontsource-variable/instrument-sans": "6.0.1",
     "@tailwindcss/cli": "4.3.5",
     "tailwindcss": "4.3.5"
   }

@@ -17,9 +17,9 @@ struct OpenFolderMenu: View {
             Divider()
             Button("Show in Finder", action: showInFinder)
         } label: {
-            Text("Open With")
+            ToolbarMenuLabel(title: Text("Open With"))
         }
-        .toolbarMenuPadding()
+        .menuIndicator(.hidden)
     }
 
     /// Many apps say that they open folders, such as music taggers. An editor opens text too.

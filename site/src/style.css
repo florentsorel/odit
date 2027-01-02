@@ -62,24 +62,27 @@
   }
 
   .line::before {
-    content: var(--sign) / "";
+    content: var(--sign) / var(--spoken);
     text-align: center;
   }
 
   .line-removed {
     --sign: "-";
+    --spoken: "Before: ";
     background: var(--color-removed);
     color: var(--color-removed-ink);
   }
 
   .line-added {
     --sign: "+";
+    --spoken: "After: ";
     background: var(--color-added);
     color: var(--color-added-ink);
   }
 
   .line-place {
     --sign: "@";
+    --spoken: "";
     color: var(--color-faint);
   }
 }

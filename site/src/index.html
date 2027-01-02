@@ -3,12 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'">
   <title>Odit: your repositories, audited while you sleep</title>
   <meta name="description" content="A free Mac app that has your coding agent audit your GitHub repositories, prove what it finds, and write the fixes you choose.">
   <meta name="theme-color" content="#121416">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Odit: your repositories, audited while you sleep">
   <meta property="og:description" content="A free Mac app that has your coding agent audit your GitHub repositories, prove what it finds, and write the fixes you choose.">
+  <meta property="og:url" content="https://florentsorel.github.io/odit/">
+  <meta property="og:image:alt" content="The main window of Odit: the findings of a repository and the proof of the selected one">
+  <meta name="twitter:card" content="summary_large_image">
   <meta property="og:image" content="https://florentsorel.github.io/odit/assets/main.webp">
   <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,7 +27,7 @@
       <a href="#changes" class="hidden py-3 hover:text-mint sm:block">How it works</a>
       <a href="#code" class="hidden py-3 hover:text-mint sm:block">Your code</a>
       <a href="https://github.com/florentsorel/odit" class="py-3 hover:text-mint">GitHub</a>
-      <a href="#install" class="rounded-md bg-ink px-4.5 py-2.5 font-semibold text-ground hover:bg-mint">Download</a>
+      <a href="#install" class="rounded-md bg-ink px-4.5 py-2.5 font-semibold text-ground hover:bg-mint">Install</a>
     </nav>
   </header>
 
@@ -32,11 +36,11 @@
       <h1 class="overflow-hidden rounded-[10px] font-mono text-[clamp(1.45rem,4.3vw,3.9rem)] leading-[1.24] font-bold tracking-[-0.035em]">
         <span class="line line-removed py-1">Someone should look at that code one day.</span>
         <span class="line line-added pt-1">Odit looked at it last night.</span>
-        <span class="line line-added pb-1">The fix is ready to read.</span>
+        <span class="line line-added pb-1">You choose what gets fixed.</span>
       </h1>
       <div class="mt-11 flex flex-wrap items-center justify-between gap-x-14 gap-y-7">
         <p class="max-w-[54ch] flex-[1_1_26rem] text-xl text-soft">A free Mac app that has your coding agent audit your GitHub repositories, prove what it finds, and write the fixes you choose.</p>
-        <a href="#install" class="rounded-lg bg-mint px-6.5 py-4 text-lg font-semibold text-ground hover:bg-ink">Download for macOS</a>
+        <a href="#install" class="rounded-lg bg-mint px-6.5 py-4 text-lg font-semibold text-ground hover:bg-ink">Install Odit</a>
       </div>
     </section>
 
@@ -49,7 +53,7 @@
       <div class="mt-10 overflow-hidden rounded-[10px] bg-panel font-mono text-[clamp(0.95rem,1.5vw,1.2rem)] leading-[1.75]">
         <p class="line line-place pt-4 pb-1.5">looking</p>
         <p class="line line-removed">A review when something breaks</p>
-        <p class="line line-added">An audit at the pace you choose, on a new part each time</p>
+        <p class="line line-added">An audit at the pace you choose, asked to look at a new part</p>
         <p class="line line-place pt-5 pb-1.5">believing it</p>
         <p class="line line-removed">Two hundred warnings nobody opens</p>
         <p class="line line-added">Five findings at most, each with its proof and a score</p>
@@ -78,19 +82,19 @@
       </div>
       <div class="space-y-5 text-soft">
         <p>During an audit the agent only reads, in a copy of the repository. It has no shell, and it never gets your GitHub token.</p>
-        <p>Your own clones are never touched, and nothing is pushed until you create the pull request.</p>
+        <p>Your own clones are never touched, and nothing is pushed until you create the pull request. A fix is not built or tested: check it before you merge it.</p>
       </div>
     </section>
 
     <section id="install" class="page pt-28 pb-28 sm:pt-34">
-      <h2 class="overflow-hidden rounded-[10px] font-mono text-[clamp(1.45rem,4vw,3.5rem)] leading-tight font-bold tracking-[-0.035em]"><span class="line line-added py-3">Start with one repository.</span></h2>
+      <h2 class="overflow-hidden rounded-[10px] font-mono text-[clamp(1.45rem,4vw,3.5rem)] leading-tight font-bold tracking-[-0.035em]"><span class="line line-added py-3 [--spoken:'']">Start with one repository.</span></h2>
       <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-        <a href="https://github.com/florentsorel/odit/releases" class="rounded-lg bg-mint px-6.5 py-4 text-lg font-semibold text-ground hover:bg-ink">Download for macOS</a>
-        <a href="https://github.com/florentsorel/odit#build" class="py-3 underline decoration-faint underline-offset-4 hover:text-mint">Or build it yourself</a>
+        <a href="https://github.com/florentsorel/odit#build" class="rounded-lg bg-mint px-6.5 py-4 text-lg font-semibold text-ground hover:bg-ink">Build it from the sources</a>
+        <a href="https://github.com/florentsorel/odit/releases" class="py-3 underline decoration-faint underline-offset-4 hover:text-mint">See the releases</a>
       </div>
       <div class="mt-9 grid max-w-5xl gap-x-14 gap-y-4 text-soft md:grid-cols-2">
-        <p>You need macOS 26 or later, a GitHub account, and Claude Code or Antigravity. The GitHub CLI is needed to open pull requests.</p>
-        <p>Odit is not signed with an Apple developer certificate. macOS blocks the first launch: open System Settings, then Privacy &amp; Security, and choose Open Anyway.</p>
+        <p>You need macOS 26 or later, a GitHub account, Git, and Claude Code or Antigravity, installed and signed in. The GitHub CLI, signed in, is needed to open pull requests. Odit works while your Mac is awake: nothing runs while it sleeps. Audits use the plan of your agent, so start with a low limit.</p>
+        <p>There is no release yet: for now, you build Odit yourself. It is not signed with an Apple developer certificate, so macOS will block the first launch of a downloaded copy: open System Settings, then Privacy &amp; Security, and choose Open Anyway. A copy you build yourself is not blocked.</p>
       </div>
     </section>
   </main>

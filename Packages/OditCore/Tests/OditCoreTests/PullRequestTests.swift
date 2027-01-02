@@ -25,6 +25,31 @@ struct PullRequestTests {
         #expect(command.input == "Adds a timeout.")
     }
 
+    @Test func theAddressIsTheOneAlreadyUsedInTheRepository() async throws {
+        let fixture = try await GitFixture()
+        let gitHub = gitHub(fixture)
+        let past = #"[{"sha":"a","commit":{"author":{"name":"Octo","email":"octo@example.com"}}}]"#
+        await gitHub.answer(
+            CommandResult(output: past),
+            to: "api repos/acme/payments/commits?author=octocat&per_page=1"
+        )
+        let fixer = fixer(fixture, gitHub)
+        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        _ = try await fixer.createPullRequest(draft, for: fixed)
+        #expect(try await fixture.log(branch).first == "Octo Cat <octo@example.com> fix: add a timeout")
+    }
+
+    @Test(arguments: [CommandResult(output: "[]"), CommandResult(status: 1, output: #"{"message":"Not Found"}"#)])
+    func someoneNewInTheRepositoryKeepsTheirAddressPrivate(answer: CommandResult) async throws {
+        let fixture = try await GitFixture()
+        let gitHub = gitHub(fixture)
+        await gitHub.answer(answer, to: "api repos/acme/payments/commits?author=octocat&per_page=1")
+        let fixer = fixer(fixture, gitHub)
+        let fixed = fixed(try await fixer.fix(request, token: "t"))
+        _ = try await fixer.createPullRequest(draft, for: fixed)
+        #expect(try await fixture.log(branch).first == "Octo Cat <42+octocat@users.noreply.github.com> fix: add a timeout")
+    }
+
     @Test func theAgentIsNamedInTheCommitWhenAsked() async throws {
         let fixture = try await GitFixture()
         let fixer = fixer(fixture, gitHub(fixture))
@@ -137,7 +162,7 @@ struct PullRequestTests {
         let (fixer, fixed) = try await proposed(fixture)
         let merged = PullRequest(number: 7, state: .merged, headCommit: try await fixture.head(of: branch), mergeDate: nil)
         try Data("later\n".utf8).write(to: fixture.folders.worktree(of: finding).appending(path: "later.txt"))
-        try await fixer.workshop.commit(fixed, title: "later", author: CommitAuthor(id: 1, login: "a", name: nil))
+        try await fixer.workshop.commit(fixed, title: "later", author: author("a", name: nil))
         try await fixture.git("update-ref", "refs/pull/7/head", branch)
         #expect(await fixer.cleanUp(fixed, mergedIn: merged, token: "t"))
         #expect(hasWorktree(fixture))
@@ -182,8 +207,12 @@ struct PullRequestTests {
     }
 
     @Test func anAccountWithoutANameUsesItsLogin() {
-        #expect(CommitAuthor(id: 1, login: "octocat", name: nil).displayName == "octocat")
-        #expect(CommitAuthor(id: 1, login: "octocat", name: "").displayName == "octocat")
+        #expect(author("octocat", name: nil).displayName == "octocat")
+        #expect(author("octocat", name: "").displayName == "octocat")
+    }
+
+    private func author(_ login: String, name: String?) -> CommitAuthor {
+        CommitAuthor(account: CommitAccount(id: 1, login: login, name: name), knownEmail: nil)
     }
 
     private let branch = "fix/aud-0012-no-timeout"

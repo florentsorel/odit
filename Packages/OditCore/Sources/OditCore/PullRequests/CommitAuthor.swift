@@ -1,14 +1,15 @@
-/// The address is the one GitHub gives to every account, so that a commit never shows a private one.
-struct CommitAuthor: Decodable, Equatable, Sendable {
-    let id: Int
-    let login: String
-    let name: String?
+/// GitHub compares addresses when it squashes a pull request: a person who merges with another address than the one of
+/// the commits is added as co-author of their own work.
+struct CommitAuthor: Equatable, Sendable {
+    let account: CommitAccount
+    /// The address of the last commit of this account in the repository, so it is already public there.
+    let knownEmail: String?
 
     var displayName: String {
-        name.flatMap { $0.isEmpty ? nil : $0 } ?? login
+        account.name.flatMap { $0.isEmpty ? nil : $0 } ?? account.login
     }
 
     var email: String {
-        "\(id)+\(login)@users.noreply.github.com"
+        knownEmail ?? "\(account.id)+\(account.login)@users.noreply.github.com"
     }
 }

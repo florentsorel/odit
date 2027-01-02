@@ -24,6 +24,7 @@ actor GitHubCommandLineStub: CommandRunner {
     func run(_ command: Command, onLine: (@Sendable (String) async -> Void)?) async throws -> CommandResult {
         guard command.path == Self.path else { return try await others.run(command, onLine: onLine) }
         commands.append(command)
-        return answers[command.arguments[0]] ?? CommandResult(status: 1)
+        return answers[command.arguments.prefix(2).joined(separator: " ")] ?? answers[command.arguments[0]]
+            ?? CommandResult(status: 1)
     }
 }
